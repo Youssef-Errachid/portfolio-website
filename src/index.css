@@ -1098,3 +1098,48 @@ footer a:hover {
     transform: translate(-100px, -150px) scale(1.2);
   }
 }
+
+/* ── Bokeh orbs (matching the reference image) ─────────────────────────── */
+.bokeh-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* no overflow:hidden – lets parallax movement breathe */
+}
+
+.bokeh {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  /* JS handles transform; CSS only breathes opacity */
+  animation: bokeh-breathe 7s ease-in-out infinite alternate;
+}
+
+/* ── Teal / cyan cluster – bottom-left (like reference image) ── */
+.bokeh-1  { width: 320px; height: 320px; filter: blur(55px);  background: radial-gradient(circle, rgba(0,210,180,0.55) 0%, transparent 65%); left: 1%;  top: 50%; animation-duration: 9s;  animation-delay: 0s;   }
+.bokeh-2  { width: 200px; height: 200px; filter: blur(40px);  background: radial-gradient(circle, rgba(0,200,170,0.50) 0%, transparent 65%); left: 7%;  top: 62%; animation-duration: 11s; animation-delay: 1s;   }
+.bokeh-3  { width: 140px; height: 140px; filter: blur(30px);  background: radial-gradient(circle, rgba(0,230,200,0.65) 0%, transparent 65%); left: 2%;  top: 70%; animation-duration: 7s;  animation-delay: 2s;   }
+.bokeh-4  { width: 90px;  height: 90px;  filter: blur(20px);  background: radial-gradient(circle, rgba(0,220,190,0.70) 0%, transparent 65%); left: 13%; top: 58%; animation-duration: 13s; animation-delay: 0.5s; }
+.bokeh-5  { width: 60px;  height: 60px;  filter: blur(12px);  background: radial-gradient(circle, rgba(100,255,218,0.80) 0%, transparent 65%); left: 5%;  top: 78%; animation-duration: 10s; animation-delay: 3s;   }
+
+/* ── Small bright scattered dots ─────────────────────────────── */
+.bokeh-6  { width: 30px;  height: 30px;  filter: blur(6px);   background: radial-gradient(circle, rgba(100,255,218,1.0)  0%, transparent 70%); left: 18%; top: 10%; animation-duration: 8s;  animation-delay: 0.8s; }
+.bokeh-7  { width: 20px;  height: 20px;  filter: blur(5px);   background: radial-gradient(circle, rgba(180,255,240,1.0)  0%, transparent 70%); left: 32%; top: 33%; animation-duration: 12s; animation-delay: 2.5s; }
+.bokeh-8  { width: 16px;  height: 16px;  filter: blur(4px);   background: radial-gradient(circle, rgba(180,255,240,1.0)  0%, transparent 70%); left: 55%; top: 18%; animation-duration: 9s;  animation-delay: 1.5s; }
+.bokeh-9  { width: 20px;  height: 20px;  filter: blur(5px);   background: radial-gradient(circle, rgba(100,255,218,1.0)  0%, transparent 70%); left: 75%; top: 7%;  animation-duration: 11s; animation-delay: 0.3s; }
+.bokeh-10 { width: 14px;  height: 14px;  filter: blur(4px);   background: radial-gradient(circle, rgba(180,255,240,1.0)  0%, transparent 70%); left: 90%; top: 11%; animation-duration: 7s;  animation-delay: 4s;   }
+
+/* ── Right-side teal glow – bottom-right (like reference image) ─ */
+.bokeh-11 { width: 350px; height: 350px; filter: blur(70px);  background: radial-gradient(circle, rgba(0,180,160,0.40) 0%, transparent 65%);  left: 82%; top: 62%; animation-duration: 14s; animation-delay: 1.2s; }
+.bokeh-12 { width: 160px; height: 160px; filter: blur(35px);  background: radial-gradient(circle, rgba(0,210,180,0.50) 0%, transparent 65%);  left: 91%; top: 73%; animation-duration: 10s; animation-delay: 2s;   }
+
+/* ── Faint mid-screen orbs for depth ─────────────────────────── */
+.bokeh-13 { width: 400px; height: 400px; filter: blur(80px);  background: radial-gradient(circle, rgba(0,150,130,0.20) 0%, transparent 65%);  left: 38%; top: 38%; animation-duration: 18s; animation-delay: 0s;   }
+.bokeh-14 { width: 220px; height: 220px; filter: blur(50px);  background: radial-gradient(circle, rgba(0,200,175,0.25) 0%, transparent 65%);  left: 63%; top: 53%; animation-duration: 15s; animation-delay: 3s;   }
+
+/* CSS only animates opacity – JS owns transform (parallax) */
+@keyframes bokeh-breathe {
+  from { opacity: 0.55; }
+  to   { opacity: 1;    }
+}
