@@ -27,6 +27,11 @@ export default function Hero() {
               <i className="fab fa-twitter"></i>
             </a>
           </li>
+          <li>
+            <a href="tel:0780769587" aria-label="Phone">
+              <i className="fas fa-phone"></i>
+            </a>
+          </li>
         </ul>
       </div>
 
