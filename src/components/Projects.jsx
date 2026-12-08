@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useGithub, repoNameFromUrl, LANG_COLORS, timeAgo } from '../hooks/useGithub';
+import GithubActivity from './GithubActivity';
 
 const PROJECTS = [
   {
@@ -112,10 +114,13 @@ const FILTERS = [
 
 /**
  * Projects section with filter tabs.
- * Uses React state instead of DOM manipulation for filtering.
+ * Project cards are enriched with live stars / forks / last update from the GitHub REST API,
+ * and a live GitHub panel replaces the static CTA.
  */
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState('all');
+  const github = useGithub();
+  const repoMap = github.data?.repoMap || {};
 
   const visible = PROJECTS.filter(
     (p) => activeFilter === 'all' || p.cat === activeFilter
@@ -141,49 +146,61 @@ export default function Projects() {
 
       {/* Project Grid */}
       <div className="projects-grid">
-        {visible.map((p) => (
-          <div key={p.id} className="project reveal" data-cat={p.cat}>
-            <div className="project-img">
-              <img src={p.img} alt={p.alt} />
-            </div>
-            <div className="project-content">
-              <div className="project-top">
-                <i className="far fa-folder folder-icon"></i>
-                <div className="project-links">
+        {visible.map((p) => {
+          const live = repoMap[repoNameFromUrl(p.github)];
+          return (
+            <div key={p.id} className="project reveal active" data-cat={p.cat}>
+              <div className="project-img">
+                <img src={p.img} alt={p.alt} />
+              </div>
+              <div className="project-content">
+                <div className="project-top">
+                  <i className="far fa-folder folder-icon"></i>
+                  <div className="project-links">
+                    {live?.homepage && (
+                      <a href={live.homepage} target="_blank" rel="noopener noreferrer" aria-label="Live demo">
+                        <i className="fas fa-external-link-alt"></i>
+                      </a>
+                    )}
+                    <a href={p.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                      <i className="fab fa-github"></i>
+                    </a>
+                  </div>
+                </div>
+                <h3 className="project-title">
                   <a href={p.github} target="_blank" rel="noopener noreferrer">
-                    <i className="fab fa-github"></i>
+                    {p.title}
                   </a>
+                </h3>
+
+                {live && (
+                  <div className="project-gh-meta">
+                    {live.language && (
+                      <span>
+                        <i className="gh-dot" style={{ background: LANG_COLORS[live.language] || 'var(--accent)' }}></i>
+                        {live.language}
+                      </span>
+                    )}
+                    <span><i className="far fa-star"></i> {live.stars}</span>
+                    <span><i className="fas fa-code-branch"></i> {live.forks}</span>
+                    <span>Updated {timeAgo(live.pushedAt)}</span>
+                  </div>
+                )}
+
+                <p className="project-desc">{p.desc}</p>
+                <div className="project-tech">
+                  {p.tech.map((t) => (
+                    <span key={t}>{t}</span>
+                  ))}
                 </div>
               </div>
-              <h3 className="project-title">
-                <a href={p.github} target="_blank" rel="noopener noreferrer">
-                  {p.title}
-                </a>
-              </h3>
-              <p className="project-desc">{p.desc}</p>
-              <div className="project-tech">
-                {p.tech.map((t) => (
-                  <span key={t}>{t}</span>
-                ))}
-              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
-      {/* GitHub CTA */}
-      <div className="projects-cta reveal">
-        <p>Want to see more of my work?</p>
-        <a
-          href="https://github.com/Youssef-Errachid"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn"
-          id="github-cta-btn"
-        >
-          <i className="fab fa-github" style={{ marginRight: '10px' }}></i>View all on GitHub
-        </a>
-      </div>
+      {/* Live GitHub panel (replaces the static "View all on GitHub" CTA) */}
+      <GithubActivity github={github} />
     </section>
   );
 }
