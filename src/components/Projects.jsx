@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useGithub, repoNameFromUrl, LANG_COLORS, timeAgo } from '../hooks/useGithub';
 import GithubActivity from './GithubActivity';
 import ProjectModal from './ProjectModal';
@@ -129,6 +129,37 @@ export default function Projects() {
     (p) => activeFilter === 'all' || p.cat === activeFilter
   );
 
+  // ── Horizontal carousel ──
+  const trackRef = useRef(null);
+  const [edges, setEdges] = useState({ start: true, end: false });
+
+  const updateEdges = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    setEdges({
+      start: el.scrollLeft <= 4,
+      end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4,
+    });
+  }, []);
+
+  // Back to the first card when the filter changes, and keep arrows in sync on resize
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    el.scrollTo({ left: 0 });
+    updateEdges();
+    window.addEventListener('resize', updateEdges);
+    return () => window.removeEventListener('resize', updateEdges);
+  }, [activeFilter, updateEdges]);
+
+  const scrollByCard = (dir) => {
+    const el = trackRef.current;
+    const card = el?.querySelector('.project');
+    if (!card) return;
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+    el.scrollBy({ left: dir * (card.offsetWidth + gap), behavior: 'smooth' });
+  };
+
   return (
     <section id="projects">
       <h2 className="section-heading reveal">Some Things I&apos;ve Built</h2>
@@ -147,8 +178,19 @@ export default function Projects() {
         ))}
       </div>
 
-      {/* Project Grid */}
-      <div className="projects-grid">
+      {/* Project carousel (horizontal) */}
+      <div className="projects-carousel">
+        <button
+          type="button"
+          className="carousel-arrow prev"
+          onClick={() => scrollByCard(-1)}
+          disabled={edges.start}
+          aria-label="Previous projects"
+        >
+          <i className="fas fa-chevron-left"></i>
+        </button>
+
+      <div className="projects-grid projects-track" ref={trackRef} onScroll={updateEdges}>
         {visible.map((p) => {
           const live = repoMap[repoNameFromUrl(p.github)];
           return (
@@ -208,6 +250,17 @@ export default function Projects() {
             </div>
           );
         })}
+      </div>
+
+        <button
+          type="button"
+          className="carousel-arrow next"
+          onClick={() => scrollByCard(1)}
+          disabled={edges.end}
+          aria-label="Next projects"
+        >
+          <i className="fas fa-chevron-right"></i>
+        </button>
       </div>
 
       {/* Live GitHub panel (replaces the static "View all on GitHub" CTA) */}

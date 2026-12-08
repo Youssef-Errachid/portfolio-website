@@ -630,3 +630,78 @@
   .pm-body { padding: 22px 20px 28px; }
   .gh-feed-time { display: none; }
 }
+
+/* ── Projects: horizontal carousel ───────────────────────────── */
+.projects-carousel {
+  position: relative;
+}
+.projects-grid.projects-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 4px;
+  /* room so the hover lift + shadow aren't clipped */
+  padding: 14px 4px 24px;
+  margin: -14px -4px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-tertiary) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.projects-track::-webkit-scrollbar {
+  height: 6px;
+}
+.projects-track::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border-radius: 6px;
+}
+.projects-track .project {
+  flex: 0 0 340px;
+  scroll-snap-align: start;
+}
+.carousel-arrow {
+  position: absolute;
+  top: 40%;
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(100, 255, 218, 0.35);
+  background: rgba(10, 25, 47, 0.9);
+  backdrop-filter: blur(6px);
+  color: var(--accent);
+  font-size: 15px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 8px 24px rgba(2, 12, 27, 0.6);
+}
+.carousel-arrow.prev {
+  left: -22px;
+}
+.carousel-arrow.next {
+  right: -22px;
+}
+.carousel-arrow:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+.carousel-arrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 1100px) {
+  .carousel-arrow.prev { left: 4px; }
+  .carousel-arrow.next { right: 4px; }
+}
+@media (max-width: 600px) {
+  .projects-grid.projects-track {
+    gap: 16px;
+  }
+  .projects-track .project {
+    flex-basis: 82%; /* a peek of the next card hints that you can swipe */
+  }
+  .carousel-arrow {
+    display: none; /* swipe on touch screens */
+  }
+}
