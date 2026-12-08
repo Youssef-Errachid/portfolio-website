@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useGithub, repoNameFromUrl, LANG_COLORS, timeAgo } from '../hooks/useGithub';
 import GithubActivity from './GithubActivity';
+import ProjectModal from './ProjectModal';
 
 const PROJECTS = [
   {
@@ -115,10 +116,12 @@ const FILTERS = [
 /**
  * Projects section with filter tabs.
  * Project cards are enriched with live stars / forks / last update from the GitHub REST API,
- * and a live GitHub panel replaces the static CTA.
+ * a details popup per project, and a live GitHub panel replaces the static CTA.
  */
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState('all');
+  const [selected, setSelected] = useState(null);
+  const closeModal = useCallback(() => setSelected(null), []);
   const github = useGithub();
   const repoMap = github.data?.repoMap || {};
 
@@ -150,9 +153,14 @@ export default function Projects() {
           const live = repoMap[repoNameFromUrl(p.github)];
           return (
             <div key={p.id} className="project reveal active" data-cat={p.cat}>
-              <div className="project-img">
+              <button
+                type="button"
+                className="project-img project-img-btn"
+                onClick={() => setSelected(p)}
+                aria-label={`Open details for ${p.title}`}
+              >
                 <img src={p.img} alt={p.alt} />
-              </div>
+              </button>
               <div className="project-content">
                 <div className="project-top">
                   <i className="far fa-folder folder-icon"></i>
@@ -193,6 +201,9 @@ export default function Projects() {
                     <span key={t}>{t}</span>
                   ))}
                 </div>
+                <button type="button" className="project-details-btn" onClick={() => setSelected(p)}>
+                  View details <i className="fas fa-arrow-right"></i>
+                </button>
               </div>
             </div>
           );
@@ -201,6 +212,16 @@ export default function Projects() {
 
       {/* Live GitHub panel (replaces the static "View all on GitHub" CTA) */}
       <GithubActivity github={github} />
+
+      {/* Project details popup */}
+      {selected && (
+        <ProjectModal
+          key={selected.id}
+          project={selected}
+          live={repoMap[repoNameFromUrl(selected.github)]}
+          onClose={closeModal}
+        />
+      )}
     </section>
   );
 }

@@ -1,4 +1,5 @@
 import { useTypewriter } from "../hooks/useTypewriter";
+import LastPush from "./LastPush";
 
 /**
  * Hero section with typewriter effect, profile image, and CTA buttons.
@@ -83,6 +84,9 @@ export default function Hero() {
               ></i>
             </a>
           </div>
+
+          {/* Live: latest push from the GitHub API */}
+          <LastPush />
         </div>
 
         <div className="hero-right reveal delay-4 active">
@@ -92,6 +96,9 @@ export default function Hero() {
               alt="Youssef Errachid"
               className="hero-img-clean"
               onError={(e) => {
+                // Only fall back once — otherwise a failing fallback retries forever
+                if (e.target.dataset.fallback) return;
+                e.target.dataset.fallback = "1";
                 e.target.src =
                   "https://images.unsplash.com/photo-1549692520-acc6669e2f0c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80";
               }}

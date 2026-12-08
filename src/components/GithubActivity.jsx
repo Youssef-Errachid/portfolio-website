@@ -1,13 +1,19 @@
 import { GITHUB_USERNAME, LANG_COLORS, timeAgo } from '../hooks/useGithub';
+import ContributionGraph from './ContributionGraph';
+import ActivityFeed from './ActivityFeed';
 import '../github.css';
 
 /**
- * Live GitHub panel: profile stats, top languages and recently updated repos.
- * Receives the result of useGithub() from the parent so the API is called once.
+ * Live GitHub panel: profile stats, top languages, contribution heatmap,
+ * pinned / recently updated repos and recent activity.
+ * Receives the result of useGithub() from the parent.
  */
 export default function GithubActivity({ github }) {
   const { data, loading, error } = github;
   const profileUrl = `https://github.com/${GITHUB_USERNAME}`;
+
+  const repos = data?.pinned?.length ? data.pinned : data?.latest || [];
+  const reposTitle = data?.pinned?.length ? 'Pinned repositories' : 'Recently updated';
 
   return (
     <div className="gh-wrapper reveal active">
@@ -57,10 +63,13 @@ export default function GithubActivity({ github }) {
             </div>
           )}
 
-          {/* Recently updated repos */}
-          <p className="gh-subtitle">Recently updated</p>
+          {/* Contribution heatmap */}
+          <ContributionGraph calendar={data.calendar} />
+
+          {/* Pinned or recently updated repos */}
+          <p className="gh-subtitle">{reposTitle}</p>
           <div className="gh-repos">
-            {data.latest.map((r) => (
+            {repos.map((r) => (
               <a key={r.id} href={r.url} target="_blank" rel="noopener noreferrer" className="gh-repo">
                 <div className="gh-repo-top">
                   <i className="far fa-folder"></i>
@@ -81,6 +90,9 @@ export default function GithubActivity({ github }) {
               </a>
             ))}
           </div>
+
+          {/* Recent activity */}
+          <ActivityFeed items={data.activity} login={data.profile.login} />
         </>
       )}
 

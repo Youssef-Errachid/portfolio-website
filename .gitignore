@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Generated at build time by scripts/fetch-github.mjs
+public/github-data.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -272,3 +272,361 @@
     flex: 1;
   }
 }
+
+/* ── Hero: last push ─────────────────────────────────────────── */
+.hero-activity {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dark);
+  background: rgba(17, 34, 64, 0.6);
+  border: 1px solid rgba(100, 255, 218, 0.12);
+  border-radius: 999px;
+  animation: gh-fade-in 0.6s ease both;
+}
+.hero-activity strong {
+  color: var(--text-light);
+  font-weight: 600;
+}
+.hero-activity:hover {
+  border-color: rgba(100, 255, 218, 0.4);
+  color: var(--text-light);
+}
+.hero-activity:hover strong {
+  color: var(--accent);
+}
+@keyframes gh-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ── Contribution heatmap ────────────────────────────────────── */
+.gh-cal-wrap {
+  --cell: 11px;
+  margin-top: 28px;
+}
+.gh-cal-title strong {
+  color: var(--accent);
+}
+.gh-cal-scroll {
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+.gh-cal-months,
+.gh-cal {
+  display: grid;
+  column-gap: 3px;
+  width: max-content;
+}
+.gh-cal {
+  grid-template-rows: repeat(7, var(--cell));
+  row-gap: 3px;
+}
+.gh-cal-months {
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-dark);
+  height: 14px;
+}
+.gh-cal-months span {
+  white-space: nowrap;
+  overflow: visible;
+}
+.gh-cell {
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: 2px;
+  display: inline-block;
+}
+.gh-cell.lvl-0 { background: var(--bg-tertiary); }
+.gh-cell.lvl-1 { background: rgba(100, 255, 218, 0.25); }
+.gh-cell.lvl-2 { background: rgba(100, 255, 218, 0.45); }
+.gh-cell.lvl-3 { background: rgba(100, 255, 218, 0.7); }
+.gh-cell.lvl-4 { background: var(--accent); }
+.gh-cal-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dark);
+}
+.gh-cal-legend .gh-cell {
+  margin: 0 1px;
+}
+
+/* ── Activity feed ───────────────────────────────────────────── */
+.gh-feed ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gh-feed li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: var(--transition);
+}
+.gh-feed li:hover {
+  background: rgba(100, 255, 218, 0.04);
+}
+.gh-feed-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--bg-primary);
+  border: 1px solid rgba(100, 255, 218, 0.15);
+}
+.gh-feed-text {
+  flex: 1;
+  color: var(--text-dark);
+  min-width: 0;
+}
+.gh-feed-text a {
+  color: var(--text-light);
+  font-weight: 500;
+}
+.gh-feed-text a:hover {
+  color: var(--accent);
+}
+.gh-feed-time {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dark);
+}
+
+/* ── Project card: details trigger ───────────────────────────── */
+.project-img-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+}
+.project-details-btn {
+  align-self: flex-start;
+  margin-top: 18px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.project-details-btn i {
+  transition: transform 0.25s ease;
+}
+.project-details-btn:hover i {
+  transform: translateX(4px);
+}
+
+/* ── Project details popup ───────────────────────────────────── */
+.pm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(2, 12, 27, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: gh-fade-in 0.2s ease both;
+}
+.pm-dialog {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg-secondary);
+  border: 1px solid rgba(100, 255, 218, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 30px 60px -20px rgba(2, 12, 27, 0.9);
+  scrollbar-width: thin;
+}
+.pm-close {
+  position: sticky;
+  top: 14px;
+  float: right;
+  margin: 14px 14px 0 0;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(100, 255, 218, 0.3);
+  background: rgba(10, 25, 47, 0.85);
+  color: var(--accent);
+  font-size: 16px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.pm-close:hover {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+.pm-img {
+  height: 260px;
+  overflow: hidden;
+  background: var(--bg-tertiary);
+}
+.pm-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pm-body {
+  padding: 28px 32px 32px;
+}
+.pm-title {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+.pm-desc {
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+.pm-section {
+  margin-top: 6px;
+}
+.pm-loading {
+  margin-top: 24px;
+}
+.pm-commit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg-primary);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  color: var(--text-light);
+  font-size: 14px;
+}
+.pm-commit:hover {
+  border-color: rgba(100, 255, 218, 0.3);
+}
+.pm-commit i {
+  color: var(--accent);
+}
+.pm-commit-msg {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pm-commit code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+}
+.pm-commit-time {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dark);
+  white-space: nowrap;
+}
+.pm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.pm-actions .btn {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* README content */
+.pm-readme {
+  max-height: 420px;
+  overflow-y: auto;
+  padding: 20px 22px;
+  background: var(--bg-primary);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-dark);
+  scrollbar-width: thin;
+  overflow-wrap: anywhere;
+}
+.pm-readme h1,
+.pm-readme h2,
+.pm-readme h3,
+.pm-readme h4 {
+  margin: 1.2em 0 0.6em;
+  line-height: 1.3;
+}
+.pm-readme h1 { font-size: 22px; }
+.pm-readme h2 { font-size: 18px; padding-bottom: 6px; border-bottom: 1px solid var(--bg-tertiary); }
+.pm-readme h3 { font-size: 16px; }
+.pm-readme > :first-child,
+.pm-readme > :first-child > :first-child { margin-top: 0; }
+.pm-readme p,
+.pm-readme ul,
+.pm-readme ol,
+.pm-readme pre,
+.pm-readme table,
+.pm-readme blockquote {
+  margin-bottom: 1em;
+}
+.pm-readme ul { list-style: disc; padding-left: 1.4em; }
+.pm-readme ol { padding-left: 1.4em; }
+.pm-readme li { margin: 0.2em 0; }
+.pm-readme img { max-width: 100%; height: auto; border-radius: 6px; }
+.pm-readme code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 2px 6px;
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+  color: var(--text-light);
+}
+.pm-readme pre {
+  padding: 14px;
+  overflow-x: auto;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+}
+.pm-readme pre code { padding: 0; background: none; }
+.pm-readme blockquote {
+  padding-left: 14px;
+  border-left: 3px solid var(--accent);
+}
+.pm-readme table { border-collapse: collapse; display: block; overflow-x: auto; }
+.pm-readme th,
+.pm-readme td { padding: 6px 12px; border: 1px solid var(--bg-tertiary); }
+.pm-readme a { color: var(--accent); }
+
+@media (max-width: 600px) {
+  .pm-backdrop { padding: 0; align-items: flex-end; }
+  .pm-dialog { max-height: 92vh; border-radius: 16px 16px 0 0; }
+  .pm-img { height: 180px; }
+  .pm-body { padding: 22px 20px 28px; }
+  .gh-feed-time { display: none; }
+}

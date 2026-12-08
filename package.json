@@ -4,8 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/fetch-github.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/fetch-github.mjs --force",
     "build": "vite build",
+    "github:fetch": "node scripts/fetch-github.mjs --force",
     "lint": "oxlint",
     "preview": "vite preview"
   },

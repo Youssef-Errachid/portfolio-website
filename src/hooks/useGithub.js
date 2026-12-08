@@ -1,36 +1,12 @@
 import { useEffect, useState } from 'react';
+import { GITHUB_USERNAME, shapeGithubData } from '../lib/github-shape';
 
-export const GITHUB_USERNAME = 'Youssef-Errachid';
+export { GITHUB_USERNAME };
 
 const API = 'https://api.github.com';
-const CACHE_KEY = `gh-cache:${GITHUB_USERNAME}`;
-const CACHE_TTL = 10 * 60 * 1000; // 10 minutes — keeps you well under the 60 req/hour anonymous limit
 
-function readCache() {
-  try {
-    const raw = sessionStorage.getItem(CACHE_KEY);
-    if (!raw) return null;
-    const { time, data } = JSON.parse(raw);
-    if (Date.now() - time > CACHE_TTL) return null;
-    return data;
-  } catch {
-    return null;
-  }
-}
-
-function writeCache(data) {
-  try {
-    sessionStorage.setItem(CACHE_KEY, JSON.stringify({ time: Date.now(), data }));
-  } catch {
-    /* storage full or blocked — ignore */
-  }
-}
-
-async function getJson(url, signal) {
-  const res = await fetch(url, {
-    signal,
-    headers: { Accept: 'application/vnd.github+json' },
-  });
+async function getJson(url, accept = 'application/vnd.github+json') {
+  const res = await fetch(url, { headers: { Accept: accept } });
   if (!res.ok) {
     if (res.status === 403 && res.headers.get('x-ratelimit-remaining') === '0') {
       throw new Error('GitHub rate limit reached. Please try again later.');
@@ -40,114 +16,150 @@ async function getJson(url, signal) {
   return res.json();
 }
 
-/** Turns the raw API responses into exactly what the UI needs. */
-function shape(user, repos) {
-  const own = repos.filter((r) => !r.fork);
+/** Fallback when the build-time snapshot is missing: call the API from the browser. */
+async function loadLive() {
+  const [user, repos, events] = await Promise.all([
+    getJson(`${API}/users/${GITHUB_USERNAME}`),
+    getJson(`${API}/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`),
+    getJson(`${API}/users/${GITHUB_USERNAME}/events/public?per_page=100`).catch(() => []),
+  ]);
+  return shapeGithubData({ user, repos, events });
+}
 
-  const totalStars = own.reduce((sum, r) => sum + r.stargazers_count, 0);
+// One request shared by every component that uses the hook (Hero + Projects)
+let dataPromise = null;
 
-  const langCount = {};
-  own.forEach((r) => {
-    if (r.language) langCount[r.language] = (langCount[r.language] || 0) + 1;
-  });
-  const languages = Object.entries(langCount)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 6)
-    .map(([name, count]) => ({
-      name,
-      count,
-      percent: Math.round((count / own.length) * 100),
-    }));
-
-  // Lookup by lowercase repo name, used to enrich the project cards
-  const repoMap = {};
-  repos.forEach((r) => {
-    repoMap[r.name.toLowerCase()] = {
-      stars: r.stargazers_count,
-      forks: r.forks_count,
-      language: r.language,
-      pushedAt: r.pushed_at,
-      homepage: r.homepage,
-    };
-  });
-
-  const latest = [...own]
-    .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at))
-    .slice(0, 6)
-    .map((r) => ({
-      id: r.id,
-      name: r.name,
-      description: r.description,
-      url: r.html_url,
-      homepage: r.homepage,
-      language: r.language,
-      stars: r.stargazers_count,
-      forks: r.forks_count,
-      pushedAt: r.pushed_at,
-    }));
-
-  return {
-    profile: {
-      login: user.login,
-      name: user.name || user.login,
-      avatar: user.avatar_url,
-      bio: user.bio,
-      url: user.html_url,
-      publicRepos: user.public_repos,
-      followers: user.followers,
-      following: user.following,
-      totalStars,
-    },
-    languages,
-    latest,
-    repoMap,
-  };
+function loadGithubData() {
+  if (!dataPromise) {
+    dataPromise = fetch('/github-data.json', { headers: { Accept: 'application/json' } })
+      .then((res) => {
+        if (!res.ok) throw new Error('No snapshot');
+        return res.json(); // throws if the server answered with index.html
+      })
+      .catch(() => loadLive())
+      .catch((err) => {
+        dataPromise = null; // allow a retry on next mount
+        throw err;
+      });
+  }
+  return dataPromise;
 }
 
 /**
- * Fetches public profile + repositories from the GitHub REST API.
- * Returns { data, loading, error }.
+ * GitHub data for the portfolio. Returns { data, loading, error }.
+ * Reads /github-data.json (generated at build time), falls back to the live API.
  */
 export function useGithub() {
-  const [state, setState] = useState(() => {
-    const cached = readCache();
-    return { data: cached, loading: !cached, error: null };
-  });
+  const [state, setState] = useState({ data: null, loading: true, error: null });
 
   useEffect(() => {
-    if (readCache()) return;
-
-    const controller = new AbortController();
-    const { signal } = controller;
-
-    Promise.all([
-      getJson(`${API}/users/${GITHUB_USERNAME}`, signal),
-      getJson(`${API}/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`, signal),
-    ])
-      .then(([user, repos]) => {
-        const data = shape(user, repos);
-        writeCache(data);
-        setState({ data, loading: false, error: null });
-      })
-      .catch((err) => {
-        if (err.name === 'AbortError') return;
-        setState({ data: null, loading: false, error: err.message });
-      });
-
-    return () => controller.abort();
+    let alive = true;
+    loadGithubData()
+      .then((data) => alive && setState({ data, loading: false, error: null }))
+      .catch((err) => alive && setState({ data: null, loading: false, error: err.message }));
+    return () => {
+      alive = false;
+    };
   }, []);
 
   return state;
 }
 
-/** "owner/repo" from any GitHub URL (handles .git, /tree/master, /blob/... ) */
-export function repoNameFromUrl(url) {
-  try {
-    const name = new URL(url).pathname.split('/')[2] || '';
-    return name.replace(/\.git$/, '').toLowerCase();
-  } catch {
-    return '';
+/* ── Per-project details (loaded on click, cached in memory) ── */
+
+const detailsCache = new Map();
+
+export function fetchRepoDetails(owner, repo) {
+  const key = `${owner}/${repo}`.toLowerCase();
+  if (!detailsCache.has(key)) {
+    const base = `${API}/repos/${owner}/${repo}`;
+    const promise = Promise.all([
+      getJson(`${base}/languages`),
+      getJson(`${base}/commits?per_page=1`).catch(() => []), // empty repos answer 409
+      fetch(`${base}/readme`, { headers: { Accept: 'application/vnd.github.html+json' } })
+        .then((res) => (res.ok ? res.text() : null))
+        .catch(() => null),
+    ])
+      .then(([langs, commits, readmeHtml]) => {
+        const totalBytes = Object.values(langs).reduce((a, b) => a + b, 0);
+        const languages = Object.entries(langs)
+          .map(([name, bytes]) => ({ name, percent: totalBytes ? (bytes / totalBytes) * 100 : 0 }))
+          .sort((a, b) => b.percent - a.percent);
+
+        const c = commits[0];
+        const lastCommit = c
+          ? {
+              message: c.commit.message.split('\n')[0],
+              date: c.commit.author?.date || c.commit.committer?.date,
+              sha: c.sha.slice(0, 7),
+              url: c.html_url,
+            }
+          : null;
+
+        return {
+          languages,
+          lastCommit,
+          readme: readmeHtml ? cleanReadme(readmeHtml, owner, repo) : null,
+        };
+      })
+      .catch((err) => {
+        detailsCache.delete(key);
+        throw err;
+      });
+    detailsCache.set(key, promise);
   }
+  return detailsCache.get(key);
+}
+
+/** Fix relative image/link paths in the README and strip anything executable. */
+function cleanReadme(html, owner, repo) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const isAbsolute = (url) => /^(https?:|data:|mailto:|#)/i.test(url);
+  const clean = (path) => path.replace(/^\.?\//, '');
+
+  doc.querySelectorAll('script, iframe, style, object, embed, form').forEach((el) => el.remove());
+  doc.querySelectorAll('*').forEach((el) => {
+    [...el.attributes].forEach((attr) => {
+      if (attr.name.startsWith('on')) el.removeAttribute(attr.name);
+    });
+  });
+  doc.querySelectorAll('img[src]').forEach((img) => {
+    const src = img.getAttribute('src');
+    if (!isAbsolute(src)) {
+      img.setAttribute('src', `https://raw.githubusercontent.com/${owner}/${repo}/HEAD/${clean(src)}`);
+    }
+    img.setAttribute('loading', 'lazy');
+  });
+  doc.querySelectorAll('a[href]').forEach((a) => {
+    const href = a.getAttribute('href');
+    if (href.startsWith('#')) return;
+    if (/^javascript:/i.test(href)) {
+      a.removeAttribute('href');
+      return;
+    }
+    if (!isAbsolute(href)) {
+      a.setAttribute('href', `https://github.com/${owner}/${repo}/blob/HEAD/${clean(href)}`);
+    }
+    a.setAttribute('target', '_blank');
+    a.setAttribute('rel', 'noopener noreferrer');
+  });
+  return doc.body.innerHTML;
+}
+
+/* ── Helpers ───────────────────────────────────────────────── */
+
+/** { owner, repo } from any GitHub URL (handles .git, /tree/master, /blob/...) */
+export function repoFromUrl(url) {
+  try {
+    const [, owner = '', repo = ''] = new URL(url).pathname.split('/');
+    return { owner, repo: repo.replace(/\.git$/, '') };
+  } catch {
+    return { owner: '', repo: '' };
+  }
+}
+
+export function repoNameFromUrl(url) {
+  return repoFromUrl(url).repo.toLowerCase();
 }
 
 export function timeAgo(dateString) {
@@ -178,4 +190,6 @@ export const LANG_COLORS = {
   HTML: '#e34c26',
   CSS: '#563d7c',
   PHP: '#4F5D95',
+  Dockerfile: '#384d54',
+  Shell: '#89e051',
 };
