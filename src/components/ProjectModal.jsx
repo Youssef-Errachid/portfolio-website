@@ -6,7 +6,8 @@ import { fetchRepoDetails, repoFromUrl, timeAgo, LANG_COLORS } from '../hooks/us
  * Project details popup: real language breakdown, latest commit and README,
  * all fetched from the GitHub REST API only when the visitor opens it.
  */
-export default function ProjectModal({ project, live, onClose }) {
+export default function ProjectModal({ project, live, demo, onClose }) {
+  const demoUrl = demo || live?.homepage;
   const { owner, repo } = repoFromUrl(project.github);
   const [state, setState] = useState({ loading: true, data: null, error: null });
   const closeRef = useRef(null);
@@ -64,13 +65,48 @@ export default function ProjectModal({ project, live, onClose }) {
             </div>
           )}
 
-          <p className="pm-desc">{project.desc}</p>
+          <p className="pm-desc">{project.overview || project.desc}</p>
 
           <div className="project-tech">
             {project.tech.map((t) => (
               <span key={t}>{t}</span>
             ))}
           </div>
+
+          {/* Your own write-up (optional fields in PROJECTS) */}
+          {project.features?.length > 0 && (
+            <div className="pm-section">
+              <p className="gh-subtitle">Key features</p>
+              <ul className="pm-features">
+                {project.features.map((f) => (
+                  <li key={f}>
+                    <i className="fas fa-caret-right"></i>
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {project.challenges && (
+            <div className="pm-section">
+              <p className="gh-subtitle">Challenges &amp; what I learned</p>
+              <p className="pm-text">{project.challenges}</p>
+            </div>
+          )}
+
+          {project.screenshots?.length > 0 && (
+            <div className="pm-section">
+              <p className="gh-subtitle">Screenshots</p>
+              <div className="pm-shots">
+                {project.screenshots.map((src) => (
+                  <a key={src} href={src} target="_blank" rel="noopener noreferrer">
+                    <img src={src} alt={`${project.title} screenshot`} loading="lazy" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
 
           {loading && (
             <div className="pm-loading">
@@ -133,8 +169,8 @@ export default function ProjectModal({ project, live, onClose }) {
             <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-fill">
               <i className="fab fa-github" style={{ marginRight: '8px' }}></i>View code
             </a>
-            {live?.homepage && (
-              <a href={live.homepage} target="_blank" rel="noopener noreferrer" className="btn">
+            {demoUrl && (
+              <a href={demoUrl} target="_blank" rel="noopener noreferrer" className="btn">
                 <i className="fas fa-external-link-alt" style={{ marginRight: '8px' }}></i>Live demo
               </a>
             )}
@@ -145,3 +181,4 @@ export default function ProjectModal({ project, live, onClose }) {
     document.body
   );
 }
+

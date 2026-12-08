@@ -74,7 +74,7 @@ export function fetchRepoDetails(owner, repo) {
   if (!detailsCache.has(key)) {
     const base = `${API}/repos/${owner}/${repo}`;
     const promise = Promise.all([
-      getJson(`${base}/languages`),
+      getJson(`${base}/languages`).catch(() => ({})), // missing/renamed repo → just skip
       getJson(`${base}/commits?per_page=1`).catch(() => []), // empty repos answer 409
       fetch(`${base}/readme`, { headers: { Accept: 'application/vnd.github.html+json' } })
         .then((res) => (res.ok ? res.text() : null))
@@ -193,3 +193,4 @@ export const LANG_COLORS = {
   Dockerfile: '#384d54',
   Shell: '#89e051',
 };
+

@@ -3,6 +3,17 @@ import { useGithub, repoNameFromUrl, LANG_COLORS, timeAgo } from '../hooks/useGi
 import GithubActivity from './GithubActivity';
 import ProjectModal from './ProjectModal';
 
+/**
+ * Each project can also have OPTIONAL fields that only show in the details popup:
+ *
+ *   overview: 'A longer paragraph about the project, the problem it solves, your role...',
+ *   features: ['Feature one', 'Feature two', 'Feature three'],
+ *   challenges: 'What was hard and how you solved it.',
+ *   demo: 'https://your-live-demo.com',   // overrides the GitHub "Website" field
+ *   screenshots: ['/images/finpay-2.png', '/images/finpay-3.png'],
+ *
+ * Leave them out and the popup simply skips those sections.
+ */
 const PROJECTS = [
   {
     id: 'e-social',
@@ -29,7 +40,7 @@ const PROJECTS = [
     cat: 'java',
     img: '/images/XTrade.png',
     alt: 'XTrade – Simplified Trading System',
-    github: 'https://github.com/Youssef-Errachid/Xtrade-App-',
+    github: 'https://github.com/Youssef-Errachid/Xtrade-App',
     title: 'XTrade – Simplified Trading System',
     desc: 'A Java console app that simulates trading with portfolios, asset transactions, and transaction history tracking.',
     tech: ['Java', 'OOP', 'Console App', 'Data Validation'],
@@ -79,7 +90,7 @@ const PROJECTS = [
     cat: 'javascript',
     img: '/images/calculator.png',
     alt: 'JavaScript Console Calculator App',
-    github: 'https://github.com/Youssef-Errachid/calculator-project-.git',
+    github: 'https://github.com/Youssef-Errachid/calculator-project',
     title: 'JS CALCULATOR – JavaScript Console App',
     desc: 'A Node.js console calculator for arithmetic and scientific operations with history tracking and validation.',
     tech: ['JavaScript', 'Node.js', 'Console App', 'Data Validation', 'Data Structures'],
@@ -124,6 +135,9 @@ export default function Projects() {
   const closeModal = useCallback(() => setSelected(null), []);
   const github = useGithub();
   const repoMap = github.data?.repoMap || {};
+
+  // Stop clicks on links inside a card from also opening the popup
+  const stop = (e) => e.stopPropagation();
 
   const visible = PROJECTS.filter(
     (p) => activeFilter === 'all' || p.cat === activeFilter
@@ -192,38 +206,45 @@ export default function Projects() {
 
       <div className="projects-grid projects-track" ref={trackRef} onScroll={updateEdges}>
         {visible.map((p) => {
-          const live = repoMap[repoNameFromUrl(p.github)];
+          const repoLive = repoMap[repoNameFromUrl(p.github)];
+          const live = p.demo ? { ...repoLive, homepage: p.demo } : repoLive;
           return (
-            <div key={p.id} className="project reveal active" data-cat={p.cat}>
-              <button
-                type="button"
-                className="project-img project-img-btn"
-                onClick={() => setSelected(p)}
-                aria-label={`Open details for ${p.title}`}
-              >
+            <div
+              key={p.id}
+              className="project project-clickable reveal active"
+              data-cat={p.cat}
+              role="button"
+              tabIndex={0}
+              aria-label={`Open details for ${p.title}`}
+              onClick={() => setSelected(p)}
+              onKeyDown={(e) => {
+                if (e.target !== e.currentTarget) return;
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setSelected(p);
+                }
+              }}
+            >
+              <div className="project-img">
                 <img src={p.img} alt={p.alt} />
-              </button>
+              </div>
               <div className="project-content">
                 <div className="project-top">
                   <i className="far fa-folder folder-icon"></i>
                   <div className="project-links">
                     {live?.homepage && (
-                      <a href={live.homepage} target="_blank" rel="noopener noreferrer" aria-label="Live demo">
+                      <a href={live.homepage} target="_blank" rel="noopener noreferrer" aria-label="Live demo" onClick={stop}>
                         <i className="fas fa-external-link-alt"></i>
                       </a>
                     )}
-                    <a href={p.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+                    <a href={p.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" onClick={stop}>
                       <i className="fab fa-github"></i>
                     </a>
                   </div>
                 </div>
-                <h3 className="project-title">
-                  <a href={p.github} target="_blank" rel="noopener noreferrer">
-                    {p.title}
-                  </a>
-                </h3>
+                <h3 className="project-title">{p.title}</h3>
 
-                {live && (
+                {repoLive && (
                   <div className="project-gh-meta">
                     {live.language && (
                       <span>
@@ -243,9 +264,19 @@ export default function Projects() {
                     <span key={t}>{t}</span>
                   ))}
                 </div>
-                <button type="button" className="project-details-btn" onClick={() => setSelected(p)}>
-                  View details <i className="fas fa-arrow-right"></i>
-                </button>
+                <div className="project-footer">
+                  <button
+                    type="button"
+                    className="project-more-btn"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelected(p);
+                    }}
+                    tabIndex={-1}
+                  >
+                    More <i className="fas fa-plus"></i>
+                  </button>
+                </div>
               </div>
             </div>
           );
@@ -272,9 +303,11 @@ export default function Projects() {
           key={selected.id}
           project={selected}
           live={repoMap[repoNameFromUrl(selected.github)]}
+          demo={selected.demo}
           onClose={closeModal}
         />
       )}
     </section>
   );
 }
+

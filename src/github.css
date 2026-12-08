@@ -414,35 +414,6 @@
   color: var(--text-dark);
 }
 
-/* ── Project card: details trigger ───────────────────────────── */
-.project-img-btn {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: none;
-  cursor: pointer;
-}
-.project-details-btn {
-  align-self: flex-start;
-  margin-top: 18px;
-  padding: 0;
-  background: none;
-  border: none;
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.project-details-btn i {
-  transition: transform 0.25s ease;
-}
-.project-details-btn:hover i {
-  transform: translateX(4px);
-}
-
 /* ── Project details popup ───────────────────────────────────── */
 .pm-backdrop {
   position: fixed;
@@ -704,4 +675,86 @@
   .carousel-arrow {
     display: none; /* swipe on touch screens */
   }
+}
+
+/* ── Clickable project cards + "More" button ─────────────────── */
+.project-clickable {
+  cursor: pointer;
+}
+.project-clickable:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.project-clickable .project-title {
+  transition: var(--transition);
+}
+.project-clickable:hover .project-title {
+  color: var(--accent);
+}
+.project-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+.project-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--accent-tint);
+  border: 1px solid rgba(100, 255, 218, 0.3);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.project-more-btn i {
+  font-size: 10px;
+  transition: transform 0.25s ease;
+}
+.project-more-btn:hover,
+.project-clickable:hover .project-more-btn {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+.project-more-btn:hover i,
+.project-clickable:hover .project-more-btn i {
+  transform: rotate(90deg);
+}
+
+/* Popup: your own write-up */
+.pm-text {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.pm-features {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+.pm-features li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.pm-features i {
+  color: var(--accent);
+}
+.pm-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+.pm-shots img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: var(--transition);
+}
+.pm-shots a:hover img {
+  border-color: rgba(100, 255, 218, 0.4);
 }
