@@ -18,12 +18,15 @@ async function getJson(url, accept = 'application/vnd.github+json') {
 
 /** Fallback when the build-time snapshot is missing: call the API from the browser. */
 async function loadLive() {
+  const cacheBust = `?_=${Date.now()}`;
   const [user, repos, events] = await Promise.all([
-    getJson(`${API}/users/${GITHUB_USERNAME}`),
-    getJson(`${API}/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`),
-    getJson(`${API}/users/${GITHUB_USERNAME}/events/public?per_page=100`).catch(() => []),
+    getJson(`${API}/users/${GITHUB_USERNAME}${cacheBust}`),
+    getJson(`${API}/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated${cacheBust}`),
+    getJson(`${API}/users/${GITHUB_USERNAME}/events/public?per_page=100${cacheBust}`).catch(() => []),
   ]);
-  return shapeGithubData({ user, repos, events });
+  const data = shapeGithubData({ user, repos, events });
+  // Add fetch timestamp to verify refresh works
+  return { ...data, fetchedAt: new Date().toISOString() };
 }
 
 // One request shared by every component that uses the hook (Hero + Projects)
@@ -67,7 +70,7 @@ export function useGithub() {
   useEffect(() => {
     let alive = true;
     loadGithubData()
-      .then((data) => alive && setState({ data, loading: false, error: null }))
+      .then((data) => alive && setState({ data: { ...data, fetchedAt: data.fetchedAt || new Date().toISOString() }, loading: false, error: null }))
       .catch((err) => alive && setState({ data: null, loading: false, error: err.message }));
     return () => {
       alive = false;

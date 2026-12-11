@@ -246,6 +246,11 @@ export default function Header({ activeSection }) {
             >
               <RefreshIcon />
             </button>
+            {githubData?.fetchedAt && (
+              <span className="refresh-timestamp" title="Last fetch time">
+                {new Date(githubData.fetchedAt).toLocaleTimeString()}
+              </span>
+            )}
           </div>
 
           <button
