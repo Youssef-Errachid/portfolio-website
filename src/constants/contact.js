@@ -5,7 +5,7 @@ export const CONTACT_INFO = {
   github: 'https://github.com/Youssef-Errachid',
   linkedin: 'https://linkedin.com/in/youssef-errachid',
   x: 'https://x.com/Y_Errachid',
-  instagram: 'https://instagram.com/yousseferrachid',
+  instagram: 'https://www.instagram.com/yousseferrachid01',
   youtube: 'https://www.youtube.com/@Y_Errachid',
   facebook: 'https://www.facebook.com/youssef.errachid.56',
 };
