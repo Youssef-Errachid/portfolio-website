@@ -61,9 +61,10 @@ export function useGithub() {
     try {
       // For refresh, always use live API to get fresh data
       const data = await loadLive();
-      setState({ data, loading: false, error: null });
+      setState(prev => ({ ...prev, data, loading: false, error: null }));
     } catch (err) {
-      setState({ data: null, loading: false, error: err.message });
+      // On error, keep existing data, just update error state
+      setState(prev => ({ ...prev, loading: false, error: err.message }));
     }
   }, []);
 
@@ -71,7 +72,7 @@ export function useGithub() {
     let alive = true;
     loadGithubData()
       .then((data) => alive && setState({ data: { ...data, fetchedAt: data.fetchedAt || new Date().toISOString() }, loading: false, error: null }))
-      .catch((err) => alive && setState({ data: null, loading: false, error: err.message }));
+      .catch((err) => alive && setState(prev => ({ ...prev, loading: false, error: err.message })));
     return () => {
       alive = false;
     };
