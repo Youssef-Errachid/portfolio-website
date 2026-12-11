@@ -56,7 +56,8 @@ export function useGithub() {
   const loadData = useCallback(async () => {
     dataPromise = null; // force fresh fetch
     try {
-      const data = await loadGithubData();
+      // For refresh, always use live API to get fresh data
+      const data = await loadLive();
       setState({ data, loading: false, error: null });
     } catch (err) {
       setState({ data: null, loading: false, error: err.message });
