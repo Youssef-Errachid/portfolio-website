@@ -256,11 +256,35 @@ section {
 }
 
 .social-rail a:hover {
-  background: var(--accent);
-  border-color: var(--accent);
   color: var(--bg-primary);
   transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(100, 255, 218, 0.28);
+}
+
+/* Brand-specific hover colors */
+.social-rail li:nth-child(1) a:hover { /* X */
+  background: #000000;
+  border-color: #000000;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+.social-rail li:nth-child(2) a:hover { /* Instagram */
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  border-color: transparent;
+  box-shadow: 0 8px 24px rgba(220, 39, 67, 0.4);
+}
+.social-rail li:nth-child(3) a:hover { /* YouTube */
+  background: #FF0000;
+  border-color: #FF0000;
+  box-shadow: 0 8px 24px rgba(255, 0, 0, 0.4);
+}
+.social-rail li:nth-child(4) a:hover { /* Facebook */
+  background: #1877F2;
+  border-color: #1877F2;
+  box-shadow: 0 8px 24px rgba(24, 119, 242, 0.4);
+}
+.social-rail li:nth-child(5) a:hover { /* WhatsApp */
+  background: #25D366;
+  border-color: #25D366;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
 }
 
 .email-rail a {
@@ -1030,6 +1054,51 @@ footer a:hover {
   display: none;
   margin-bottom: 10px;
 }
+.footer-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-dark);
+  font-size: 18px;
+  transition: var(--transition);
+}
+.footer-socials a:hover {
+  color: var(--bg-primary);
+  transform: translateY(-3px);
+}
+
+/* Footer social brand-specific hover colors */
+.footer-socials a:nth-child(1):hover { /* GitHub */
+  background: #24292F;
+  border-color: #24292F;
+  box-shadow: 0 8px 24px rgba(36, 41, 47, 0.4);
+}
+.footer-socials a:nth-child(2):hover { /* LinkedIn */
+  background: #0A66C2;
+  border-color: #0A66C2;
+  box-shadow: 0 8px 24px rgba(10, 102, 194, 0.4);
+}
+.footer-socials a:nth-child(3):hover { /* X */
+  background: #000000;
+  border-color: #000000;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+.footer-socials a:nth-child(4):hover { /* Instagram */
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  border-color: transparent;
+  box-shadow: 0 8px 24px rgba(220, 39, 67, 0.4);
+}
+.footer-socials a:nth-child(5):hover { /* YouTube */
+  background: #FF0000;
+  border-color: #FF0000;
+  box-shadow: 0 8px 24px rgba(255, 0, 0, 0.4);
+}
+
 @media (max-width: 1024px) {
   .footer-socials {
     display: flex;

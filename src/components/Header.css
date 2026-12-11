@@ -374,11 +374,25 @@
 }
 
 .social-circle:hover {
-  background: var(--accent);
-  border-color: var(--accent);
   color: var(--bg-primary);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(100, 255, 218, 0.28);
+}
+
+/* Header social brand-specific hover colors */
+.header-socials a:nth-child(1):hover { /* LinkedIn */
+  background: #0A66C2;
+  border-color: #0A66C2;
+  box-shadow: 0 8px 24px rgba(10, 102, 194, 0.4);
+}
+.header-socials a:nth-child(2):hover { /* GitHub */
+  background: #24292F;
+  border-color: #24292F;
+  box-shadow: 0 8px 24px rgba(36, 41, 47, 0.4);
+}
+.header-socials a:nth-child(3):hover { /* WhatsApp */
+  background: #25D366;
+  border-color: #25D366;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
 }
 
 .social-circle:focus-visible {
