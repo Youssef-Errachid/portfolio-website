@@ -1,5 +1,5 @@
 import { useTypewriter } from "../hooks/useTypewriter";
-import LastPush from "./LastPush";
+import { LastPush } from "../features/github/components";
 
 /**
  * Hero section with typewriter effect, profile image, and CTA buttons.

@@ -4,11 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/fetch-github.mjs",
+    "predev": "node scripts/github/fetch.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/fetch-github.mjs --force",
+    "prebuild": "node scripts/github/fetch.mjs --force",
     "build": "vite build",
-    "github:fetch": "node scripts/fetch-github.mjs --force",
+    "github:fetch": "node scripts/github/fetch.mjs --force",
     "lint": "oxlint",
     "preview": "vite preview"
   },
@@ -21,6 +21,8 @@
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.4",
+    "dompurify": "^3.5.1",
+    "jsdom": "^29.1.1",
     "oxlint": "^1.75.0",
     "vite": "^8.2.0"
   }

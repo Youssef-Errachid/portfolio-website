@@ -1,7 +1,8 @@
-# Rebuilds the site on Netlify once a day so the GitHub data
+# Rebuilds the site once a day so the GitHub data
 # (contributions, activity, stars...) stays fresh without a new commit.
-# Needs a repo secret NETLIFY_BUILD_HOOK (see setup steps).
-name: Daily Netlify rebuild
+# Works with any host that provides a deploy hook URL (Netlify, Vercel, etc.).
+# Needs a repo secret DEPLOY_HOOK_URL (see setup steps).
+name: Daily rebuild
 
 on:
   schedule:
@@ -12,11 +13,11 @@ jobs:
   rebuild:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Netlify build hook
+      - name: Trigger deploy hook
         env:
-          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+          HOOK: ${{ secrets.DEPLOY_HOOK_URL }}
         run: |
           if [ -z "$HOOK" ]; then
-            echo "NETLIFY_BUILD_HOOK secret is not set" && exit 1
+            echo "DEPLOY_HOOK_URL secret is not set" && exit 1
           fi
           curl -fsS -X POST -d '{}' "$HOOK"

@@ -1,4 +1,4 @@
-import { timeAgo } from '../hooks/useGithub';
+import { timeAgo } from '../utils';
 
 /** Recent public GitHub activity (pushes, new repos, PRs, stars...). */
 export default function ActivityFeed({ items, login }) {

@@ -1,7 +1,6 @@
-import { GITHUB_USERNAME, LANG_COLORS, timeAgo } from '../hooks/useGithub';
+import { GITHUB_USERNAME, LANG_COLORS, timeAgo, formatGeneratedAt } from '../utils';
 import ContributionGraph from './ContributionGraph';
 import ActivityFeed from './ActivityFeed';
-import '../github.css';
 
 /**
  * Live GitHub panel: profile stats, top languages, contribution heatmap,
@@ -10,7 +9,6 @@ import '../github.css';
  */
 export default function GithubActivity({ github }) {
   const { data, loading, error } = github;
-  const profileUrl = `https://github.com/${GITHUB_USERNAME}`;
 
   const repos = data?.pinned?.length ? data.pinned : data?.latest || [];
   const reposTitle = data?.pinned?.length ? 'Pinned repositories' : 'Recently updated';
@@ -19,7 +17,7 @@ export default function GithubActivity({ github }) {
     <div className="gh-wrapper reveal active">
       {loading && <GithubSkeleton />}
 
-      {error && <p className="gh-error">Couldn&apos;t load live GitHub data — {error}</p>}
+      {error && <p className="gh-error">Couldn&apos;t load GitHub data — {error}</p>}
 
       {data && (
         <>
@@ -28,7 +26,7 @@ export default function GithubActivity({ github }) {
             <img src={data.profile.avatar} alt={data.profile.name} className="gh-avatar" />
             <div className="gh-profile-info">
               <p className="gh-label">
-                <span className="gh-live-dot"></span> Live from GitHub
+                <span className="gh-live-dot"></span> {formatGeneratedAt(data.generatedAt)}
               </p>
               <h3 className="gh-name">@{data.profile.login}</h3>
               {data.profile.bio && <p className="gh-bio">{data.profile.bio}</p>}
@@ -97,7 +95,7 @@ export default function GithubActivity({ github }) {
       )}
 
       <div className="gh-cta">
-        <a href={profileUrl} target="_blank" rel="noopener noreferrer" className="btn" id="github-cta-btn">
+        <a href={`https://github.com/${GITHUB_USERNAME}`} target="_blank" rel="noopener noreferrer" className="btn" id="github-cta-btn">
           <i className="fab fa-github" style={{ marginRight: '10px' }}></i>View all on GitHub
         </a>
       </div>

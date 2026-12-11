@@ -1,14 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { CONTACT_INFO } from '../constants/contact';
 import { NAV_LINKS } from '../constants/navigation';
-import { useGithub } from '../hooks/useGithub';
+import { useGithub } from '../features/github/GithubProvider';
 import {
   CircleArrowIcon,
   HamburgerIcon,
   WhatsAppIcon,
   GitHubIcon,
   LinkedInIcon,
-  RefreshIcon,
 } from './ui/index';
 import './Header.css';
 
@@ -18,7 +17,7 @@ const CHARS = '!<>-_\\/[]{}—=+*^?#';
 export default function Header({ activeSection }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { data: githubData, loading, refresh } = useGithub();
+  const { data: githubData } = useGithub();
 
   const logoTextRef = useRef(null);
   const logoBracketRef = useRef(null);
@@ -245,20 +244,6 @@ export default function Header({ activeSection }) {
             >
               <WhatsAppIcon />
             </a>
-            <button
-              type="button"
-              className={`social-circle refresh-btn ${loading ? 'loading' : ''}`}
-              aria-label="Refresh GitHub data"
-              onClick={refresh}
-              disabled={loading}
-            >
-              <RefreshIcon />
-            </button>
-            {githubData?.fetchedAt && (
-              <span className="refresh-timestamp" title="Last fetch time">
-                {new Date(githubData.fetchedAt).toLocaleTimeString()}
-              </span>
-            )}
           </div>
 
           <button

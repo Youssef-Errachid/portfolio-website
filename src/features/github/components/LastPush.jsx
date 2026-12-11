@@ -1,9 +1,7 @@
-import { useGithub, timeAgo } from '../hooks/useGithub';
-import '../github.css';
+import { timeAgo } from '../utils';
 
 /** Small "Last pushed to X · 2 hours ago" line for the Hero section. */
-export default function LastPush() {
-  const { data } = useGithub();
+export default function LastPush({ data }) {
   if (!data?.lastPush) return null;
 
   const { repo, url, at } = data.lastPush;
