@@ -6,6 +6,6 @@ export const CONTACT_INFO = {
   linkedin: 'https://linkedin.com/in/youssef-errachid',
   x: 'https://x.com/Y_Errachid',
   instagram: 'https://instagram.com/yousseferrachid',
-  youtube: 'https://youtube.com/@yousseferrachid',
+  youtube: 'https://www.youtube.com/@Y_Errachid',
   facebook: 'https://facebook.com/yousseferrachid',
 };
