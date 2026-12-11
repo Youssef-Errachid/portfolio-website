@@ -9,6 +9,7 @@ import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import { CONTACT_INFO } from './constants/contact';
 
 /**
  * Root application component.
@@ -50,27 +51,27 @@ export default function App() {
       <nav className="social-rail" aria-label="Social links">
         <ul>
           <li>
-            <a href="https://x.com/yousseferrachid" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <a href={CONTACT_INFO.x} target="_blank" rel="noopener noreferrer" aria-label="X">
               <i className="fab fa-x-twitter"></i>
             </a>
           </li>
           <li>
-            <a href="https://instagram.com/yousseferrachid" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <a href={CONTACT_INFO.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <i className="fab fa-instagram"></i>
             </a>
           </li>
           <li>
-            <a href="https://youtube.com/@yousseferrachid" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <a href={CONTACT_INFO.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube">
               <i className="fab fa-youtube"></i>
             </a>
           </li>
           <li>
-            <a href="https://facebook.com/yousseferrachid" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <a href={CONTACT_INFO.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
               <i className="fab fa-facebook-f"></i>
             </a>
           </li>
           <li>
-            <a href="https://wa.me/212780769587" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <a href={CONTACT_INFO.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
               <i className="fab fa-whatsapp"></i>
             </a>
           </li>
