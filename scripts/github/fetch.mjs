@@ -77,7 +77,7 @@ query ($login: String!, $repoNames: [String!]!) {
         isFork
         primaryLanguage { name }
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
-          edges { size name }
+          edges { size node { name color } }
         }
         defaultBranchRef {
           target {
@@ -105,7 +105,7 @@ query ($login: String!, $repoNames: [String!]!) {
       nodes {
         name
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
-          edges { size name }
+          edges { size node { name color } }
         }
         defaultBranchRef {
           target {
@@ -218,10 +218,11 @@ try {
     for (const repo of graph.repositories.nodes) {
       const key = `${GITHUB_USERNAME}/${repo.name}`.toLowerCase();
       if (!repo.isFork) {
-        // Languages: compute by bytes from GraphQL
+        // Languages: compute by bytes from GraphQL (edge.node has name and color)
         const totalBytes = repo.languages?.edges?.reduce((sum, e) => sum + e.size, 0) || 0;
         const languages = repo.languages?.edges?.map((e) => ({
-          name: e.name,
+          name: e.node?.name,
+          color: e.node?.color,
           percent: totalBytes ? Math.round((e.size / totalBytes) * 10000) / 100 : 0,
         })) || [];
 
@@ -254,15 +255,33 @@ try {
   await writeFile(tempFile, JSON.stringify(data));
   await rename(tempFile, OUT);
 
+  // Check projectDetails coverage for PROJECTS
+  const projectKeys = [
+    'youssef-errachid/e-social-systems',
+    'youssef-errachid/finpay',
+    'youssef-errachid/xtrade-app',
+    'youssef-errachid/e-bank-bank-management-system',
+    'youssef-errachid/system-de-gestion-de-cours-en-line',
+    'youssef-errachid/library-management-system',
+    'youssef-errachid/todo-list-manager',
+    'youssef-errachid/calculator-project',
+    'youssef-errachid/rock-paper-scissrock-paper-scissors-gameors-game',
+    'youssef-errachid/math-quiz-game',
+  ];
+  const projectDetailsKeys = Object.keys(data.projectDetails);
+  const missingProjects = projectKeys.filter(k => !projectDetailsKeys.includes(k));
+
   console.log(
     `[github] Saved ${repos.length} repos, ${data.activity.length} activity items, ` +
       `${data.calendar.total} contributions (${data.calendar.source}${token ? '' : ' — add GITHUB_TOKEN for full year + pinned + project details'})`
   );
-
-  if (data.pinned.length === 0) {
-    console.log('[github] NOTE: No pinned repos (no token or none set on GitHub).');
+  console.log(`[github] calendar.source: ${data.calendar.source}`);
+  console.log(`[github] pinned repos: ${data.pinned.length}`);
+  console.log(`[github] projectDetails entries: ${projectDetailsKeys.length}`);
+  console.log(`[github] projectDetails coverage: ${projectDetailsKeys.length}/${projectKeys.length}`);
+  if (missingProjects.length > 0) {
+    console.log(`[github] WARNING: Missing projectDetails for: ${missingProjects.join(', ')}`);
   }
-  console.log(`[github] projectDetails entries: ${Object.keys(data.projectDetails).length}`);
   console.log(`[github] File size: ${(JSON.stringify(data).length / 1024).toFixed(1)} KB`);
 } catch (err) {
   console.warn(`[github] Could not fetch GitHub data: ${err.message}`);
