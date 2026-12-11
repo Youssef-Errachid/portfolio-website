@@ -400,6 +400,31 @@
   outline-offset: 2px;
 }
 
+.refresh-btn {
+  background: var(--bg-tertiary);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-dark);
+}
+.refresh-btn:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg-primary);
+  box-shadow: 0 8px 24px rgba(100, 255, 218, 0.28);
+}
+.refresh-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Spin animation for loading state */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.refresh-btn.loading .refresh-btn svg {
+  animation: spin 1s linear infinite;
+}
+
 /* Mobile Menu Toggle */
 .menu-toggle {
   display: none;

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { GITHUB_USERNAME, shapeGithubData } from '../lib/github-shape';
 
 export { GITHUB_USERNAME };
@@ -46,11 +46,22 @@ function loadGithubData() {
 }
 
 /**
- * GitHub data for the portfolio. Returns { data, loading, error }.
+ * GitHub data for the portfolio. Returns { data, loading, error, refresh }.
  * Reads /github-data.json (generated at build time), falls back to the live API.
+ * Call refresh() to force a fresh fetch from the live GitHub API.
  */
 export function useGithub() {
   const [state, setState] = useState({ data: null, loading: true, error: null });
+
+  const loadData = useCallback(async () => {
+    dataPromise = null; // force fresh fetch
+    try {
+      const data = await loadGithubData();
+      setState({ data, loading: false, error: null });
+    } catch (err) {
+      setState({ data: null, loading: false, error: err.message });
+    }
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -62,7 +73,15 @@ export function useGithub() {
     };
   }, []);
 
-  return state;
+  // Optional: auto-refresh every 10 minutes
+  useEffect(() => {
+    const interval = setInterval(() => {
+      loadData();
+    }, 10 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, [loadData]);
+
+  return { ...state, refresh: loadData };
 }
 
 /* ── Per-project details (loaded on click, cached in memory) ── */

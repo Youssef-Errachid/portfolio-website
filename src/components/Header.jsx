@@ -8,6 +8,7 @@ import {
   WhatsAppIcon,
   GitHubIcon,
   LinkedInIcon,
+  RefreshIcon,
 } from './ui/index';
 import './Header.css';
 
@@ -17,7 +18,7 @@ const CHARS = '!<>-_\\/[]{}—=+*^?#';
 export default function Header({ activeSection }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { data: githubData } = useGithub();
+  const { data: githubData, loading, refresh } = useGithub();
 
   const logoTextRef = useRef(null);
   const logoBracketRef = useRef(null);
@@ -236,6 +237,15 @@ export default function Header({ activeSection }) {
             >
               <WhatsAppIcon />
             </a>
+            <button
+              type="button"
+              className={`social-circle refresh-btn ${loading ? 'loading' : ''}`}
+              aria-label="Refresh GitHub data"
+              onClick={refresh}
+              disabled={loading}
+            >
+              <RefreshIcon />
+            </button>
           </div>
 
           <button
