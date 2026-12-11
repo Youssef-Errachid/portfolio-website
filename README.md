@@ -45,6 +45,12 @@ To run this project locally, follow these steps:
 4.  **Open in your browser:**
     Navigate to `http://localhost:5173`
 
+### GitHub Data
+
+The build refreshes a static GitHub snapshot from the account's public repositories. `GITHUB_TOKEN` is optional and enables the full contribution calendar, pinned repositories, and project details. Set it in `.env.local` for local development or as a Netlify build environment variable for deployed builds.
+
+If the refresh fails, the build keeps any existing snapshot and continues. If there is no snapshot, the GitHub sections show an unavailable state. Set `REQUIRE_GITHUB_TOKEN=1` to make the build require a token and fail if the refresh fails.
+
 ## 📂 Project Structure
 
 *   `public/`: Contains static assets like images and the CV file.

@@ -12,7 +12,7 @@
  * AND to fetch project details (languages, last commit, README) for each project.
  *
  * This script validates data before writing, writes atomically, and exits non-zero
- * on validation failure when REQUIRE_GITHUB_TOKEN=1 or in CI without a token.
+ * on fetch or validation failure only when REQUIRE_GITHUB_TOKEN=1.
  */
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -31,7 +31,7 @@ const token = process.env.GITHUB_TOKEN;
 const force = process.argv.includes('--force') || process.env.CI || process.env.NETLIFY || process.env.VERCEL;
 const requireToken = process.env.REQUIRE_GITHUB_TOKEN === '1';
 
-if (!force && existsSync(OUT)) {
+if (!force && !requireToken && existsSync(OUT)) {
   const { mtimeMs } = await stat(OUT);
   if (Date.now() - mtimeMs < DEV_MAX_AGE) {
     console.log('[github] Using cached public/github-data.json (run "npm run github:fetch" to refresh)');
@@ -54,7 +54,7 @@ async function rest(path) {
 
 // GraphQL query for: profile, stats, repos (paginated), pinned, calendar, project details
 const QUERY = `
-query ($login: String!, $repoNames: [String!]!) {
+query ($login: String!) {
   user(login: $login) {
     contributionsCollection {
       contributionCalendar {
@@ -136,7 +136,7 @@ async function graphql() {
   const res = await fetch('https://api.github.com/graphql', {
     method: 'POST',
     headers: { ...headers, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ query: QUERY, variables: { login: GITHUB_USERNAME, repoNames: [] } }),
+    body: JSON.stringify({ query: QUERY, variables: { login: GITHUB_USERNAME } }),
   });
   const json = await res.json();
   if (!res.ok || json.errors) {
@@ -190,13 +190,11 @@ function cleanReadme(html, owner, repo) {
 }
 
 try {
-  // Warn if no token in CI/production
+  if (requireToken && !token) {
+    throw new Error('REQUIRE_GITHUB_TOKEN=1 but no GITHUB_TOKEN provided');
+  }
   if ((process.env.CI || process.env.NETLIFY || process.env.VERCEL) && !token) {
     console.warn('[github] WARNING: No GITHUB_TOKEN set in CI/production — calendar will be 30-day only, no pinned repos, no project details (languages, last commit, README).');
-    if (requireToken) {
-      console.error('[github] ERROR: REQUIRE_GITHUB_TOKEN=1 but no GITHUB_TOKEN provided. Exiting.');
-      process.exit(1);
-    }
   }
 
   const [user, repos, events, graph] = await Promise.all([
@@ -207,6 +205,7 @@ try {
       return [];
     }),
     graphql().catch((err) => {
+      if (requireToken) throw err;
       console.warn(`[github] GraphQL skipped: ${err.message}`);
       return null;
     }),
@@ -285,8 +284,8 @@ try {
   console.log(`[github] File size: ${(JSON.stringify(data).length / 1024).toFixed(1)} KB`);
 } catch (err) {
   console.warn(`[github] Could not fetch GitHub data: ${err.message}`);
-  if (requireToken || process.env.CI) {
-    console.error('[github] Validation/fetch failed in CI with REQUIRE_GITHUB_TOKEN. Exiting.');
+  if (requireToken) {
+    console.error('[github] REQUIRE_GITHUB_TOKEN=1: GitHub snapshot refresh failed. Exiting.');
     process.exit(1);
   }
   console.warn(
