@@ -108,7 +108,9 @@ export default function Header({ activeSection }) {
     setMenuOpen(false);
   };
 
-  const avatarUrl = githubData?.profile?.avatar;
+  // Fallback avatar in case GitHub data fails to load
+  const fallbackAvatar = 'https://avatars.githubusercontent.com/u/210685089?v=4';
+  const avatarUrl = githubData?.profile?.avatar || fallbackAvatar;
   const githubUrl = githubData?.profile?.url || 'https://github.com/Youssef-Errachid';
 
   return (
@@ -132,6 +134,12 @@ export default function Header({ activeSection }) {
                     alt=""
                     className="header-avatar"
                     loading="lazy"
+                    onError={(e) => {
+                      if (!e.target.dataset.fallback) {
+                        e.target.dataset.fallback = '1';
+                        e.target.src = 'https://avatars.githubusercontent.com/u/210685089?v=4';
+                      }
+                    }}
                   />
                   <span className="open-to-work-badge" aria-label="Open to work">
                     <span className="open-to-work-text">OPEN TO WORK</span>
