@@ -36,10 +36,6 @@ export function validateShapedData(data, username) {
     throw new Error(`Profile login mismatch: expected ${username}, got ${data.profile?.login}`);
   }
 
-  if (!Array.isArray(data.repos) || data.repos.length === 0) {
-    throw new Error('Repos array is empty or missing');
-  }
-
   // Validate calendar structure
   if (!data.calendar?.weeks || !Array.isArray(data.calendar.weeks)) {
     throw new Error('Invalid calendar structure');
@@ -57,6 +53,9 @@ export function validateShapedData(data, username) {
  * Main shaping function - pure, no side effects.
  */
 export function shapeGithubData({ user, repos, events = [], graph = null, projectDetails = {} }) {
+  if (!Array.isArray(repos) || repos.length === 0) {
+    throw new Error('GitHub repository response is empty or invalid');
+  }
   const own = repos.filter((r) => !r.fork);
 
   const totalStars = own.reduce((sum, r) => sum + r.stargazers_count, 0);
