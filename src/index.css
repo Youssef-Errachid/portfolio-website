@@ -57,6 +57,13 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  padding-top: 136px; /* Fixed header height: top row (64px) + bottom row (72px) */
+}
+
+@media (max-width: 900px) {
+  body {
+    padding-top: 116px; /* Mobile header: top row (56px) + bottom row (60px) */
+  }
 }
 
 /* Custom Scrollbar */
@@ -98,7 +105,7 @@ ul {
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 24px;
   counter-reset: section;
 }
 
@@ -197,174 +204,84 @@ section {
   transform: translateY(-2px);
 }
 
-/* Navbar */
-nav {
+/* Navbar styles moved to Header.css - old Navbar component removed */
+
+/* Side Rails: Social icons (left) + Vertical email (right) */
+.social-rail,
+.email-rail {
   position: fixed;
-  top: 0;
-  width: 100%;
-  z-index: 1000;
-  background: rgba(10, 25, 47, 0.6);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  height: 80px;
-  transition: var(--transition);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-}
-.nav-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 100%;
-  padding: 0 2rem;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-.logo {
-  font-family: var(--font-mono);
-  font-size: 1.5rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-.logo-bracket,
-.logo-slash {
-  color: var(--accent);
-}
-.logo-text {
-  color: var(--text-light);
-  display: inline-block;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-.nav-links li {
-  counter-increment: nav-item;
-}
-.nav-links a {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--text-light);
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  position: relative;
-}
-.nav-links a span {
-  color: var(--accent);
-  margin-bottom: 5px;
-  font-size: 12px;
-}
-.nav-links a::after {
-  content: "";
-  position: absolute;
-  width: 0;
-  height: 1px;
-  bottom: -5px;
-  left: 0;
-  background-color: var(--accent);
-  transition: width 0.3s;
-}
-.nav-links a:hover::after,
-.nav-links a.active::after {
-  width: 100%;
-}
-.nav-links a:hover,
-.nav-links a.active {
-  color: var(--accent);
-}
-
-.nav-links a.btn-fill {
-  color: var(--bg-primary);
-}
-.nav-links a.btn-fill:hover {
-  color: var(--accent);
-}
-
-.hamburger {
-  display: none;
-  background: none;
-  border: none;
-  color: var(--accent);
-  font-size: 1.5rem;
-}
-
-@media (max-width: 768px) {
-  .nav-links {
-    position: fixed;
-    top: 0;
-    right: -100%;
-    height: 100vh;
-    width: 75vw;
-    background-color: var(--bg-secondary);
-    flex-direction: column;
-    justify-content: center;
-    transition: 0.3s ease-in-out;
-    box-shadow: -10px 0 30px -15px rgba(2, 12, 27, 0.7);
-  }
-  .nav-links.nav-active {
-    right: 0;
-  }
-  .hamburger {
-    display: block;
-    z-index: 1001;
-  }
-}
-
-/* Social Sidebars */
-.social-left,
-.email-right {
-  position: fixed;
-  bottom: 0;
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.social-left {
-  /* Move social icons slightly farther from the left edge using 8px scale */
-  left: var(--side-spacing);
-}
-.email-right {
-  /* Move vertical email slightly farther from the right edge using 8px scale */
-  right: var(--side-spacing);
-}
-.social-left ul {
+  z-index: 20;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 20px;
+  pointer-events: none;
 }
-.social-left a,
-.email-right a {
-  padding: 10px;
-  color: var(--text-light);
-  font-size: 20px;
+
+.social-rail {
+  left: 24px;
+  bottom: 24px;
+  transform: none;
+}
+
+.email-rail {
+  right: 24px;
+  bottom: 24px;
+  transform: none;
+}
+
+.social-rail ul {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.social-rail a {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-dark);
+  font-size: 18px;
   transition: var(--transition);
 }
-.email-right a {
+
+.social-rail a:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg-primary);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(100, 255, 218, 0.28);
+}
+
+.email-rail a {
+  pointer-events: auto;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   writing-mode: vertical-rl;
-  transform: translateY(-20px);
+  text-orientation: mixed;
+  color: var(--text-dark);
+  text-decoration: none;
+  transition: var(--transition);
+  padding: 10px 0;
 }
-.social-left a:hover,
-.email-right a:hover {
+
+.email-rail a:hover {
   color: var(--accent);
-  transform: translateY(-5px);
 }
-.email-right a:hover {
-  transform: translateY(-25px);
-}
-.social-left::after,
-.email-right::after {
+
+.social-rail::after,
+.email-rail::after {
   content: "";
   display: block;
   width: 1px;
@@ -372,46 +289,117 @@ nav {
   background-color: var(--text-dark);
   margin: 20px auto 0;
 }
+
 @media (max-width: 1024px) {
-  .social-left,
-  .email-right {
+  .social-rail,
+  .email-rail {
     display: none;
   }
 }
 
 /* Hero Section */
 #hero {
-  min-height: 100vh;
+  min-height: calc(100vh - 136px); /* header height: top row (64px) + bottom row (72px) */
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
   align-items: center;
-  /* Add symmetric horizontal padding so hero content is balanced
-     between left social links and right email. Uses 8px spacing variable. */
-  padding: 0 var(--hero-horizontal);
-  max-width: 1100px;
-  margin: 0 auto;
+  padding: 40px 0 80px;
   position: relative;
-}
-.hero-content {
-  flex: 1;
-  /* Internal horizontal padding for the text column (3 * 8px = 24px)
-     helps text breathe without changing layout structure. */
-  padding: 0 24px;
-}
-.hero-right {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  position: relative;
+  /* Override global section styles */
+  max-width: none;
+  margin: 0;
 }
 
-/* Simple Hero Image */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 64px;
+  align-items: center;
+  width: 100%;
+}
+
+.hero-content {
+  /* text column */
+}
+
+.hero-image-wrapper {
+  /* image column */
+}
+
+/* Hero Typography */
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.hero-title {
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-light);
+  margin: 0 0 8px;
+}
+
+.hero-subtitle {
+  font-size: clamp(24px, 3.5vw, 40px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text-dark);
+  margin: 0 0 24px;
+  min-height: 1.2em; /* prevents layout shift during typing animation */
+}
+
+.typewriter-caret {
+  color: var(--accent);
+  animation: caret-blink 1s ease-in-out infinite;
+}
+
+@keyframes caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.hero-desc {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--text-light);
+  max-width: 540px;
+  margin: 0 0 32px;
+  opacity: 1; /* full opacity for WCAG AA contrast */
+}
+
+/* Hero CTA Buttons */
+.hero-cta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.hero-cta .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  font-size: 14px;
+  height: auto;
+}
+
+.hero-cta .btn i {
+  margin-left: 0;
+}
+
+/* Hero Image */
 .hero-image-simple {
   position: relative;
-  width: 340px;
-  height: 340px;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1;
   border-radius: 18px;
   overflow: hidden;
   box-shadow:
@@ -420,13 +408,16 @@ nav {
   transition:
     box-shadow 0.3s ease,
     transform 0.3s ease;
+  margin: 0 auto;
 }
+
 .hero-image-simple:hover {
   box-shadow:
     0 12px 50px rgba(2, 12, 27, 0.7),
     0 0 0 1px rgba(100, 255, 218, 0.25);
   transform: translateY(-4px);
 }
+
 .hero-img-clean {
   width: 100%;
   height: 100%;
@@ -437,39 +428,66 @@ nav {
     filter 0.3s ease,
     transform 0.4s ease;
 }
+
 .hero-image-simple:hover .hero-img-clean {
   filter: saturate(1.05) contrast(1.05);
   transform: scale(1.03);
 }
 
-/* (legacy image wrapper styles removed) */
+/* LastPush component spacing */
+.last-push {
+  margin-top: 32px;
+}
 
-@media (max-width: 992px) {
+/* Mobile Hero */
+@media (max-width: 900px) {
   #hero {
-    flex-direction: column-reverse;
-    justify-content: center;
-    text-align: center;
-    /* Keep the top spacing but also add modest horizontal padding on small screens
-       so content doesn't touch screen edges (3 * 8px = 24px). */
-    padding: 100px 24px 0;
+    min-height: auto;
+    padding: 60px 0 80px;
   }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
   .hero-content {
-    /* Restore internal horizontal padding for small screens for better breathing room */
-    padding: 0 24px;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
+
   .hero-desc {
-    margin: 20px auto 40px;
+    max-width: 100%;
   }
-  .hero-right {
-    align-items: center;
-    margin-bottom: 50px;
+
+  .hero-cta {
+    justify-content: center;
   }
+
   .hero-image-simple {
-    width: 260px;
-    height: 260px;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: clamp(36px, 8vw, 48px);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(20px, 5vw, 28px);
+  }
+
+  .hero-desc {
+    font-size: 16px;
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 
@@ -1043,103 +1061,35 @@ footer a:hover {
   transition-delay: 0.4s;
 }
 
-/* Background Particle Effect Overlay */
-.particles {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -2;
-  background: var(--bg-primary);
-}
-.gradient-blob {
-  position: fixed;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(
-    circle,
-    rgba(100, 255, 218, 0.1) 0%,
-    rgba(10, 25, 47, 0) 70%
-  );
-  top: -200px;
-  left: -200px;
-  border-radius: 50%;
-  z-index: -1;
-  pointer-events: none;
-  filter: blur(60px);
-  animation: blob-float 20s infinite alternate ease-in-out;
-}
-.gradient-blob.two {
-  top: auto;
-  bottom: -200px;
-  left: auto;
-  right: -200px;
-  background: radial-gradient(
-    circle,
-    rgba(23, 42, 69, 0.7) 0%,
-    rgba(10, 25, 47, 0) 70%
-  );
-  animation: blob-float-two 25s infinite alternate ease-in-out;
-}
-@keyframes blob-float {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    transform: translate(150px, 100px) scale(1.1);
-  }
-}
-@keyframes blob-float-two {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    transform: translate(-100px, -150px) scale(1.2);
-  }
-}
-
-/* ── Bokeh orbs (matching the reference image) ─────────────────────────── */
+/* ── Bokeh orbs - reduced: fewer, larger, slower, lower opacity ──────────── */
 .bokeh-layer {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  /* no overflow:hidden – lets parallax movement breathe */
 }
 
 .bokeh {
   position: absolute;
   border-radius: 50%;
   will-change: transform, opacity;
-  /* JS handles transform; CSS only breathes opacity */
-  animation: bokeh-breathe 7s ease-in-out infinite alternate;
+  animation: bokeh-breathe 12s ease-in-out infinite alternate;
 }
 
-/* ── Teal / cyan cluster – bottom-left (like reference image) ── */
-.bokeh-1  { width: 320px; height: 320px; filter: blur(55px);  background: radial-gradient(circle, rgba(0,210,180,0.55) 0%, transparent 65%); left: 1%;  top: 50%; animation-duration: 9s;  animation-delay: 0s;   }
-.bokeh-2  { width: 200px; height: 200px; filter: blur(40px);  background: radial-gradient(circle, rgba(0,200,170,0.50) 0%, transparent 65%); left: 7%;  top: 62%; animation-duration: 11s; animation-delay: 1s;   }
-.bokeh-3  { width: 140px; height: 140px; filter: blur(30px);  background: radial-gradient(circle, rgba(0,230,200,0.65) 0%, transparent 65%); left: 2%;  top: 70%; animation-duration: 7s;  animation-delay: 2s;   }
-.bokeh-4  { width: 90px;  height: 90px;  filter: blur(20px);  background: radial-gradient(circle, rgba(0,220,190,0.70) 0%, transparent 65%); left: 13%; top: 58%; animation-duration: 13s; animation-delay: 0.5s; }
-.bokeh-5  { width: 60px;  height: 60px;  filter: blur(12px);  background: radial-gradient(circle, rgba(100,255,218,0.80) 0%, transparent 65%); left: 5%;  top: 78%; animation-duration: 10s; animation-delay: 3s;   }
+/* Subtle ambient glow orbs */
+.bokeh-1  { width: 400px; height: 400px; filter: blur(80px); background: radial-gradient(circle, rgba(0,210,180,0.12) 0%, transparent 65%); left: 5%;  top: 55%; animation-duration: 18s; animation-delay: 0s;   }
+.bokeh-2  { width: 280px; height: 280px; filter: blur(60px); background: radial-gradient(circle, rgba(0,200,170,0.10) 0%, transparent 65%); left: 8%;  top: 65%; animation-duration: 22s; animation-delay: 4s;   }
+.bokeh-3  { width: 200px; height: 200px; filter: blur(50px); background: radial-gradient(circle, rgba(0,230,200,0.08) 0%, transparent 65%); left: 3%;  top: 75%; animation-duration: 16s; animation-delay: 2s;   }
 
-/* ── Small bright scattered dots ─────────────────────────────── */
-.bokeh-6  { width: 30px;  height: 30px;  filter: blur(6px);   background: radial-gradient(circle, rgba(100,255,218,1.0)  0%, transparent 70%); left: 18%; top: 10%; animation-duration: 8s;  animation-delay: 0.8s; }
-.bokeh-7  { width: 20px;  height: 20px;  filter: blur(5px);   background: radial-gradient(circle, rgba(180,255,240,1.0)  0%, transparent 70%); left: 32%; top: 33%; animation-duration: 12s; animation-delay: 2.5s; }
-.bokeh-8  { width: 16px;  height: 16px;  filter: blur(4px);   background: radial-gradient(circle, rgba(180,255,240,1.0)  0%, transparent 70%); left: 55%; top: 18%; animation-duration: 9s;  animation-delay: 1.5s; }
-.bokeh-9  { width: 20px;  height: 20px;  filter: blur(5px);   background: radial-gradient(circle, rgba(100,255,218,1.0)  0%, transparent 70%); left: 75%; top: 7%;  animation-duration: 11s; animation-delay: 0.3s; }
-.bokeh-10 { width: 14px;  height: 14px;  filter: blur(4px);   background: radial-gradient(circle, rgba(180,255,240,1.0)  0%, transparent 70%); left: 90%; top: 11%; animation-duration: 7s;  animation-delay: 4s;   }
+/* Right side glow */
+.bokeh-4  { width: 350px; height: 350px; filter: blur(70px); background: radial-gradient(circle, rgba(0,180,160,0.08) 0%, transparent 65%); left: 85%; top: 55%; animation-duration: 20s; animation-delay: 1s;   }
+.bokeh-5  { width: 220px; height: 220px; filter: blur(55px); background: radial-gradient(circle, rgba(0,210,180,0.07) 0%, transparent 65%); left: 90%; top: 68%; animation-duration: 18s; animation-delay: 5s;   }
 
-/* ── Right-side teal glow – bottom-right (like reference image) ─ */
-.bokeh-11 { width: 350px; height: 350px; filter: blur(70px);  background: radial-gradient(circle, rgba(0,180,160,0.40) 0%, transparent 65%);  left: 82%; top: 62%; animation-duration: 14s; animation-delay: 1.2s; }
-.bokeh-12 { width: 160px; height: 160px; filter: blur(35px);  background: radial-gradient(circle, rgba(0,210,180,0.50) 0%, transparent 65%);  left: 91%; top: 73%; animation-duration: 10s; animation-delay: 2s;   }
-
-/* ── Faint mid-screen orbs for depth ─────────────────────────── */
-.bokeh-13 { width: 400px; height: 400px; filter: blur(80px);  background: radial-gradient(circle, rgba(0,150,130,0.20) 0%, transparent 65%);  left: 38%; top: 38%; animation-duration: 18s; animation-delay: 0s;   }
-.bokeh-14 { width: 220px; height: 220px; filter: blur(50px);  background: radial-gradient(circle, rgba(0,200,175,0.25) 0%, transparent 65%);  left: 63%; top: 53%; animation-duration: 15s; animation-delay: 3s;   }
+/* Center subtle depth */
+.bokeh-6  { width: 300px; height: 300px; filter: blur(60px); background: radial-gradient(circle, rgba(0,150,130,0.05) 0%, transparent 65%); left: 45%; top: 45%; animation-duration: 25s; animation-delay: 3s;   }
 
 /* CSS only animates opacity – JS owns transform (parallax) */
 @keyframes bokeh-breathe {
-  from { opacity: 0.55; }
-  to   { opacity: 1;    }
+  from { opacity: 0.4; }
+  to   { opacity: 0.7; }
 }

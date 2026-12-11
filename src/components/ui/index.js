@@ -1,0 +1,9 @@
+export { default as CircleArrowIcon } from './CircleArrowIcon';
+export { default as HamburgerIcon } from './HamburgerIcon';
+export { default as Logo } from './Logo';
+export { default as InstagramIcon } from './InstagramIcon';
+export { default as YoutubeIcon } from './YoutubeIcon';
+export { default as WhatsAppIcon } from './WhatsAppIcon';
+export { default as FacebookIcon } from './FacebookIcon';
+export { default as GitHubIcon } from './GitHubIcon';
+export { default as LinkedInIcon } from './LinkedInIcon';

@@ -9,10 +9,12 @@ export default function LastPush() {
   const { repo, url, at } = data.lastPush;
 
   return (
-    <a className="hero-activity" href={url} target="_blank" rel="noopener noreferrer">
-      <span className="gh-live-dot"></span>
-      Last pushed to <strong>{repo}</strong>
-      <span className="hero-activity-time">· {timeAgo(at)}</span>
-    </a>
+    <div className="last-push">
+      <a className="hero-activity" href={url} target="_blank" rel="noopener noreferrer">
+        <span className="gh-live-dot"></span>
+        Last pushed to <strong>{repo}</strong>
+        <span className="hero-activity-time">· {timeAgo(at)}</span>
+      </a>
+    </div>
   );
 }

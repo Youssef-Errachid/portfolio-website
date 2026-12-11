@@ -7,21 +7,14 @@ import { useEffect, useRef } from 'react';
  */
 
 // depth: how strongly each orb reacts to the mouse (higher = more movement)
+// Reduced from 14 to 6 orbs, larger, slower, lower opacity
 const BOKEH_CONFIG = [
-  { cls: 'bokeh-1',  depth: 0.018 },
-  { cls: 'bokeh-2',  depth: 0.025 },
-  { cls: 'bokeh-3',  depth: 0.032 },
-  { cls: 'bokeh-4',  depth: 0.014 },
-  { cls: 'bokeh-5',  depth: 0.022 },
-  { cls: 'bokeh-6',  depth: 0.045 },
-  { cls: 'bokeh-7',  depth: 0.055 },
-  { cls: 'bokeh-8',  depth: 0.06  },
-  { cls: 'bokeh-9',  depth: 0.05  },
-  { cls: 'bokeh-10', depth: 0.065 },
-  { cls: 'bokeh-11', depth: 0.016 },
-  { cls: 'bokeh-12', depth: 0.02  },
-  { cls: 'bokeh-13', depth: 0.008 },
-  { cls: 'bokeh-14', depth: 0.012 },
+  { cls: 'bokeh-1',  depth: 0.012 },
+  { cls: 'bokeh-2',  depth: 0.018 },
+  { cls: 'bokeh-3',  depth: 0.022 },
+  { cls: 'bokeh-4',  depth: 0.010 },
+  { cls: 'bokeh-5',  depth: 0.016 },
+  { cls: 'bokeh-6',  depth: 0.008 },
 ];
 
 export default function Background() {
@@ -113,11 +106,7 @@ export default function Background() {
         <div className="mouse-ring ring-two"></div>
       </div>
 
-      <div className="particles"></div>
-      <div className="gradient-blob"></div>
-      <div className="gradient-blob two"></div>
-
-      {/* Bokeh parallax layer */}
+      {/* Bokeh parallax layer - 6 orbs only */}
       <div className="bokeh-layer" aria-hidden="true">
         <div className="bokeh bokeh-1"></div>
         <div className="bokeh bokeh-2"></div>
@@ -125,14 +114,6 @@ export default function Background() {
         <div className="bokeh bokeh-4"></div>
         <div className="bokeh bokeh-5"></div>
         <div className="bokeh bokeh-6"></div>
-        <div className="bokeh bokeh-7"></div>
-        <div className="bokeh bokeh-8"></div>
-        <div className="bokeh bokeh-9"></div>
-        <div className="bokeh bokeh-10"></div>
-        <div className="bokeh bokeh-11"></div>
-        <div className="bokeh bokeh-12"></div>
-        <div className="bokeh bokeh-13"></div>
-        <div className="bokeh bokeh-14"></div>
       </div>
     </>
   );
