@@ -36,6 +36,15 @@ export function validateShapedData(data, username) {
     throw new Error(`Profile login mismatch: expected ${username}, got ${data.profile?.login}`);
   }
 
+<<<<<<< HEAD
+  // Check that we have repo data via repoMap or latest
+  if ((!data.repoMap || Object.keys(data.repoMap).length === 0) &&
+      (!data.latest || data.latest.length === 0)) {
+    throw new Error('No repo data available (repoMap and latest are both empty)');
+  }
+
+=======
+>>>>>>> origin/main
   // Validate calendar structure
   if (!data.calendar?.weeks || !Array.isArray(data.calendar.weeks)) {
     throw new Error('Invalid calendar structure');
@@ -78,6 +87,7 @@ export function shapeGithubData({ user, repos, events = [], graph = null, projec
   // repoMap: only include repos that appear in PROJECTS, keyed by lowercase "owner/repo"
   // This avoids collisions and shrinks the file
   const projectRepoKeys = new Set([
+    'youssef-errachid/intelligent-document-audio-search--system',
     'youssef-errachid/e-social-systems',
     'youssef-errachid/finpay',
     'youssef-errachid/xtrade-app',
@@ -280,6 +290,7 @@ const window = new JSDOM('').window;
 const purify = DOMPurify(window);
 
 const PROJECT_BASE_URLS = new Map([
+  ['youssef-errachid/intelligent-document-audio-search--system', 'https://raw.githubusercontent.com/Youssef-Errachid/intelligent-document-audio-search--system/HEAD/'],
   ['youssef-errachid/e-social-systems', 'https://raw.githubusercontent.com/Youssef-Errachid/e-Social-Systems/HEAD/'],
   ['youssef-errachid/finpay', 'https://raw.githubusercontent.com/Youssef-Errachid/FinPay/HEAD/'],
   ['youssef-errachid/xtrade-app', 'https://raw.githubusercontent.com/Youssef-Errachid/Xtrade-App/HEAD/'],

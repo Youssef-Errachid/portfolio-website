@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useGithub } from '../GithubProvider';
 import { repoNameFromUrl, LANG_COLORS, timeAgo } from '../utils';
-import GithubActivity from './GithubActivity';
 import ProjectModal from './ProjectModal';
 
 /**
@@ -317,9 +316,6 @@ export default function Projects() {
           <i className="fas fa-chevron-right"></i>
         </button>
       </div>
-
-      {/* Live GitHub panel (replaces the static "View all on GitHub" CTA) */}
-      <GithubActivity github={{ data: githubData, loading: false, error: null }} />
 
       {/* Project details popup */}
       {selected && (

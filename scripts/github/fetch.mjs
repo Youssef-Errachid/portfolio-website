@@ -100,34 +100,6 @@ query ($login: String!) {
         }
       }
     }
-    # Fetch specific project details for our PROJECTS list
-    projectRepos: repositories(first: 20, privacy: PUBLIC, ownerAffiliations: OWNER, orderBy: {field: PUSHED_AT, direction: DESC}) {
-      nodes {
-        name
-        languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
-          edges { size node { name color } }
-        }
-        defaultBranchRef {
-          target {
-            ... on Commit {
-              history(first: 1) {
-                nodes {
-                  message
-                  committedDate
-                  oid
-                  url
-                }
-              }
-            }
-          }
-        }
-        object(expression: "HEAD:README.md") {
-          ... on Blob {
-            text
-          }
-        }
-      }
-    }
   }
 }`;
 
@@ -256,6 +228,7 @@ try {
 
   // Check projectDetails coverage for PROJECTS
   const projectKeys = [
+    'youssef-errachid/intelligent-document-audio-search--system',
     'youssef-errachid/e-social-systems',
     'youssef-errachid/finpay',
     'youssef-errachid/xtrade-app',
