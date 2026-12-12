@@ -59,6 +59,7 @@ export function formatGeneratedAt(generatedAt) {
 
 /** Get project details from snapshot */
 export function getRepoDetails(projectDetails, owner, repo) {
+  if (!projectDetails) return null;
   const key = `${owner}/${repo}`.toLowerCase();
   return projectDetails[key] || null;
 }
