@@ -12,6 +12,7 @@ export default function ProfileSwitcher() {
 
   return (
     <section id="profiles" className="profile-switcher reveal active">
+      <h2 className="section-heading reveal">Profiles</h2>
       <div className="profile-switcher-tabs" role="tablist" aria-label="Profile platforms">
         <button
           role="tab"
