@@ -602,6 +602,343 @@
   .gh-feed-time { display: none; }
 }
 
+/* ── HackerRank Section ────────────────────────────────────────── */
+.hr-section {
+  margin-top: 60px;
+  padding: 35px;
+  background: rgba(17, 34, 64, 0.4);
+  border: 1px solid rgba(100, 255, 218, 0.1);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: var(--transition);
+}
+
+.hr-section:hover {
+  border-color: rgba(100, 255, 218, 0.25);
+  box-shadow: 0 10px 40px rgba(100, 255, 218, 0.08);
+}
+
+/* Profile header */
+.hr-profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.hr-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  object-fit: cover;
+  background: var(--bg-tertiary);
+}
+
+.hr-profile-info {
+  flex: 1;
+  min-width: 180px;
+}
+
+.hr-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hr-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: hr-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes hr-pulse {
+  50% { opacity: 0.3; }
+}
+
+.hr-name {
+  font-size: 20px;
+  margin: 4px 0;
+}
+
+.hr-country {
+  font-size: 14px;
+  color: var(--text-dark);
+}
+
+.hr-level {
+  font-size: 14px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+
+/* Badges */
+.hr-badges {
+  margin-top: 28px;
+}
+
+.hr-badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.hr-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: rgba(10, 25, 47, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  transition: var(--transition);
+}
+
+.hr-badge:hover {
+  transform: translateY(-4px);
+  border-color: rgba(100, 255, 218, 0.3);
+  box-shadow: 0 12px 24px -12px rgba(100, 255, 218, 0.3);
+}
+
+.hr-badge-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hr-badge-name {
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.hr-badge-category {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.hr-badge-stars {
+  display: flex;
+  gap: 2px;
+}
+
+.hr-badge-stars .filled {
+  color: #ffd700;
+}
+
+.hr-badge-stars .fas.fa-star {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+/* Certificates */
+.hr-certificates {
+  margin-top: 28px;
+}
+
+.hr-cert-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hr-cert-item {
+  background: rgba(10, 25, 47, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  transition: var(--transition);
+}
+
+.hr-cert-item:hover {
+  border-color: rgba(100, 255, 218, 0.3);
+  transform: translateY(-2px);
+}
+
+.hr-cert-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  color: var(--text-light);
+  text-decoration: none;
+}
+
+.hr-cert-link i:first-child {
+  color: var(--accent);
+  font-size: 18px;
+}
+
+.hr-cert-link i:last-child {
+  margin-left: auto;
+  color: var(--text-dark);
+}
+
+.hr-cert-link:hover i:last-child {
+  color: var(--accent);
+}
+
+/* Stats */
+.hr-stats-section {
+  margin-top: 28px;
+}
+
+.hr-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+}
+
+.hr-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 100px;
+  padding: 20px 16px;
+  background: var(--bg-primary);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+}
+
+.hr-stat-num {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.hr-stat-label {
+  font-size: 12px;
+  color: var(--text-light);
+  text-align: center;
+}
+
+/* Track scores */
+.hr-tracks {
+  margin-top: 28px;
+}
+
+.hr-tracks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.hr-track {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  background: rgba(10, 25, 47, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  color: var(--text-light);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.hr-track:hover {
+  transform: translateY(-4px);
+  border-color: rgba(100, 255, 218, 0.3);
+  box-shadow: 0 12px 24px -12px rgba(100, 255, 218, 0.3);
+}
+
+.hr-track-name {
+  font-weight: 600;
+  color: var(--text-light);
+  font-size: 16px;
+}
+
+.hr-track-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dark);
+}
+
+.hr-track-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hr-track-meta i {
+  color: var(--accent);
+}
+
+.hr-cta {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.hr-cta .btn {
+  display: inline-flex;
+  align-items: center;
+}
+
+.hr-error {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: #ff5555;
+  text-align: center;
+  padding: 16px;
+}
+
+/* Skeleton */
+.hr-skeleton {
+  padding: 35px;
+}
+
+.hr-skeleton .gh-sk-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+}
+
+.hr-skeleton .gh-sk-line {
+  height: 14px;
+  margin: 8px 0;
+}
+
+.hr-skeleton .gh-sk-card {
+  height: 120px;
+}
+
+@media (max-width: 600px) {
+  .hr-section {
+    padding: 22px;
+  }
+  .hr-profile {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hr-badge-grid {
+    grid-template-columns: 1fr;
+  }
+  .hr-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hr-tracks-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ── Projects: horizontal carousel ───────────────────────────── */
 .projects-carousel {
   position: relative;
@@ -757,4 +1094,13 @@
 }
 .pm-shots a:hover img {
   border-color: rgba(100, 255, 218, 0.4);
+}
+
+/* Disable section counter for specific headings */
+.section-heading--no-counter::before {
+  content: none;
+  counter-increment: none;
+}
+.section-heading--no-counter::after {
+  content: none;
 }

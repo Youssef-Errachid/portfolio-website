@@ -4,11 +4,12 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/github/fetch.mjs",
+    "predev": "node scripts/github/fetch.mjs && node scripts/hackerrank/fetch.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/github/fetch.mjs --force",
+    "prebuild": "node scripts/github/fetch.mjs --force && node scripts/hackerrank/fetch.mjs --force",
     "build": "vite build",
     "github:fetch": "node scripts/github/fetch.mjs --force",
+    "hackerrank:fetch": "node scripts/hackerrank/fetch.mjs --force",
     "lint": "oxlint",
     "preview": "vite preview"
   },
