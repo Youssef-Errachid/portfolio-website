@@ -51,6 +51,17 @@ The build refreshes a static GitHub snapshot from the account's public repositor
 
 If the refresh fails, the build keeps any existing snapshot and continues. If there is no snapshot, the GitHub sections show an unavailable state. Set `REQUIRE_GITHUB_TOKEN=1` to make the build require a token and fail if the refresh fails.
 
+### Stack Overflow Data
+
+The build fetches your Stack Overflow profile (user ID 27313124) using the Stack Exchange API v2.3 and saves a static snapshot to `public/stackoverflow-data.json`. No browser calls the API — it's build-time only.
+
+Endpoints used (all GET, `site=stackoverflow`):
+- `/users/27313124` — profile, reputation, badges, counts
+- `/users/27313124/top-tags` — top tags by score
+- `/users/27313124/answers?order=desc&sort=votes&pagesize=5` — top answers with question titles
+
+Optional: set `STACKEXCHANGE_KEY` (in `.env.local` or Netlify env) to raise quota from 300 to 10,000 requests/day. The script uses 10s timeout, one retry, and respects API `backoff`. On any error or missing user, it falls back to `src/data/stackoverflow.manual.json` and exits 0 — never fails the build.
+
 ## 📂 Project Structure
 
 *   `public/`: Contains static assets like images and the CV file.

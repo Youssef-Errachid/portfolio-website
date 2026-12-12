@@ -1034,6 +1034,200 @@
   }
 }
 
+/* ── Stack Overflow Section (shared .hr-section base) ───────────── */
+.hr-reputation {
+  margin-top: 28px;
+}
+
+.hr-stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 100px;
+  padding: 20px 16px;
+  background: var(--bg-primary);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+}
+
+.hr-answers {
+  margin-top: 28px;
+}
+
+/* Badge chips */
+.hr-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.hr-badge-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 24px;
+  border-radius: 12px;
+  border: 1px solid;
+  transition: var(--transition);
+  min-width: 80px;
+}
+
+.hr-badge-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -8px currentColor;
+}
+
+.hr-badge-count {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.hr-badge-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.8;
+}
+
+/* Tags */
+.hr-tags {
+  margin-top: 28px;
+}
+
+.hr-tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.hr-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(100, 255, 218, 0.08);
+  border: 1px solid rgba(100, 255, 218, 0.2);
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  transition: var(--transition);
+}
+
+.hr-tag-chip:hover {
+  background: var(--accent);
+  color: var(--bg-primary);
+  border-color: var(--accent);
+}
+
+.hr-tag-chip em {
+  font-style: normal;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+/* Posts */
+.hr-posts {
+  margin-top: 28px;
+}
+
+.hr-post-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hr-post-item {
+  background: rgba(10, 25, 47, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  transition: var(--transition);
+}
+
+.hr-post-item:hover {
+  border-color: rgba(100, 255, 218, 0.3);
+  transform: translateY(-2px);
+}
+
+.hr-post-link {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 20px;
+  color: var(--text-light);
+  text-decoration: none;
+}
+
+.hr-post-title {
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-light);
+}
+
+.hr-post-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.hr-post-score {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.hr-post-type {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.hr-post-type.answer {
+  background: rgba(100, 255, 218, 0.15);
+  color: var(--accent);
+  border: 1px solid rgba(100, 255, 218, 0.3);
+}
+
+.hr-post-type.question {
+  background: rgba(255, 180, 50, 0.15);
+  color: #ffb432;
+  border: 1px solid rgba(255, 180, 50, 0.3);
+}
+
+/* Empty state */
+.hr-empty {
+  margin-top: 28px;
+  padding: 32px;
+  text-align: center;
+  color: var(--text-dark);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: rgba(10, 25, 47, 0.4);
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+/* Error */
+.hr-error {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: #ff5555;
+  text-align: center;
+  padding: 16px;
+}
+
 /* ── Projects: horizontal carousel ───────────────────────────── */
 .projects-carousel {
   position: relative;

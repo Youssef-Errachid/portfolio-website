@@ -3,6 +3,7 @@ import { useGithub } from '../github/GithubProvider';
 import { useHackerRank } from '../hackerrank/HackerRankProvider';
 import GithubActivity from '../github/components/GithubActivity';
 import { HackerRankSection } from '../hackerrank/components';
+import { StackOverflowPanel } from '../stackoverflow/components';
 import './ProfileSwitcher.css';
 
 export default function ProfileSwitcher() {
@@ -36,6 +37,17 @@ export default function ProfileSwitcher() {
           <i className="fab fa-hackerrank"></i>
           <span>HackerRank</span>
         </button>
+        <button
+          role="tab"
+          aria-selected={activeTab === 'stackoverflow'}
+          aria-controls="stackoverflow-panel"
+          id="stackoverflow-tab"
+          className={`profile-switcher-tab ${activeTab === 'stackoverflow' ? 'active' : ''}`}
+          onClick={() => setActiveTab('stackoverflow')}
+        >
+          <i className="fab fa-stack-overflow"></i>
+          <span>Stack Overflow</span>
+        </button>
       </div>
 
       <div className="profile-switcher-panels">
@@ -57,6 +69,16 @@ export default function ProfileSwitcher() {
           className="profile-panel"
         >
           <HackerRankSection />
+        </div>
+
+        <div
+          role="tabpanel"
+          id="stackoverflow-panel"
+          aria-labelledby="stackoverflow-tab"
+          hidden={activeTab !== 'stackoverflow'}
+          className="profile-panel"
+        >
+          <StackOverflowPanel />
         </div>
       </div>
     </section>

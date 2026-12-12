@@ -9,6 +9,7 @@ import Skills from './components/Skills';
 import { Projects } from './features/github/components';
 import { ProfileSwitcher } from './features/profile-switcher';
 import { HackerRankProvider } from './features/hackerrank/HackerRankProvider';
+import { StackOverflowProvider } from './features/stackoverflow/StackOverflowProvider';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import { CONTACT_INFO } from './constants/contact';
@@ -91,7 +92,9 @@ export default function App() {
         <Skills />
         <Projects />
         <HackerRankProvider>
-          <ProfileSwitcher />
+          <StackOverflowProvider>
+            <ProfileSwitcher />
+          </StackOverflowProvider>
         </HackerRankProvider>
         <Contact />
       </main>

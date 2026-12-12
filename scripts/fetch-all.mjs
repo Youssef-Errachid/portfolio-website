@@ -1,7 +1,7 @@
 /**
- * Wrapper to run both GitHub and HackerRank fetch scripts independently.
- * Both scripts run regardless of each other's success/failure.
- * Exits with non-zero only if BOTH fail (or if one fails in CI with REQUIRE_GITHUB_TOKEN=1).
+ * Wrapper to run GitHub, HackerRank, and Stack Overflow fetch scripts independently.
+ * All scripts run regardless of each other's success/failure.
+ * Exits with non-zero only if ALL fail (or if GitHub fails in CI with REQUIRE_GITHUB_TOKEN=1).
  */
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
@@ -9,6 +9,7 @@ import { resolve } from 'node:path';
 const scripts = [
   { name: 'GitHub', path: resolve('scripts/github/fetch.mjs') },
   { name: 'HackerRank', path: resolve('scripts/hackerrank/fetch.mjs') },
+  { name: 'Stack Overflow', path: resolve('scripts/stackoverflow/fetch.mjs') },
 ];
 
 const args = process.argv.slice(2);
@@ -43,7 +44,7 @@ if (isCI && requireToken && githubFailed) {
 
 // Otherwise, succeed if at least one script succeeded
 if (!anySuccess) {
-  console.error('[fetch-all] Both fetch scripts failed');
+  console.error('[fetch-all] All fetch scripts failed');
   process.exit(1);
 }
 
