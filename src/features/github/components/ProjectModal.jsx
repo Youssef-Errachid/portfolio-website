@@ -57,32 +57,35 @@ export default function ProjectModal({ project, live, demo, onClose }) {
         </div>
 
         <div className="pm-body">
-          <h3 id="pm-title" className="pm-title">{project.title}</h3>
-
-          {live && (
-            <div className="project-gh-meta">
-              <span><i className="far fa-star"></i> {live.stars}</span>
-              <span><i className="fas fa-code-branch"></i> {live.forks}</span>
-              <span>Updated {timeAgo(live.pushedAt)}</span>
-            </div>
-          )}
+          <div className="pm-header">
+            <h3 id="pm-title" className="pm-title">{project.title}</h3>
+            {live && (
+              <div className="pm-meta">
+                <span className="pm-meta-item"><i className="far fa-star"></i> {live.stars}</span>
+                <span className="pm-meta-item"><i className="fas fa-code-branch"></i> {live.forks}</span>
+                <span className="pm-meta-item">Updated {timeAgo(live.pushedAt)}</span>
+              </div>
+            )}
+          </div>
 
           <p className="pm-desc">{project.overview || project.desc}</p>
 
-          <div className="project-tech">
-            {project.tech.map((t) => (
-              <span key={t}>{t}</span>
-            ))}
-          </div>
+          {project.tech.length > 0 && (
+            <div className="pm-tech">
+              {project.tech.map((t) => (
+                <span key={t}>{t}</span>
+              ))}
+            </div>
+          )}
 
           {/* Your own write-up (optional fields in PROJECTS) */}
           {project.features?.length > 0 && (
             <div className="pm-section">
-              <p className="gh-subtitle">Key features</p>
+              <h4 className="pm-section-title">Key features</h4>
               <ul className="pm-features">
                 {project.features.map((f) => (
                   <li key={f}>
-                    <i className="fas fa-caret-right"></i>
+                    <i className="fas fa-check"></i>
                     {f}
                   </li>
                 ))}
@@ -92,19 +95,22 @@ export default function ProjectModal({ project, live, demo, onClose }) {
 
           {project.challenges && (
             <div className="pm-section">
-              <p className="gh-subtitle">Challenges &amp; what I learned</p>
-              <p className="pm-text">{project.challenges}</p>
+              <h4 className="pm-section-title">Challenges &amp; what I learned</h4>
+              <div className="pm-challenges">{project.challenges}</div>
             </div>
           )}
 
           {project.screenshots?.length > 0 && (
             <div className="pm-section">
-              <p className="gh-subtitle">Screenshots</p>
+              <h4 className="pm-section-title">Screenshots</h4>
               <div className="pm-shots">
-                {project.screenshots.map((src) => (
-                  <a key={src} href={src} target="_blank" rel="noopener noreferrer">
-                    <img src={src} alt={`${project.title} screenshot`} loading="lazy" />
-                  </a>
+                {project.screenshots.map((src, idx) => (
+                  <div key={src} className="pm-shot">
+                    <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`View screenshot ${idx + 1}`}>
+                      <img src={src} alt={`${project.title} screenshot ${idx + 1}`} loading="lazy" />
+                    </a>
+                    <span className="pm-shot-label">Click to enlarge</span>
+                  </div>
                 ))}
               </div>
             </div>
@@ -124,7 +130,7 @@ export default function ProjectModal({ project, live, demo, onClose }) {
             <>
               {data.languages.length > 0 && (
                 <div className="pm-section">
-                  <p className="gh-subtitle">Languages</p>
+                  <h4 className="pm-section-title">Languages</h4>
                   <div className="gh-lang-bar">
                     {data.languages.map((l) => (
                       <span
@@ -147,19 +153,21 @@ export default function ProjectModal({ project, live, demo, onClose }) {
 
               {data.lastCommit && (
                 <div className="pm-section">
-                  <p className="gh-subtitle">Latest commit</p>
+                  <h4 className="pm-section-title">Latest commit</h4>
                   <a className="pm-commit" href={data.lastCommit.url} target="_blank" rel="noopener noreferrer">
                     <i className="fas fa-code-commit"></i>
                     <span className="pm-commit-msg">{data.lastCommit.message}</span>
-                    <code>{data.lastCommit.sha}</code>
-                    <span className="pm-commit-time">{timeAgo(data.lastCommit.date)}</span>
+                    <div className="pm-commit-meta">
+                      <code>{data.lastCommit.sha}</code>
+                      <span className="pm-commit-time">{timeAgo(data.lastCommit.date)}</span>
+                    </div>
                   </a>
                 </div>
               )}
 
               {data.readmeHtml && (
                 <div className="pm-section">
-                  <p className="gh-subtitle">README</p>
+                  <h4 className="pm-section-title">README</h4>
                   {/* HTML already sanitized at build time */}
                   <div className="pm-readme" dangerouslySetInnerHTML={{ __html: data.readmeHtml }} />
                 </div>
@@ -169,11 +177,11 @@ export default function ProjectModal({ project, live, demo, onClose }) {
 
           <div className="pm-actions">
             <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-fill">
-              <i className="fab fa-github" style={{ marginRight: '8px' }}></i>View code
+              <i className="fab fa-github"></i> View code
             </a>
             {demoUrl && (
               <a href={demoUrl} target="_blank" rel="noopener noreferrer" className="btn">
-                <i className="fas fa-external-link-alt" style={{ marginRight: '8px' }}></i>Live demo
+                <i className="fas fa-external-link-alt"></i> Live demo
               </a>
             )}
           </div>
