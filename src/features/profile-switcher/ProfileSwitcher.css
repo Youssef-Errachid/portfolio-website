@@ -1,0 +1,96 @@
+/* ── Profile Switcher ──────────────────────────────────────────── */
+.profile-switcher {
+  margin-top: 60px;
+  padding: 35px;
+  background: rgba(17, 34, 64, 0.4);
+  border: 1px solid rgba(100, 255, 218, 0.1);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: var(--transition);
+}
+
+.profile-switcher:hover {
+  border-color: rgba(100, 255, 218, 0.25);
+  box-shadow: 0 10px 40px rgba(100, 255, 218, 0.08);
+}
+
+/* Tab Navigation */
+.profile-switcher-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.profile-switcher-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-dark);
+  background: var(--bg-tertiary);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.profile-switcher-tab:hover {
+  color: var(--text-light);
+  background: var(--bg-secondary);
+  border-color: rgba(100, 255, 218, 0.2);
+}
+
+.profile-switcher-tab.active {
+  color: var(--bg-primary);
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 4px 16px rgba(100, 255, 218, 0.3);
+}
+
+.profile-switcher-tab i {
+  font-size: 14px;
+}
+
+.profile-switcher-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Panels */
+.profile-switcher-panels {
+  position: relative;
+}
+
+.profile-panel {
+  animation: panel-fade 0.2s ease;
+}
+
+@keyframes panel-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.profile-panel[hidden] {
+  display: none;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .profile-switcher {
+    padding: 22px;
+  }
+  .profile-switcher-tabs {
+    flex-wrap: wrap;
+  }
+  .profile-switcher-tab {
+    flex: 1;
+    justify-content: center;
+    min-width: 120px;
+  }
+}

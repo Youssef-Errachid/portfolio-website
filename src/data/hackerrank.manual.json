@@ -1,0 +1,32 @@
+{
+  "username": "yousseferrachid1",
+  "profileUrl": "https://www.hackerrank.com/profile/yousseferrachid1",
+  "profile": {
+    "name": "Youssef Errachid",
+    "country": "Morocco",
+    "level": 5,
+    "avatar": "https://hrcdn.net/s3_pub/hr-avatars/a351fc16-a327-46da-ac35-b3a48ed2b09a/150x150.png"
+  },
+  "badges": [
+    { "name": "Java", "stars": 2, "category": "Language Proficiency" },
+    { "name": "Problem Solving", "stars": 5, "category": "Problem Solving" }
+  ],
+  "certificates": [
+    { "title": "Java (Basic)", "url": "https://www.hackerrank.com/certificates/..." },
+    { "title": "Problem Solving (Basic)", "url": "https://www.hackerrank.com/certificates/..." }
+  ],
+  "stats": {
+    "level": 5,
+    "country": "Morocco",
+    "totalProblemsSolved": 7,
+    "totalSubmissions": 17,
+    "tracks": {
+      "java": { "score": 58.0, "rank": 1096341, "level": 5, "solved": 7 },
+      "algorithms": { "score": 0, "rank": 6019354, "level": 5 },
+      "data_structures": { "score": 0, "rank": 2084709, "level": 5 },
+      "sql": { "score": 0, "rank": 3313506, "level": 5 },
+      "python": { "score": 0, "rank": 4779734, "level": 5 },
+      "cpp": { "score": 0, "rank": 1819591, "level": 5 }
+    }
+  }
+}

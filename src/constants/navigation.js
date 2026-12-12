@@ -3,5 +3,6 @@ export const NAV_LINKS = [
   { href: '#experience', label: 'Experience' },
   { href: '#skills', label: 'Skills' },
   { href: '#projects', label: 'Work' },
+  { href: '#profiles', label: 'Profiles' },
   { href: '#contact', label: 'Contact' },
 ];
