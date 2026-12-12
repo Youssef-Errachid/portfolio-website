@@ -17,6 +17,28 @@ import ProjectModal from './ProjectModal';
  */
 const PROJECTS = [
   {
+    id: 'doc-audio-search',
+    cat: 'python',
+    img: '/images/docai.webp',
+    alt: 'Intelligent Document & Audio Search – RAG search over documents and audio',
+    github: 'https://github.com/Youssef-Errachid/intelligent-document-audio-search--system',
+    title: 'Intelligent Document & Audio Search – RAG Search System',
+    desc: 'A full-stack search engine over PDFs, DOCX, CSV, XML and audio recordings, with keyword, semantic and hybrid search plus an AI assistant that answers with cited sources.',
+    tech: ['Python', 'FastAPI', 'React', 'Apache Solr', 'MongoDB', 'Ollama', 'Whisper', 'Apache Tika', 'Docker'],
+    overview:
+      'An internship project: a RAG-based system that makes documents and audio searchable by keywords or by meaning. Files go through an extraction pipeline (Tika with OCR for documents, ffmpeg + faster-whisper for audio), get stored in MongoDB, then indexed in Solr for both BM25 keyword search and vector (KNN) search. A FastAPI backend serves the search and the assistant to a React frontend, and every result points back to its source file, with timestamps for audio.',
+    features: [
+      'Hybrid search merging BM25 and vector results with Reciprocal Rank Fusion',
+      'AI assistant (RAG) powered by a local LLM through Ollama, citing the passages it used',
+      'Audio transcription with timestamps, so results jump to the exact moment',
+      'OCR extraction for scanned documents via Apache Tika',
+      'Duplicate detection with file, audio and text hashes (SHA-256)',
+      'Falls back to keyword search automatically when the embedding model is down',
+    ],
+    challenges:
+      'My first project in Python and FastAPI. The hardest part was combining keyword and semantic results whose scores are not comparable, which I solved with rank-based fusion (RRF), and keeping the assistant grounded in the documents instead of inventing answers.',
+  },
+  {
     id: 'e-social',
     cat: 'java',
     img: '/images/e-social-systems.png',
@@ -120,6 +142,7 @@ const PROJECTS = [
 
 const FILTERS = [
   { label: 'All Projects', value: 'all' },
+  { label: 'Python / AI', value: 'python' },
   { label: 'Java / Java EE', value: 'java' },
   { label: 'JavaScript', value: 'javascript' },
   { label: 'C++', value: 'cpp' },
