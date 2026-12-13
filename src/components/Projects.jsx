@@ -35,6 +35,17 @@ const PROJECTS = [
     ],
     challenges:
       'My first project in Python and FastAPI. The hardest part was combining keyword and semantic results whose scores are not comparable, which I solved with rank-based fusion (RRF), and keeping the assistant grounded in the documents instead of inventing answers.',
+    screenshots: [
+      '/images/Intelligent Document & Audio Search/Screenshot from 2026-11-27 20-01-25.png',
+      '/images/Intelligent Document & Audio Search/Screenshot from 2026-11-27 20-01-41.png',
+      '/images/Intelligent Document & Audio Search/Screenshot from 2026-11-27 20-01-51.png',
+      '/images/Intelligent Document & Audio Search/Screenshot from 2026-11-27 20-01-59.png',
+      '/images/Intelligent Document & Audio Search/Screenshot from 2026-11-27 20-02-09.png',
+      '/images/Intelligent Document & Audio Search/Screenshot from 2026-11-27 23-43-44.png',
+      '/images/Intelligent Document & Audio Search/Screenshot from 2026-11-27 23-43-54.png',
+      '/images/Intelligent Document & Audio Search/Screenshot from 2026-11-27 23-44-40.png',
+      '/images/Intelligent Document & Audio Search/Screenshot from 2026-11-27 23-44-50.png',
+    ],
   },
   {
     id: 'e-social',

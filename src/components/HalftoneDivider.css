@@ -1,0 +1,120 @@
+/* ── Halftone Divider ────────────────────────────────────────────── */
+/* Full-width decorative band at the top of the footer.
+ * 7 rows of dots that grow then shrink, over a vertical gradient.
+ * Pure CSS, no images, no JS. */
+
+.halftone-divider {
+  position: relative;
+  width: 100%;
+  /* Height = 7 rows * --cell */
+  --cell: 23px;
+  height: calc(7 * var(--cell));
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  /* Vertical gradient: page bg (--bg-primary) at top → lighter navy (--bg-secondary) at middle rows → footer bg (--bg-primary) at bottom.
+     This creates a seamless blend with no hard edge at top or bottom. */
+  background: linear-gradient(
+    180deg,
+    var(--bg-primary) 0%,
+    var(--bg-secondary) 40%,
+    var(--bg-secondary) 60%,
+    var(--bg-primary) 100%
+  );
+  /* Ensure it sits at the very top of the footer, full-bleed */
+  margin: 0;
+  padding: 0;
+  /* z-index below side rails so they don't overlap awkwardly */
+  z-index: 5;
+}
+
+/* Each row: radial gradient dots in a grid */
+.halftone-row {
+  position: absolute;
+  inset: 0;
+  /* Row height = 1/7 of total */
+  height: calc(100% / 7);
+  /* Centered grid that fills any screen width */
+  background-image: radial-gradient(
+    circle closest-side,
+    var(--accent) 0,
+    var(--accent) calc(var(--r) * var(--cell)),
+    transparent calc(var(--r) * var(--cell) + 0.6px)
+  );
+  background-size: var(--cell) var(--cell);
+  background-position: center;
+  background-repeat: repeat;
+  /* Fade out at left/right edges */
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  /* Opacity per row (set via inline style --o) */
+  opacity: var(--o, 0.16);
+}
+
+/* Stack rows vertically */
+.halftone-row:nth-child(1) { top: 0; }
+.halftone-row:nth-child(2) { top: calc(100% / 7); }
+.halftone-row:nth-child(3) { top: calc(2 * 100% / 7); }
+.halftone-row:nth-child(4) { top: calc(3 * 100% / 7); }
+.halftone-row:nth-child(5) { top: calc(4 * 100% / 7); }
+.halftone-row:nth-child(6) { top: calc(5 * 100% / 7); }
+.halftone-row:nth-child(7) { top: calc(6 * 100% / 7); }
+
+
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .halftone-divider {
+    --cell: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .halftone-divider {
+    --cell: 14px;
+  }
+}
+
+/* ── Reduced Motion ──────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .halftone-divider,
+  .halftone-row,
+  .halftone-glow {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Optional subtle shimmer animation (only if prefers-reduced-motion: no-preference) */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes halftone-shimmer {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.85; }
+  }
+
+  .halftone-glow {
+    animation: halftone-shimmer 8s ease-in-out infinite;
+  }
+}
+
+/* Ensure side rails sit above the halftone band on desktop */
+@media (min-width: 1025px) {
+  .social-rail,
+  .email-rail {
+    z-index: 15;
+  }
+}

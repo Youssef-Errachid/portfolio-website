@@ -22,6 +22,21 @@
   margin-bottom: 24px;
   padding-bottom: 16px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-tertiary) transparent;
+  -webkit-overflow-scrolling: touch;
+  /* Prevent wrapping, enable horizontal scroll on narrow screens */
+  flex-wrap: nowrap;
+}
+
+.profile-switcher-tabs::-webkit-scrollbar {
+  height: 6px;
+}
+
+.profile-switcher-tabs::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border-radius: 3px;
 }
 
 .profile-switcher-tab {
@@ -38,6 +53,8 @@
   border-radius: 8px;
   cursor: pointer;
   transition: var(--transition);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .profile-switcher-tab:hover {
@@ -86,11 +103,11 @@
     padding: 22px;
   }
   .profile-switcher-tabs {
-    flex-wrap: wrap;
+    gap: 6px;
+    padding-bottom: 20px; /* extra space for scrollbar */
   }
   .profile-switcher-tab {
-    flex: 1;
-    justify-content: center;
-    min-width: 120px;
+    padding: 8px 16px;
+    font-size: 12px;
   }
 }

@@ -36,15 +36,6 @@ export function validateShapedData(data, username) {
     throw new Error(`Profile login mismatch: expected ${username}, got ${data.profile?.login}`);
   }
 
-<<<<<<< HEAD
-  // Check that we have repo data via repoMap or latest
-  if ((!data.repoMap || Object.keys(data.repoMap).length === 0) &&
-      (!data.latest || data.latest.length === 0)) {
-    throw new Error('No repo data available (repoMap and latest are both empty)');
-  }
-
-=======
->>>>>>> origin/main
   // Validate calendar structure
   if (!data.calendar?.weeks || !Array.isArray(data.calendar.weeks)) {
     throw new Error('Invalid calendar structure');

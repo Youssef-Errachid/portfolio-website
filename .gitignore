@@ -15,6 +15,7 @@ dist-ssr
 # Generated at build time by scripts/fetch-github.mjs
 public/github-data.json
 public/hackerrank-data.json
+public/stackoverflow-data.json
 
 # Editor directories and files
 .vscode/*

@@ -10,6 +10,7 @@
     "build": "vite build",
     "github:fetch": "node scripts/github/fetch.mjs --force",
     "hackerrank:fetch": "node scripts/hackerrank/fetch.mjs --force",
+    "stackoverflow:fetch": "node scripts/stackoverflow/fetch.mjs --force",
     "lint": "oxlint",
     "preview": "vite preview"
   },

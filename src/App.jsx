@@ -9,6 +9,7 @@ import Skills from './components/Skills';
 import { Projects } from './features/github/components';
 import { ProfileSwitcher } from './features/profile-switcher';
 import { HackerRankProvider } from './features/hackerrank/HackerRankProvider';
+import { StackOverflowProvider } from './features/stackoverflow/StackOverflowProvider';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import { CONTACT_INFO } from './constants/contact';
@@ -41,6 +42,20 @@ export default function App() {
     );
 
     sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  // Track footer visibility to hide side rails when footer is in view
+  useEffect(() => {
+    const footer = document.querySelector('footer.site-footer');
+    if (!footer) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        document.body.classList.toggle('footer-visible', entry.isIntersecting);
+      },
+      { rootMargin: '0px 0px -100px 0px' }
+    );
+    observer.observe(footer);
     return () => observer.disconnect();
   }, []);
 
@@ -91,7 +106,9 @@ export default function App() {
         <Skills />
         <Projects />
         <HackerRankProvider>
-          <ProfileSwitcher />
+          <StackOverflowProvider>
+            <ProfileSwitcher />
+          </StackOverflowProvider>
         </HackerRankProvider>
         <Contact />
       </main>

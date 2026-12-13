@@ -1,41 +1,81 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useGithub } from '../github/GithubProvider';
 import { useHackerRank } from '../hackerrank/HackerRankProvider';
 import GithubActivity from '../github/components/GithubActivity';
 import { HackerRankSection } from '../hackerrank/components';
+import { StackOverflowPanel } from '../stackoverflow/components';
+import CoursesPanel from '../courses/components/CoursesPanel';
 import './ProfileSwitcher.css';
 
 export default function ProfileSwitcher() {
   const [activeTab, setActiveTab] = useState('github');
+  const tabsRef = useRef(null);
   const github = useGithub();
   const _hackerrank = useHackerRank();
+
+  const tabs = ['github', 'hackerrank', 'stackoverflow', 'courses'];
+  const tabLabels = {
+    github: 'GitHub',
+    hackerrank: 'HackerRank',
+    stackoverflow: 'Stack Overflow',
+    courses: 'Courses',
+  };
+  const tabIcons = {
+    github: 'fab fa-github',
+    hackerrank: 'fab fa-hackerrank',
+    stackoverflow: 'fab fa-stack-overflow',
+    courses: 'fas fa-graduation-cap',
+  };
+
+  // Scroll active tab into view on narrow screens
+  useEffect(() => {
+    if (tabsRef.current) {
+      const activeTabEl = tabsRef.current.querySelector(`[data-tab="${activeTab}"]`);
+      if (activeTabEl) {
+        activeTabEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+  }, [activeTab]);
+
+  // Keyboard navigation for tabs
+  const handleKeyDown = (e) => {
+    const currentIndex = tabs.indexOf(activeTab);
+    let newIndex = currentIndex;
+    if (e.key === 'ArrowRight') {
+      newIndex = (currentIndex + 1) % tabs.length;
+    } else if (e.key === 'ArrowLeft') {
+      newIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+    } else if (e.key === 'Home') {
+      newIndex = 0;
+    } else if (e.key === 'End') {
+      newIndex = tabs.length - 1;
+    } else {
+      return;
+    }
+    e.preventDefault();
+    setActiveTab(tabs[newIndex]);
+  };
 
   return (
     <section id="profiles" className="profile-switcher reveal active">
       <h2 className="section-heading reveal">Profiles</h2>
-      <div className="profile-switcher-tabs" role="tablist" aria-label="Profile platforms">
-        <button
-          role="tab"
-          aria-selected={activeTab === 'github'}
-          aria-controls="github-panel"
-          id="github-tab"
-          className={`profile-switcher-tab ${activeTab === 'github' ? 'active' : ''}`}
-          onClick={() => setActiveTab('github')}
-        >
-          <i className="fab fa-github"></i>
-          <span>GitHub</span>
-        </button>
-        <button
-          role="tab"
-          aria-selected={activeTab === 'hackerrank'}
-          aria-controls="hackerrank-panel"
-          id="hackerrank-tab"
-          className={`profile-switcher-tab ${activeTab === 'hackerrank' ? 'active' : ''}`}
-          onClick={() => setActiveTab('hackerrank')}
-        >
-          <i className="fab fa-hackerrank"></i>
-          <span>HackerRank</span>
-        </button>
+      <div className="profile-switcher-tabs" role="tablist" aria-label="Profile platforms" ref={tabsRef} onKeyDown={handleKeyDown}>
+        {tabs.map((tab) => (
+          <button
+            key={tab}
+            role="tab"
+            data-tab={tab}
+            aria-selected={activeTab === tab}
+            aria-controls={`${tab}-panel`}
+            id={`${tab}-tab`}
+            className={`profile-switcher-tab ${activeTab === tab ? 'active' : ''}`}
+            onClick={() => setActiveTab(tab)}
+            tabIndex={activeTab === tab ? 0 : -1}
+          >
+            <i className={tabIcons[tab]}></i>
+            <span>{tabLabels[tab]}</span>
+          </button>
+        ))}
       </div>
 
       <div className="profile-switcher-panels">
@@ -57,6 +97,26 @@ export default function ProfileSwitcher() {
           className="profile-panel"
         >
           <HackerRankSection />
+        </div>
+
+        <div
+          role="tabpanel"
+          id="stackoverflow-panel"
+          aria-labelledby="stackoverflow-tab"
+          hidden={activeTab !== 'stackoverflow'}
+          className="profile-panel"
+        >
+          <StackOverflowPanel />
+        </div>
+
+        <div
+          role="tabpanel"
+          id="courses-panel"
+          aria-labelledby="courses-tab"
+          hidden={activeTab !== 'courses'}
+          className="profile-panel"
+        >
+          <CoursesPanel />
         </div>
       </div>
     </section>
