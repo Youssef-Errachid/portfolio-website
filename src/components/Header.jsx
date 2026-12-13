@@ -8,6 +8,7 @@ import {
   WhatsAppIcon,
   GitHubIcon,
   LinkedInIcon,
+  DockerIcon,
 } from './ui/index';
 import { useGSAP } from '@gsap/react';
 import { gsap, prefersReducedMotion } from '../animations/gsap';
@@ -236,6 +237,15 @@ export default function Header({ activeSection }) {
               rel="noopener noreferrer"
             >
               <GitHubIcon />
+            </a>
+            <a
+              href={CONTACT_INFO.dockerhub}
+              className="social-circle"
+              aria-label="Docker Hub"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <DockerIcon />
             </a>
             <a
               href={CONTACT_INFO.whatsapp}

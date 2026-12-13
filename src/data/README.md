@@ -115,3 +115,152 @@ On Netlify, the snapshot regenerates on every deploy (chained in `prebuild`).
 - **Responsive** — works 375px–1920px, no horizontal scroll.
 - **Accessible** — proper headings, contrast, keyboard navigation.
 - **Defensive** — `Array.isArray` guards, keys on all mapped items, empty blocks hidden.
+
+---
+
+## `network.manual.json`
+
+**Source of truth** for the "Developer Network" section. All data is manual — no API, no scraping, no auth.
+
+### Structure
+
+```json
+{
+  "intro": "Developers from my circle, with links to their work.",
+  "developers": [
+    {
+      "id": "unique-slug",
+      "name": "Full Name",
+      "role": "Full-Stack Web Developer",
+      "bio": "Short bio describing their focus and expertise.",
+      "currentlyBuilding": ["Project 1", "Project 2"],
+      "skills": ["JavaScript", "React", "Node.js", "..."],
+      "school": "École Numérique Ahmed Al Hansali",
+      "sharedSchool": true,
+      "portfolioUrl": "https://their-portfolio.example.com",
+      "github": "https://github.com/theirusername",
+      "linkedin": "https://linkedin.com/in/theirusername"
+    }
+  ]
+}
+```
+
+### How to Add Another Developer
+
+1. **Ask the person first** — confirm they are comfortable being featured with a link to their public portfolio/GitHub/LinkedIn.
+
+2. **Copy an existing object** in the `developers` array and paste it as a new entry.
+
+3. **Fill in the fields:**
+   - `id`: Unique lowercase slug (e.g., `firstname-lastname`)
+   - `name`: Their full name
+   - `role`: Current title/role
+   - `bio`: 1–2 sentence description
+   - `currentlyBuilding`: Array of project names (shown as a bullet list)
+   - `skills`: Array of technology names (rendered as chips, same style as Technical Arsenal)
+   - `school`: Shared school name (only if `sharedSchool: true`)
+   - `sharedSchool`: `true` to show the "Same school" badge, `false` to hide it
+   - `portfolioUrl`: **Required for the main button** — if empty or missing, the "Visit portfolio" button is hidden entirely (no dead links)
+   - `github`: Optional — if provided, shows a GitHub icon button
+   - `linkedin`: Optional — if provided, shows a LinkedIn icon button
+
+4. **Rebuild**
+   Run `npm run build` — the JSON is imported at build time, no separate fetch step needed.
+
+### Fields
+
+| Field | Required | Notes |
+|-------|----------|-------|
+| `intro` | ✅ | Section intro text |
+| `developers[].id` | ✅ | Unique slug for React key |
+| `developers[].name` | ✅ | Display name |
+| `developers[].role` | ✅ | Role/title |
+| `developers[].bio` | ✅ | Short bio |
+| `developers[].currentlyBuilding` | ❌ | Array of project names — hidden if empty |
+| `developers[].skills` | ✅ | Array of tech names — rendered as chips |
+| `developers[].school` | ❌ | Only used when `sharedSchool: true` |
+| `developers[].sharedSchool` | ✅ | `true` shows "Same school" badge |
+| `developers[].portfolioUrl` | ❌ | **If empty, main button is hidden** |
+| `developers[].github` | ❌ | Shows GitHub icon button when present |
+| `developers[].linkedin` | ❌ | Shows LinkedIn icon button when present |
+
+### Design Notes
+
+- **No photos** — avatar shows initials only (auto-generated from name).
+- **No external images** — keeps the section fast and privacy-friendly.
+- **Responsive** — works 375px–1920px, no horizontal scroll.
+- **Accessible** — proper headings, contrast, keyboard navigation, `aria-label`s on icon buttons.
+- **Defensive** — `Array.isArray` guards, keys on all mapped items, empty blocks/buttons hidden.
+- **Empty URLs are never rendered** — no dead `#` links or placeholder buttons.
+
+---
+
+### `details` object (optional, per developer)
+
+When present, a **"View details"** button appears on the card, opening a modal with rich profile information. Every field inside `details` is **optional** — sections with no data are simply hidden.
+
+#### Structure
+
+```json
+"details": {
+  "about": "string — 1–3 sentences, shown at the top of the modal",
+  "availability": "string — shown with a green dot in the header (e.g., \"Available for freelance work.\")",
+  "focusAreas": [
+    { "title": "Area name", "text": "Description shown in a 2-column grid card" }
+  ],
+  "skillGroups": [
+    { "group": "Group name", "items": ["Skill 1", "Skill 2"] }
+  ],
+  "projects": [
+    { "name": "Project name", "status": "Completed | In development", "description": "Short description", "stack": ["Tech 1", "Tech 2"] }
+  ],
+  "journey": [
+    { "period": "2023 to 2025", "title": "Role", "place": "Institution", "note": "Details" }
+  ]
+}
+```
+
+#### Field Details
+
+| Field | Required | Notes |
+|-------|----------|-------|
+| `about` | ❌ | Paragraph text, shown in modal header area |
+| `availability` | ❌ | Rendered with a pulsing dot icon in modal header |
+| `focusAreas[]` | ❌ | Array of `{title, text}` — shown as a responsive 2-col grid of cards |
+| `skillGroups[]` | ❌ | Array of `{group, items[]}` — each group heading + chips (reuses `.skill-tag` style) |
+| `projects[]` | ❌ | Array of `{name, status?, description, stack?}` — status badge: Completed (teal), In development (amber) |
+| `journey[]` | ❌ | Array of `{period?, title, place?, note?}` — vertical timeline, empty fields hidden |
+
+#### URL Validation (important!)
+
+- `portfolioUrl`, `github`, `linkedin` **must be full `https://` (or `http://`) URLs** when provided.
+- The helper `isValidUrl()` in `src/features/network/utils.js` validates them.
+- **Invalid or empty URLs are never rendered** — buttons/links are hidden entirely.
+- In the modal footer:
+  - If `portfolioUrl` is valid → teal "Visit {firstName}'s portfolio" button (opens new tab)
+  - If `portfolioUrl` is empty/invalid → muted text "Portfolio link coming soon" (no dead button)
+  - GitHub/LinkedIn icon buttons only appear when their URLs are valid
+
+#### How to Add a Developer (updated)
+
+1. **Ask the person first** — confirm they are comfortable being featured. **Send them the full `details` text for review before publishing.**
+2. Copy an existing object in the `developers` array and paste as a new entry.
+3. Fill base fields (see table above).
+4. **Optionally add a `details` object** with any subset of the fields above. All are optional.
+5. Ensure all URLs are valid `https://` links.
+6. Run `npm run build` — JSON is imported at build time.
+
+#### Dev Warning
+
+In development mode, if a developer has no valid `portfolioUrl`, a one-time console warning is logged:  
+`[Developer Network] "Name" (id) has no valid portfolioUrl. The modal will show "Portfolio link coming soon" instead of a button.`
+
+#### Design Notes
+
+- **No photos** — avatar shows initials only (auto-generated from name).
+- **No external images** — keeps the section fast and privacy-friendly.
+- **Responsive** — works 375px–1920px, no horizontal scroll.
+- **Accessible** — proper headings, contrast, keyboard navigation, `aria-label`s on icon buttons, focus trap in modal, focus returns to trigger on close.
+- **Defensive** — `Array.isArray` guards, keys on all mapped items, empty blocks/buttons hidden.
+- **Empty URLs are never rendered** — no dead `#` links or placeholder buttons.
+- **Animations** — GSAP fade+scale (0.25s) for modal, respects `prefers-reduced-motion`.

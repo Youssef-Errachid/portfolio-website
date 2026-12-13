@@ -51,7 +51,7 @@ export default function Contact() {
         }}
         data-reveal
       >
-        06. What&apos;s Next?
+        07. What&apos;s Next?
       </p>
       <h2 className="contact-title" data-reveal>Get In Touch</h2>
       <p className="contact-desc" data-reveal>

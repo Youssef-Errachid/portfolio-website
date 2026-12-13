@@ -1,0 +1,260 @@
+/* ── Developer Network Section ──────────────────────────────────────── */
+
+#network {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 100px 0;
+}
+@media (max-width: 768px) {
+  #network {
+    padding: 80px 0;
+  }
+}
+
+/* Intro text */
+.network-intro {
+  margin-bottom: 40px;
+}
+
+/* Grid: 1 col on mobile, up to 2 cols on desktop (≥768px), centered for single card.
+   align-items: stretch makes all cards equal height. */
+.network-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  align-items: stretch;
+  justify-items: center;
+  max-width: 1120px; /* 2 * 560px for two cards side by side */
+  margin: 0 auto;
+  width: 100%;
+}
+@media (max-width: 768px) {
+  .network-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* Card — matches skill-card style, flex column for sticky bottom actions */
+.network-card {
+  width: 100%;
+  max-width: 560px;
+  background: rgba(17, 34, 64, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 32px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(2, 12, 27, 0.37);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+.network-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(100, 255, 218, 0.1);
+  border-color: rgba(100, 255, 218, 0.3);
+}
+.network-card:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Card header: avatar + identity */
+.network-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+/* Avatar circle with initials + teal ring (matches navbar avatar) */
+.network-avatar {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.network-card__identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.network-card__name {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-light);
+  margin: 0 0 4px;
+  line-height: 1.2;
+}
+
+.network-card__role {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-dark);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Bio */
+.network-card__bio {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-dark);
+  margin: 0 0 20px;
+}
+
+/* Currently building list */
+.network-card__building {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.network-card__building li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+.network-card__bullet {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 6px;
+}
+
+/* Skills chips — reuse .skill-tag from index.css */
+.network-card__skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* Overflow skill chip (+N) */
+.skill-tag--overflow {
+  background: var(--accent-tint);
+  border: 1px solid rgba(100, 255, 218, 0.2);
+  color: var(--accent);
+  cursor: default;
+}
+.skill-tag--overflow:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Same school badge (sharedSchool: true) */
+.network-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--accent-tint);
+  border: 1px solid rgba(100, 255, 218, 0.2);
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+  width: fit-content;
+}
+.network-card__badge i {
+  font-size: 11px;
+}
+
+/* School line (sharedSchool: false) — plain small line with icon */
+.network-card__school {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+}
+.network-card__school i {
+  font-size: 11px;
+  color: var(--accent);
+}
+
+/* Actions row: primary buttons (portfolio, view details) + social icon buttons — pinned to bottom via margin-top: auto on .network-card__actions */
+.network-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  flex-wrap: wrap;
+}
+
+/* Primary action buttons (portfolio, view details) */
+.network-card__primary-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Social icon buttons */
+.network-card__social {
+  display: flex;
+  gap: 12px;
+}
+.network-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-dark);
+  font-size: 16px;
+  transition: var(--transition);
+}
+.network-social-btn:hover {
+  color: var(--bg-primary);
+  transform: translateY(-3px);
+}
+.network-social-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Brand-specific hover colors for social buttons */
+.network-social-btn:hover:has(.fa-github) {
+  background: #24292F;
+  border-color: #24292F;
+  box-shadow: 0 8px 24px rgba(36, 41, 47, 0.4);
+}
+.network-social-btn:hover:has(.fa-linkedin-in) {
+  background: #0A66C2;
+  border-color: #0A66C2;
+  box-shadow: 0 8px 24px rgba(10, 102, 194, 0.4);
+}
+
+/* Ensure btn-fill from index.css works for primary button */
+/* The .btn-fill class is already defined in index.css */

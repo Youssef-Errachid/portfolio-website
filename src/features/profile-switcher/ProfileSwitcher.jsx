@@ -1,9 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
 import { useGithub } from '../github/GithubProvider';
 import { useHackerRank } from '../hackerrank/HackerRankProvider';
+import { useDockerHub } from '../dockerhub/DockerHubProvider';
 import GithubActivity from '../github/components/GithubActivity';
 import { HackerRankSection } from '../hackerrank/components';
 import { StackOverflowPanel } from '../stackoverflow/components';
+import { DockerHubSection } from '../dockerhub/components';
 import CoursesPanel from '../courses/components/CoursesPanel';
 import { useReveal } from '../../hooks/useReveal';
 import { scheduleRefresh } from '../../animations/gsap';
@@ -14,21 +16,24 @@ export default function ProfileSwitcher() {
   const tabsRef = useRef(null);
   const github = useGithub();
   const _hackerrank = useHackerRank();
+  const _dockerhub = useDockerHub();
 
   // Reveal for section heading and tabs
   const profilesRef = useReveal({ selector: '[data-reveal]', stagger: 0.06 });
 
-  const tabs = ['github', 'hackerrank', 'stackoverflow', 'courses'];
+  const tabs = ['github', 'hackerrank', 'stackoverflow', 'dockerhub', 'courses'];
   const tabLabels = {
     github: 'GitHub',
     hackerrank: 'HackerRank',
     stackoverflow: 'Stack Overflow',
+    dockerhub: 'Docker Hub',
     courses: 'Courses',
   };
   const tabIcons = {
     github: 'fab fa-github',
     hackerrank: 'fab fa-hackerrank',
     stackoverflow: 'fab fa-stack-overflow',
+    dockerhub: 'fab fa-docker',
     courses: 'fas fa-graduation-cap',
   };
 
@@ -117,6 +122,16 @@ export default function ProfileSwitcher() {
           className="profile-panel"
         >
           <StackOverflowPanel />
+        </div>
+
+        <div
+          role="tabpanel"
+          id="dockerhub-panel"
+          aria-labelledby="dockerhub-tab"
+          hidden={activeTab !== 'dockerhub'}
+          className="profile-panel"
+        >
+          <DockerHubSection />
         </div>
 
         <div
