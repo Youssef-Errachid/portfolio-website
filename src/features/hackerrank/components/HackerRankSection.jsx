@@ -1,23 +1,25 @@
 import { useContext } from 'react';
 import { HackerRankContext } from '../HackerRankProvider';
 import { timeAgo, getStarIcons } from '../utils';
+import { useReveal } from '../../../hooks/useReveal';
 import '../../../github.css';
 
 export default function HackerRankSection() {
   const { data, loading, error } = useContext(HackerRankContext);
+  const hrRef = useReveal({ selector: '[data-reveal]', stagger: 0.06 });
 
   return (
-    <section id="hackerrank" className="hr-section reveal active">
-      <h2 className="section-heading section-heading--no-counter">HackerRank</h2>
+    <section id="hackerrank" className="hr-section" ref={hrRef}>
+      <h2 className="section-heading section-heading--no-counter" data-reveal>HackerRank</h2>
 
       {loading && <HackerRankSkeleton />}
 
-      {error && <p className="hr-error">Couldn&apos;t load HackerRank data — {error}</p>}
+      {error && <p className="hr-error" data-reveal>Couldn&apos;t load HackerRank data — {error}</p>}
 
       {data && (
         <>
           {/* Profile header */}
-          <div className="hr-profile">
+          <div className="hr-profile" data-reveal>
             {data.profile.avatar && (
               <img src={data.profile.avatar} alt={data.profile.name} className="hr-avatar" />
             )}
@@ -33,7 +35,7 @@ export default function HackerRankSection() {
 
           {/* Badges */}
           {data.badges?.length > 0 && (
-            <div className="hr-badges">
+            <div className="hr-badges" data-reveal>
               <p className="hr-subtitle">Badges</p>
               <div className="hr-badge-grid">
                 {data.badges.map((badge) => (
@@ -63,7 +65,7 @@ export default function HackerRankSection() {
 
           {/* Certificates */}
           {data.certificates?.length > 0 && (
-            <div className="hr-certificates">
+            <div className="hr-certificates" data-reveal>
               <p className="hr-subtitle">Certificates</p>
               <ul className="hr-cert-list">
                 {data.certificates.map((cert) => (
@@ -81,7 +83,7 @@ export default function HackerRankSection() {
 
           {/* Stats */}
           {data.stats && (
-            <div className="hr-stats-section">
+            <div className="hr-stats-section" data-reveal>
               <p className="hr-subtitle">Statistics</p>
               <div className="hr-stats-grid">
                 {data.stats.level && (
@@ -102,7 +104,7 @@ export default function HackerRankSection() {
 
           {/* Track scores */}
           {data.stats?.tracks && Object.keys(data.stats.tracks).length > 0 && (
-            <div className="hr-tracks">
+            <div className="hr-tracks" data-reveal>
               <p className="hr-subtitle">Track Scores</p>
               <div className="hr-tracks-grid">
                 {Object.entries(data.stats.tracks).map(([slug, track]) => (
@@ -122,7 +124,7 @@ export default function HackerRankSection() {
         </>
       )}
 
-      <div className="hr-cta">
+      <div className="hr-cta" data-reveal>
         <a href={`https://www.hackerrank.com/profile/yousseferrachid1`} target="_blank" rel="noopener noreferrer" className="btn">
           <i className="fab fa-hackerrank" style={{ marginRight: '10px' }}></i>View on HackerRank
         </a>

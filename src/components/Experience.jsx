@@ -1,13 +1,17 @@
+import { useReveal } from "../hooks/useReveal";
+
 /**
  * Experience Timeline section — three timeline items matching the original HTML.
  */
 export default function Experience() {
+  const experienceRef = useReveal({ selector: '[data-reveal]', stagger: 0.1 });
+
   return (
-    <section id="experience">
-      <h2 className="section-heading reveal">My Journey</h2>
+    <section id="experience" ref={experienceRef}>
+      <h2 className="section-heading" data-reveal>My Journey</h2>
       <div className="timeline">
 
-        <div className="timeline-item reveal">
+        <div className="timeline-item" data-reveal>
           <div className="timeline-icon"><i className="fas fa-university"></i></div>
           <div className="timeline-content">
             <span className="timeline-date">2025 — 2026</span>
@@ -21,7 +25,7 @@ export default function Experience() {
           </div>
         </div>
 
-        <div className="timeline-item reveal">
+        <div className="timeline-item" data-reveal>
           <div className="timeline-icon"><i className="fas fa-laptop-code"></i></div>
           <div className="timeline-content">
             <span className="timeline-date">2023 — 2024</span>
@@ -36,7 +40,7 @@ export default function Experience() {
           </div>
         </div>
 
-        <div className="timeline-item reveal">
+        <div className="timeline-item" data-reveal>
           <div className="timeline-icon"><i className="fas fa-graduation-cap"></i></div>
           <div className="timeline-content">
             <span className="timeline-date">2020 — 2021</span>

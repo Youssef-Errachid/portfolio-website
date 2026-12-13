@@ -1,6 +1,7 @@
 import { GITHUB_USERNAME, LANG_COLORS, timeAgo, formatGeneratedAt } from '../utils';
 import ContributionGraph from './ContributionGraph';
 import ActivityFeed from './ActivityFeed';
+import { useReveal } from '../../../hooks/useReveal';
 
 /**
  * Live GitHub panel: profile stats, top languages, contribution heatmap,
@@ -9,20 +10,21 @@ import ActivityFeed from './ActivityFeed';
  */
 export default function GithubActivity({ github }) {
   const { data, loading, error } = github;
+  const ghRef = useReveal({ selector: '[data-reveal]', stagger: 0.06 });
 
   const repos = data?.pinned?.length ? data.pinned : data?.latest || [];
   const reposTitle = data?.pinned?.length ? 'Pinned repositories' : 'Recently updated';
 
   return (
-    <div className="gh-wrapper reveal active">
+    <div className="gh-wrapper" ref={ghRef}>
       {loading && <GithubSkeleton />}
 
-      {error && <p className="gh-error">Couldn&apos;t load GitHub data — {error}</p>}
+      {error && <p className="gh-error" data-reveal>Couldn&apos;t load GitHub data — {error}</p>}
 
       {data && (
         <>
           {/* Profile + stats */}
-          <div className="gh-profile">
+          <div className="gh-profile" data-reveal>
             <img src={data.profile.avatar} alt={data.profile.name} className="gh-avatar" />
             <div className="gh-profile-info">
               <p className="gh-label">
@@ -40,7 +42,7 @@ export default function GithubActivity({ github }) {
 
           {/* Language breakdown */}
           {data.languages.length > 0 && (
-            <div className="gh-langs">
+            <div className="gh-langs" data-reveal>
               <div className="gh-lang-bar">
                 {data.languages.map((l) => (
                   <span
@@ -62,11 +64,11 @@ export default function GithubActivity({ github }) {
           )}
 
           {/* Contribution heatmap */}
-          <ContributionGraph calendar={data.calendar} />
+          <ContributionGraph calendar={data.calendar} data-reveal />
 
           {/* Pinned or recently updated repos */}
-          <p className="gh-subtitle">{reposTitle}</p>
-          <div className="gh-repos">
+          <p className="gh-subtitle" data-reveal>{reposTitle}</p>
+          <div className="gh-repos" data-reveal>
             {repos.map((r) => (
               <a key={r.id} href={r.url} target="_blank" rel="noopener noreferrer" className="gh-repo">
                 <div className="gh-repo-top">
@@ -90,11 +92,11 @@ export default function GithubActivity({ github }) {
           </div>
 
           {/* Recent activity */}
-          <ActivityFeed items={data.activity} login={data.profile.login} />
+          <ActivityFeed items={data.activity} login={data.profile.login} data-reveal />
         </>
       )}
 
-      <div className="gh-cta">
+      <div className="gh-cta" data-reveal>
         <a href={`https://github.com/${GITHUB_USERNAME}`} target="_blank" rel="noopener noreferrer" className="btn" id="github-cta-btn">
           <i className="fab fa-github" style={{ marginRight: '10px' }}></i>View all on GitHub
         </a>

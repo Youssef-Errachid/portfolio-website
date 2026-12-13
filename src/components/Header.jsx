@@ -9,6 +9,8 @@ import {
   GitHubIcon,
   LinkedInIcon,
 } from './ui/index';
+import { useGSAP } from '@gsap/react';
+import { gsap, prefersReducedMotion } from '../animations/gsap';
 import './Header.css';
 
 const FINAL_NAME = 'Youssef Errachid';
@@ -23,6 +25,7 @@ export default function Header({ activeSection }) {
   const logoBracketRef = useRef(null);
   const logoSlashRef = useRef(null);
   const scrambleRef = useRef(null);
+  const headerRef = useRef(null);
 
   const scrambleText = (element, targetText, duration = 1000) => {
     let startTime = Date.now();
@@ -45,39 +48,39 @@ export default function Header({ activeSection }) {
     }, 30);
   };
 
-  // GSAP logo intro animation
-  useEffect(() => {
-    const gsap = window.gsap;
-    if (!gsap || !logoTextRef.current) return;
+  // GSAP logo intro animation using useGSAP for proper cleanup
+  useGSAP(
+    () => {
+      if (!logoTextRef.current) return;
 
-    const logoText = logoTextRef.current;
-    const logoBracket = logoBracketRef.current;
-    const logoSlash = logoSlashRef.current;
+      const logoText = logoTextRef.current;
+      const logoBracket = logoBracketRef.current;
+      const logoSlash = logoSlashRef.current;
 
-    logoText.style.width = 'auto';
-    logoText.style.opacity = '1';
-    logoText.textContent = '\u00A0'.repeat(FINAL_NAME.length);
+      logoText.style.width = 'auto';
+      logoText.style.opacity = '1';
+      logoText.textContent = '\u00A0'.repeat(FINAL_NAME.length);
 
-    const centerOffset = logoText.offsetWidth / 2;
-    gsap.set(logoBracket, { x: centerOffset, opacity: 0 });
-    gsap.set(logoSlash, { x: -centerOffset, opacity: 0 });
+      const centerOffset = logoText.offsetWidth / 2;
+      gsap.set(logoBracket, { x: centerOffset, opacity: 0 });
+      gsap.set(logoSlash, { x: -centerOffset, opacity: 0 });
 
-    const tl = gsap.timeline({ delay: 0.2 });
-    tl.to([logoBracket, logoSlash], { x: 0, opacity: 1, duration: 1, ease: 'expo.out' });
+      const tl = gsap.timeline({ delay: 0.2 });
+      tl.to([logoBracket, logoSlash], { x: 0, opacity: 1, duration: 1, ease: 'expo.out' });
 
-    setTimeout(() => scrambleText(logoText, FINAL_NAME, 1200), 300);
+      setTimeout(() => scrambleText(logoText, FINAL_NAME, 1200), 300);
 
-    return () => {
-      clearInterval(scrambleRef.current);
-      tl.kill();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+      return () => {
+        clearInterval(scrambleRef.current);
+        tl.kill();
+      };
+    },
+    { scope: headerRef }
+  );
 
   // Logo hover: scramble + GSAP bracket wiggle
   const handleLogoEnter = () => {
-    const gsap = window.gsap;
-    if (!gsap) return;
+    if (prefersReducedMotion()) return;
     gsap.to(logoBracketRef.current, { color: 'var(--text-light)', scale: 1.1, x: -4, duration: 0.3 });
     gsap.to(logoSlashRef.current, { color: 'var(--text-light)', scale: 1.1, x: 4, duration: 0.3 });
     gsap.to(logoTextRef.current, { color: 'var(--accent)', duration: 0.3 });
@@ -85,8 +88,7 @@ export default function Header({ activeSection }) {
   };
 
   const handleLogoLeave = () => {
-    const gsap = window.gsap;
-    if (!gsap) return;
+    if (prefersReducedMotion()) return;
     gsap.to(logoBracketRef.current, { color: 'var(--accent)', scale: 1, x: 0, duration: 0.3 });
     gsap.to(logoSlashRef.current, { color: 'var(--accent)', scale: 1, x: 0, duration: 0.3 });
     gsap.to(logoTextRef.current, { color: 'var(--text-light)', duration: 0.3 });
@@ -113,7 +115,7 @@ export default function Header({ activeSection }) {
   const githubUrl = githubData?.profile?.url || 'https://github.com/Youssef-Errachid';
 
   return (
-    <header className={`site-header ${scrolled ? 'site-header--scrolled' : ''}`}>
+    <header ref={headerRef} className={`site-header ${scrolled ? 'site-header--scrolled' : ''}`}>
       {/* Top Row: Avatar + Logo + Contact Info + Resume */}
       <div className="header-top">
         <div className="header-top-inner container">
