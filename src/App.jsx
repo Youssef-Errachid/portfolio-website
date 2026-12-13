@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { useReveal } from './hooks/useReveal';
 import Background from './components/Background';
 import Header from './components/Header';
 import Hero from './components/Hero';
@@ -8,10 +7,13 @@ import Experience from './components/Experience';
 import Skills from './components/Skills';
 import { Projects } from './features/github/components';
 import { ProfileSwitcher } from './features/profile-switcher';
+import { NetworkSection } from './features/network/components';
 import { HackerRankProvider } from './features/hackerrank/HackerRankProvider';
 import { StackOverflowProvider } from './features/stackoverflow/StackOverflowProvider';
+import { DockerHubProvider } from './features/dockerhub/DockerHubProvider';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import ScrollProgress from './components/ScrollProgress';
 import { CONTACT_INFO } from './constants/contact';
 
 /**
@@ -20,9 +22,6 @@ import { CONTACT_INFO } from './constants/contact';
  */
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero');
-
-  // Global scroll-reveal (runs once on mount)
-  useReveal();
 
   // Track active section for header highlighting
   useEffect(() => {
@@ -61,6 +60,7 @@ export default function App() {
 
   return (
     <>
+      <ScrollProgress />
       <Background />
       <Header activeSection={activeSection} />
       
@@ -107,9 +107,12 @@ export default function App() {
         <Projects />
         <HackerRankProvider>
           <StackOverflowProvider>
-            <ProfileSwitcher />
+            <DockerHubProvider>
+              <ProfileSwitcher />
+            </DockerHubProvider>
           </StackOverflowProvider>
         </HackerRankProvider>
+        <NetworkSection />
         <Contact />
       </main>
       <Footer />

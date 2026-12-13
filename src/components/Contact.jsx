@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useReveal } from '../hooks/useReveal';
 
 /**
  * Contact section with Netlify form.
@@ -9,6 +10,8 @@ export default function Contact() {
   const [status, setStatus] = useState({ msg: '', type: '' });
   const [submitting, setSubmitting] = useState(false);
   const [btnText, setBtnText] = useState(null); // null = default
+
+  const contactRef = useReveal({ selector: '[data-reveal]', stagger: 0.08 });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -39,25 +42,25 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact">
+    <section id="contact" ref={contactRef}>
       <p
         style={{
           color: 'var(--accent)',
           fontFamily: 'var(--font-mono)',
           marginBottom: '10px',
         }}
-        className="reveal"
+        data-reveal
       >
-        06. What&apos;s Next?
+        07. What&apos;s Next?
       </p>
-      <h2 className="contact-title reveal">Get In Touch</h2>
-      <p className="contact-desc reveal">
+      <h2 className="contact-title" data-reveal>Get In Touch</h2>
+      <p className="contact-desc" data-reveal>
         Although I&apos;m not currently looking for any new opportunities, my inbox
         is always open. Whether you have a question or just want to say hi,
         I&apos;ll try my best to get back to you!
       </p>
 
-      <div className="contact-form-wrapper reveal">
+      <div className="contact-form-wrapper" data-reveal>
         <form
           id="contact-form"
           className="contact-form"
@@ -120,7 +123,7 @@ export default function Contact() {
         </form>
 
         {status.msg && (
-          <div className={`form-status ${status.type}`} id="form-status">
+          <div className={`form-status ${status.type}`} id="form-status" data-reveal>
             {status.msg}
           </div>
         )}

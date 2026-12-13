@@ -1,10 +1,14 @@
 import { useState, useRef, useEffect } from 'react';
 import { useGithub } from '../github/GithubProvider';
 import { useHackerRank } from '../hackerrank/HackerRankProvider';
+import { useDockerHub } from '../dockerhub/DockerHubProvider';
 import GithubActivity from '../github/components/GithubActivity';
 import { HackerRankSection } from '../hackerrank/components';
 import { StackOverflowPanel } from '../stackoverflow/components';
+import { DockerHubSection } from '../dockerhub/components';
 import CoursesPanel from '../courses/components/CoursesPanel';
+import { useReveal } from '../../hooks/useReveal';
+import { scheduleRefresh } from '../../animations/gsap';
 import './ProfileSwitcher.css';
 
 export default function ProfileSwitcher() {
@@ -12,18 +16,24 @@ export default function ProfileSwitcher() {
   const tabsRef = useRef(null);
   const github = useGithub();
   const _hackerrank = useHackerRank();
+  const _dockerhub = useDockerHub();
 
-  const tabs = ['github', 'hackerrank', 'stackoverflow', 'courses'];
+  // Reveal for section heading and tabs
+  const profilesRef = useReveal({ selector: '[data-reveal]', stagger: 0.06 });
+
+  const tabs = ['github', 'hackerrank', 'stackoverflow', 'dockerhub', 'courses'];
   const tabLabels = {
     github: 'GitHub',
     hackerrank: 'HackerRank',
     stackoverflow: 'Stack Overflow',
+    dockerhub: 'Docker Hub',
     courses: 'Courses',
   };
   const tabIcons = {
     github: 'fab fa-github',
     hackerrank: 'fab fa-hackerrank',
     stackoverflow: 'fab fa-stack-overflow',
+    dockerhub: 'fab fa-docker',
     courses: 'fas fa-graduation-cap',
   };
 
@@ -56,10 +66,15 @@ export default function ProfileSwitcher() {
     setActiveTab(tabs[newIndex]);
   };
 
+  // Refresh ScrollTrigger when tab changes (panel content height changes)
+  useEffect(() => {
+    scheduleRefresh();
+  }, [activeTab]);
+
   return (
-    <section id="profiles" className="profile-switcher reveal active">
-      <h2 className="section-heading reveal">Profiles</h2>
-      <div className="profile-switcher-tabs" role="tablist" aria-label="Profile platforms" ref={tabsRef} onKeyDown={handleKeyDown}>
+    <section id="profiles" className="profile-switcher" ref={profilesRef}>
+      <h2 className="section-heading" data-reveal>Profiles</h2>
+      <div className="profile-switcher-tabs" role="tablist" aria-label="Profile platforms" ref={tabsRef} onKeyDown={handleKeyDown} data-reveal>
         {tabs.map((tab) => (
           <button
             key={tab}
@@ -78,7 +93,7 @@ export default function ProfileSwitcher() {
         ))}
       </div>
 
-      <div className="profile-switcher-panels">
+      <div className="profile-switcher-panels" data-reveal>
         <div
           role="tabpanel"
           id="github-panel"
@@ -107,6 +122,16 @@ export default function ProfileSwitcher() {
           className="profile-panel"
         >
           <StackOverflowPanel />
+        </div>
+
+        <div
+          role="tabpanel"
+          id="dockerhub-panel"
+          aria-labelledby="dockerhub-tab"
+          hidden={activeTab !== 'dockerhub'}
+          className="profile-panel"
+        >
+          <DockerHubSection />
         </div>
 
         <div

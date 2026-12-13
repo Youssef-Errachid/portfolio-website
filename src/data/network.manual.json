@@ -1,0 +1,93 @@
+{
+  "intro": "Developers from my circle, with links to their work.",
+  "developers": [
+    {
+      "id": "mouad-charadi",
+      "name": "Mouad Charadi",
+      "role": "Full-Stack Web Developer",
+      "bio": "Builds full-stack products end to end with the MERN stack, Next.js and NestJS, from database design to animated interfaces.",
+      "currentlyBuilding": ["FlahaaPro (agricultural workforce SaaS)", "Baz Academy (Arabic e-learning platform)"],
+      "skills": ["JavaScript", "TypeScript", "React", "Next.js", "Node.js", "NestJS", "MongoDB", "PostgreSQL", "GSAP", "Docker"],
+      "school": "École Numérique Ahmed Al Hansali",
+      "sharedSchool": true,
+      "portfolioUrl": "https://mch-22.vercel.app/",
+      "github": "",
+      "linkedin": "",
+      "details": {
+        "about": "Full-stack web developer who builds products end to end, from database design to polished, animated interfaces. Works mainly with the MERN stack, Next.js and NestJS, and is currently shipping FlahaaPro and Baz Academy.",
+        "availability": "Available for freelance work.",
+        "focusAreas": [
+          { "title": "Full-stack web apps", "text": "MERN and Next.js applications built end to end, from schema design to a coherent interface." },
+          { "title": "Frontend engineering", "text": "React and Next.js interfaces with Redux Toolkit and Tailwind, responsive on every screen." },
+          { "title": "Backend & APIs", "text": "REST APIs with Node, Express, NestJS and Fastify, with JWT authentication and validation, on MongoDB or PostgreSQL." },
+          { "title": "AI features", "text": "RAG pipelines, pgvector search, and AI summaries and quiz generation in real product flows." },
+          { "title": "Motion & interaction", "text": "GSAP scroll animation and micro-interactions that guide attention." },
+          { "title": "Delivery & testing", "text": "Docker, GitHub Actions, Vitest and Playwright." }
+        ],
+        "skillGroups": [
+          { "group": "Languages", "items": ["JavaScript", "TypeScript", "HTML5", "CSS3"] },
+          { "group": "Frontend", "items": ["React", "Next.js", "Redux Toolkit", "Tailwind CSS", "GSAP"] },
+          { "group": "Backend", "items": ["Node.js", "Express", "NestJS", "Fastify", "JWT"] },
+          { "group": "Databases", "items": ["MongoDB", "PostgreSQL", "pgvector"] },
+          { "group": "Tools & testing", "items": ["Docker", "GitHub Actions", "Vitest", "Playwright"] }
+        ],
+        "projects": [
+          { "name": "FlahaaPro", "description": "Agricultural workforce SaaS platform." },
+          { "name": "Baz Academy", "description": "Arabic e-learning platform." },
+          { "name": "Secure Crowdfunding Backend API", "description": "Backend API for a crowdfunding platform." },
+          { "name": "SubLedger", "description": "FinTech subscription backend API." },
+          { "name": "InvoiceFund", "description": "Crowdfunding single-page application." },
+          { "name": "AniVerse", "description": "Anime discovery app." },
+          { "name": "Landing pages", "description": "Fitness, travel agency, watches and NFT marketplace landing pages." }
+        ],
+        "journey": [
+          { "title": "Full-Stack Web Development", "place": "École Numérique Ahmed Al Hansali (ENAA)", "note": "Intensive full-stack training covering JavaScript, the MERN stack, API design and deployment. First-year project: FlahaaPro." },
+          { "title": "Physics, Electronics", "place": "University", "note": "Electronics and physics foundation." },
+          { "title": "Self-directed learning", "note": "AI, LLMs and RAG; Linux system administration." }
+        ]
+      }
+    },
+    {
+      "id": "ayoub-sofi",
+      "name": "Ayoub Sofi",
+      "role": "Full Stack Developer",
+      "bio": "Designs and builds scalable web applications with clean architecture, from the Laravel API to the React interface.",
+      "currentlyBuilding": ["DelishUp (pastry shop platform)", "ElectroKamal (e-commerce platform)"],
+      "skills": ["Laravel", "PHP", "React", "MySQL", "Tailwind CSS", "REST API", "Sanctum", "Docker", "Git"],
+      "school": "ISTA Kasba Tadla",
+      "sharedSchool": false,
+      "portfolioUrl": "https://ayoubsofi.dev/",
+      "github": "",
+      "linkedin": "",
+      "details": {
+        "about": "Full-stack developer who designs and builds modern, scalable web applications with clean architecture, intuitive interfaces and reliable backend systems.",
+        "availability": "Open to freelance projects, contract opportunities, internships and full-time roles.",
+        "focusAreas": [
+          { "title": "Backend development", "text": "Well-structured Laravel back ends with Eloquent, REST APIs and API authentication." },
+          { "title": "Frontend development", "text": "Responsive React interfaces with Tailwind CSS, Vite and Axios." },
+          { "title": "Database design", "text": "Schemas, migrations, relationships and query optimization with MySQL." },
+          { "title": "Authentication & security", "text": "Laravel Sanctum, role-based access control, authorization and validation." },
+          { "title": "Architecture", "text": "MVC, API-first design and clean architecture for maintainable codebases." }
+        ],
+        "skillGroups": [
+          { "group": "Backend", "items": ["Laravel", "PHP", "Eloquent ORM", "REST API", "API Authentication"] },
+          { "group": "Frontend", "items": ["React", "JavaScript", "Tailwind CSS", "Vite", "Axios"] },
+          { "group": "Database", "items": ["MySQL", "Database Design", "Migrations", "Query Optimization"] },
+          { "group": "Security", "items": ["Laravel Sanctum", "RBAC", "Authorization", "Validation"] },
+          { "group": "Tools", "items": ["Git", "GitHub", "Docker", "Composer", "npm", "Linux", "VS Code"] }
+        ],
+        "projects": [
+          { "name": "ElectroKamal", "status": "Completed", "description": "E-commerce platform for an electronics store with catalog management, new and used product filters and cash-on-delivery ordering.", "stack": ["Laravel", "React", "REST API", "MySQL", "Docker", "Tailwind CSS"] },
+          { "name": "DelishUp", "status": "In development", "description": "Pastry shop platform with product management, ordering workflows and a customer-facing interface.", "stack": ["Laravel", "React", "MySQL", "Tailwind CSS"] },
+          { "name": "Meettora", "status": "Completed", "description": "Medical management platform built around an API-first Laravel back end and a React front end.", "stack": ["Laravel", "React", "REST API", "MySQL", "Sanctum"] },
+          { "name": "GestionFactures", "status": "Completed", "description": "Invoice management application for clients, invoices, payments and PDF documents.", "stack": ["Laravel", "PHP", "MySQL", "Blade"] }
+        ],
+        "journey": [
+          { "period": "2025 to present", "title": "Full Stack Development", "place": "Independent projects", "note": "Building Laravel and React applications, from API design to production-ready interfaces." },
+          { "period": "2023 to 2025", "title": "Specialized Technician, Digital Development", "place": "ISTA Kasba Tadla", "note": "Specialized technical training in digital development." },
+          { "period": "2023", "title": "Baccalauréat, Mathematical Sciences A" }
+        ]
+      }
+    }
+  ]
+}

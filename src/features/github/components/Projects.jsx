@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useGithub } from '../GithubProvider';
 import { repoNameFromUrl, LANG_COLORS, timeAgo } from '../utils';
 import ProjectModal from './ProjectModal';
+import { useReveal } from '../../../hooks/useReveal';
+import { scheduleRefresh } from '../../../animations/gsap';
 
 /**
  * Each project can also have OPTIONAL fields that only show in the details popup:
@@ -170,6 +172,9 @@ export default function Projects() {
   const { data: githubData } = useGithub();
   const repoMap = githubData?.repoMap || {};
 
+  // Reveal for section heading and filter tabs
+  const projectsRef = useReveal({ selector: '[data-reveal]', stagger: 0.08 });
+
   // Stop clicks on links inside a card from also opening the popup
   const stop = (e) => e.stopPropagation();
 
@@ -197,6 +202,8 @@ export default function Projects() {
     el.scrollTo({ left: 0 });
     updateEdges();
     window.addEventListener('resize', updateEdges);
+    // Refresh ScrollTrigger when filter changes (layout changes)
+    scheduleRefresh();
     return () => window.removeEventListener('resize', updateEdges);
   }, [activeFilter, updateEdges]);
 
@@ -209,11 +216,11 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects">
-      <h2 className="section-heading reveal">Some Things I&apos;ve Built</h2>
+    <section id="projects" ref={projectsRef}>
+      <h2 className="section-heading" data-reveal>Some Things I&apos;ve Built</h2>
 
       {/* Filter Tabs */}
-      <div className="projects-filter reveal">
+      <div className="projects-filter" data-reveal>
         {FILTERS.map((f) => (
           <button
             key={f.value}
@@ -227,7 +234,7 @@ export default function Projects() {
       </div>
 
       {/* Project carousel (horizontal) */}
-      <div className="projects-carousel">
+      <div className="projects-carousel" data-reveal>
         <button
           type="button"
           className="carousel-arrow prev"
@@ -245,7 +252,7 @@ export default function Projects() {
           return (
             <div
               key={p.id}
-              className="project project-clickable reveal active"
+              className="project project-clickable"
               data-cat={p.cat}
               role="button"
               tabIndex={0}

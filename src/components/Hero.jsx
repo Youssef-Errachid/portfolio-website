@@ -1,29 +1,32 @@
 import { useTypewriter } from "../hooks/useTypewriter";
 import { LastPush } from "../features/github/components";
+import { useReveal } from "../hooks/useReveal";
 
 /**
  * Hero section with typewriter effect, profile image, and CTA buttons.
  */
 export default function Hero() {
   const typewriterText = useTypewriter();
+  const heroContentRef = useReveal({ selector: '[data-reveal]', stagger: 0.1 });
+  const heroImageRef = useReveal({ selector: '[data-reveal]', stagger: 0 });
 
   return (
     <section id="hero">
       <div className="container hero-grid">
-        <div className="hero-content reveal">
-          <p className="hero-eyebrow">Hi, my name is</p>
-          <h1 className="hero-title">Youssef Errachid.</h1>
-          <h2 className="hero-subtitle" aria-live="polite">
+        <div className="hero-content" ref={heroContentRef}>
+          <p className="hero-eyebrow" data-reveal>Hi, my name is</p>
+          <h1 className="hero-title" data-reveal>Youssef Errachid.</h1>
+          <h2 className="hero-subtitle" aria-live="polite" data-reveal>
             <span id="typewriter">{typewriterText}</span>
             <span className="typewriter-caret" aria-hidden="true">|</span>
           </h2>
-          <p className="hero-desc">
+          <p className="hero-desc" data-reveal>
             I&apos;m a self-driven Full-Stack Developer specializing in building
             (and occasionally designing) exceptional digital experiences.
             Currently, I&apos;m focused on building accessible, human-centered
             products and expanding my technological horizons.
           </p>
-          <div className="hero-cta">
+          <div className="hero-cta" data-reveal>
             <a href="#projects" className="btn">
               Check out my work!
             </a>
@@ -35,11 +38,11 @@ export default function Hero() {
               ></i>
             </a>
           </div>
-          <LastPush />
+          <LastPush data-reveal />
         </div>
 
-        <div className="hero-image-wrapper reveal">
-          <div className="hero-image-simple">
+        <div className="hero-image-wrapper" ref={heroImageRef}>
+          <div className="hero-image-simple" data-reveal>
             <img
               src="/images/profile.png"
               alt="Youssef Errachid"

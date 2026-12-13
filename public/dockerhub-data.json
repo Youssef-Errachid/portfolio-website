@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-12-13T20:19:35.057Z",
+  "profile": {
+    "username": "errachid",
+    "displayName": "YOUSSEF ERRACHID",
+    "avatar": "https://www.docker.com/sites/default/files/d8/styles/role_icon/public/2019-07/Whale_0.png?itok=xxxxx",
+    "url": "https://hub.docker.com/u/errachid",
+    "publicRepos": 2,
+    "totalPulls": 908,
+    "totalStars": 0,
+    "description": ""
+  },
+  "repositories": [
+    {
+      "name": "dlms-backend",
+      "namespace": "errachid",
+      "description": "",
+      "isPrivate": false,
+      "starCount": 0,
+      "pullCount": 560,
+      "lastUpdated": "2026-11-05T21:08:52.481787Z",
+      "repoUrl": "https://hub.docker.com/r/errachid/dlms-backend"
+    },
+    {
+      "name": "healthcare-app",
+      "namespace": "errachid",
+      "description": "",
+      "isPrivate": false,
+      "starCount": 0,
+      "pullCount": 348,
+      "lastUpdated": "2026-08-07T15:15:17.946633Z",
+      "repoUrl": "https://hub.docker.com/r/errachid/healthcare-app"
+    }
+  ]
+}

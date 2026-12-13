@@ -1,23 +1,25 @@
 import { useContext } from 'react';
 import { StackOverflowContext } from '../StackOverflowProvider';
 import { timeAgo, formatNumber, shouldShowReputation } from '../utils';
+import { useReveal } from '../../../hooks/useReveal';
 import '../../../github.css';
 
 export default function StackOverflowPanel() {
   const { data, loading, error } = useContext(StackOverflowContext);
+  const soRef = useReveal({ selector: '[data-reveal]', stagger: 0.06 });
 
   return (
-    <section id="stackoverflow" className="hr-section reveal active">
-      <h2 className="section-heading section-heading--no-counter">Stack Overflow</h2>
+    <section id="stackoverflow" className="hr-section" ref={soRef}>
+      <h2 className="section-heading section-heading--no-counter" data-reveal>Stack Overflow</h2>
 
       {loading && <StackOverflowSkeleton />}
 
-      {error && <p className="hr-error">Couldn&apos;t load Stack Overflow data — {error}</p>}
+      {error && <p className="hr-error" data-reveal>Couldn&apos;t load Stack Overflow data — {error}</p>}
 
       {data && (
         <>
           {/* Profile header */}
-          <div className="hr-profile">
+          <div className="hr-profile" data-reveal>
             {data.profile.avatar && (
               <img src={data.profile.avatar} alt={data.profile.name} className="hr-avatar" />
             )}
@@ -34,7 +36,7 @@ export default function StackOverflowPanel() {
 
           {/* Reputation (only if >= MIN_REPUTATION_TO_SHOW) */}
           {shouldShowReputation(data.reputation) && (
-            <div className="hr-reputation">
+            <div className="hr-reputation" data-reveal>
               <p className="hr-subtitle">Reputation</p>
               <div className="hr-stat-card">
                 <span className="hr-stat-num">{formatNumber(data.reputation)}</span>
@@ -45,7 +47,7 @@ export default function StackOverflowPanel() {
 
           {/* Badges (only non-zero) */}
           {((data.badges?.gold || 0) + (data.badges?.silver || 0) + (data.badges?.bronze || 0)) > 0 && (
-            <div className="hr-badges">
+            <div className="hr-badges" data-reveal>
               <p className="hr-subtitle">Badges</p>
               <div className="hr-badge-row">
                 {data.badges.gold > 0 && (
@@ -63,7 +65,7 @@ export default function StackOverflowPanel() {
 
           {/* Answers count */}
           {data.answers > 0 && (
-            <div className="hr-answers">
+            <div className="hr-answers" data-reveal>
               <p className="hr-subtitle">Answers</p>
               <div className="hr-stat-card">
                 <span className="hr-stat-num">{formatNumber(data.answers)}</span>
@@ -74,7 +76,7 @@ export default function StackOverflowPanel() {
 
           {/* Top Tags */}
           {data.topTags?.length > 0 && (
-            <div className="hr-tags">
+            <div className="hr-tags" data-reveal>
               <p className="hr-subtitle">Top Tags</p>
               <div className="hr-tags-list">
                 {data.topTags.map((tag) => (
@@ -88,7 +90,7 @@ export default function StackOverflowPanel() {
 
           {/* Top Posts */}
           {data.topPosts?.length > 0 && (
-            <div className="hr-posts">
+            <div className="hr-posts" data-reveal>
               <p className="hr-subtitle">Top Posts</p>
               <ul className="hr-post-list">
                 {data.topPosts.map((post, idx) => (
@@ -114,13 +116,13 @@ export default function StackOverflowPanel() {
            data.answers === 0 &&
            data.topTags?.length === 0 &&
            data.topPosts?.length === 0 && (
-            <p className="hr-empty">No public activity to display yet.</p>
+            <p className="hr-empty" data-reveal>No public activity to display yet.</p>
           )}
 
         </>
       )}
 
-      <div className="hr-cta">
+      <div className="hr-cta" data-reveal>
         <a href={data?.profile?.link || `https://stackoverflow.com/users/${27313124}`} target="_blank" rel="noopener noreferrer" className="btn">
           <i className="fab fa-stack-overflow" style={{ marginRight: '10px' }}></i>View on Stack Overflow
         </a>

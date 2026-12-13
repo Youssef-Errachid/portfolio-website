@@ -1,5 +1,6 @@
 import coursesData from '../../../data/courses.manual.json';
 import SectionErrorBoundary from '../../../components/SectionErrorBoundary';
+import { useReveal } from '../../../hooks/useReveal';
 
 /**
  * Courses Panel — renders only the panel content for the Profiles tab switcher.
@@ -14,6 +15,8 @@ export default function CoursesPanel() {
     learning = [],
     certificates = [],
   } = coursesData;
+
+  const coursesRef = useReveal({ selector: '[data-reveal]', stagger: 0.06 });
 
   // Total completed courses across all groups
   const totalCourses = Array.isArray(completedGroups)
@@ -31,7 +34,7 @@ export default function CoursesPanel() {
 
   return (
     <SectionErrorBoundary>
-      <div className="courses-panel" style={{ padding: '0' }}>
+      <div className="courses-panel" style={{ padding: '0' }} ref={coursesRef}>
         {/* Header line */}
         {totalCourses > 0 && (
           <p className="courses-panel-header" style={{
@@ -41,14 +44,14 @@ export default function CoursesPanel() {
             marginBottom: '20px',
             letterSpacing: '0.05em',
             textTransform: 'uppercase',
-          }}>
+          }} data-reveal>
             {totalCourses} course{totalCourses !== 1 ? 's' : ''} completed on <strong>{platform}</strong>
           </p>
         )}
 
         {/* Completed Groups */}
         {Array.isArray(completedGroups) && completedGroups.length > 0 && (
-          <div className="courses-groups">
+          <div className="courses-groups" data-reveal>
             {completedGroups.map((group, groupIndex) => {
               const topic = group?.topic;
               const courses = Array.isArray(group?.courses) ? group.courses : [];
@@ -95,7 +98,7 @@ export default function CoursesPanel() {
 
         {/* Currently Learning */}
         {Array.isArray(learning) && learning.length > 0 && (
-          <div className="courses-learning" style={{ marginTop: '28px', paddingTop: '20px', borderTop: '1px solid var(--bg-tertiary)' }}>
+          <div className="courses-learning" style={{ marginTop: '28px', paddingTop: '20px', borderTop: '1px solid var(--bg-tertiary)' }} data-reveal>
             <h4 className="course-subtitle" style={{
               fontFamily: 'var(--font-mono)',
               fontSize: '12px',
@@ -135,7 +138,7 @@ export default function CoursesPanel() {
 
         {/* Certificates */}
         {Array.isArray(certificates) && certificates.length > 0 && (
-          <div className="courses-certificates" style={{ marginTop: '28px', paddingTop: '20px', borderTop: '1px solid var(--bg-tertiary)' }}>
+          <div className="courses-certificates" style={{ marginTop: '28px', paddingTop: '20px', borderTop: '1px solid var(--bg-tertiary)' }} data-reveal>
             <h4 className="course-subtitle" style={{
               fontFamily: 'var(--font-mono)',
               fontSize: '12px',
@@ -180,7 +183,7 @@ export default function CoursesPanel() {
 
         {/* Platform link */}
         {platformUrl && (
-          <div className="courses-platform-link" style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid var(--bg-tertiary)', textAlign: 'center' }}>
+          <div className="courses-platform-link" style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid var(--bg-tertiary)', textAlign: 'center' }} data-reveal>
             <a
               href={platformUrl}
               target="_blank"
@@ -202,7 +205,7 @@ export default function CoursesPanel() {
             fontSize: '12px',
             color: 'var(--text-dark)',
             textAlign: 'center',
-          }}>
+          }} data-reveal>
             Updated {formatDate(updatedAt)}
           </p>
         )}

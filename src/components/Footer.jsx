@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { SITE } from '../data/site';
 import HalftoneDivider from './HalftoneDivider';
+import { useReveal } from '../hooks/useReveal';
 import './Footer.css';
 
 /**
@@ -31,6 +32,8 @@ export default function Footer() {
   const [footerInView, setFooterInView] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
+  const footerRef = useReveal({ selector: '[data-reveal]', stagger: 0.06 });
+
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     setPrefersReducedMotion(mq.matches);
@@ -57,12 +60,12 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="site-footer" role="contentinfo" aria-hidden={!footerInView}>
+    <footer className="site-footer" role="contentinfo" aria-hidden={!footerInView} ref={footerRef}>
       <HalftoneDivider />
       <div className="site-footer__inner container">
         <div className="site-footer__grid">
           {/* Brand column */}
-          <div className="site-footer__brand">
+          <div className="site-footer__brand" data-reveal>
             <a href="#hero" className="site-footer__logo" aria-label={`${SITE.name} - Home`}>
               <span className="site-footer__logo-bracket">&lt;</span>
               <span className="site-footer__logo-text">{SITE.name}</span>
@@ -76,7 +79,7 @@ export default function Footer() {
           </div>
 
           {/* Navigate column */}
-          <nav className="site-footer__col" aria-label="Footer navigation">
+          <nav className="site-footer__col" aria-label="Footer navigation" data-reveal>
             <h3 className="site-footer__heading">Navigate</h3>
             <ul className="site-footer__list">
               {FOOTER_NAV_ITEMS.map((link) => (
@@ -86,7 +89,7 @@ export default function Footer() {
                     className="site-footer__link"
                     onClick={(e) => {
                       e.preventDefault();
-                      const target = document.querySelector(link.href);
+                      const target = document.queryselector(link.href);
                       if (target) {
                         target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
                         target.focus({ preventScroll: true });
@@ -101,7 +104,7 @@ export default function Footer() {
           </nav>
 
           {/* Connect column */}
-          <div className="site-footer__col">
+          <div className="site-footer__col" data-reveal>
             <h3 className="site-footer__heading">Connect</h3>
             <ul className="site-footer__list site-footer__connect-list">
               {CONNECT_ITEMS.map((item) => (
@@ -123,7 +126,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="site-footer__bottom">
+        <div className="site-footer__bottom" data-reveal>
           <p className="site-footer__copyright">
             &copy; {currentYear} {SITE.name}. All rights reserved.
           </p>

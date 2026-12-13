@@ -10,6 +10,7 @@ const scripts = [
   { name: 'GitHub', path: resolve('scripts/github/fetch.mjs') },
   { name: 'HackerRank', path: resolve('scripts/hackerrank/fetch.mjs') },
   { name: 'Stack Overflow', path: resolve('scripts/stackoverflow/fetch.mjs') },
+  { name: 'Docker Hub', path: resolve('scripts/dockerhub/fetch.mjs') },
 ];
 
 const args = process.argv.slice(2);
