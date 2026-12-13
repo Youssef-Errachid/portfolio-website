@@ -45,6 +45,20 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
+  // Track footer visibility to hide side rails when footer is in view
+  useEffect(() => {
+    const footer = document.querySelector('footer.site-footer');
+    if (!footer) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        document.body.classList.toggle('footer-visible', entry.isIntersecting);
+      },
+      { rootMargin: '0px 0px -100px 0px' }
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
       <Background />

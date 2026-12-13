@@ -1,0 +1,56 @@
+{
+  "platform": "ProgrammingAdvices",
+  "platformUrl": "https://programmingadvices.com",
+  "updatedAt": "2026-12-12",
+  "completedGroups": [
+    {
+      "topic": "Algorithms & Problem Solving",
+      "courses": [
+        "Algorithms & Problem-Solving – Level 1",
+        "Algorithms & Problem-Solving – Level 1 (Solutions)",
+        "Algorithms & Problem Solving – Level 3",
+        "Algorithms & Problem Solving – Level 4",
+        "Algorithms & Problem Solving – Level 5"
+      ]
+    },
+    {
+      "topic": "Object-Oriented Programming",
+      "courses": [
+        "OOP as it Should Be (Concepts)",
+        "OOP as it Should Be (Applications)",
+        "OOP as it Should Be in C# (Concepts & Ways)"
+      ]
+    },
+    {
+      "topic": "Data Structures",
+      "courses": [
+        "Data Structures – Level 1"
+      ]
+    },
+    {
+      "topic": "Databases & SQL",
+      "courses": [
+        "Database Level 1 – SQL (Concepts and Practice)",
+        "Database – SQL (Projects & Practice)"
+      ]
+    },
+    {
+      "topic": "C++ and C#",
+      "courses": [
+        "Introduction to Programming with C++ – Level 1",
+        "Introduction to Programming Using C++ – Level 2",
+        "C# – Level 1",
+        "C# & Database Connectivity (ADO.NET)"
+      ]
+    }
+  ],
+  "learning": [
+    "HTML Deep Dive",
+    "CSS Foundations Deep Dive",
+    "Introduction to RESTful API",
+    "Git & GitHub for Beginners",
+    "JavaScript Essentials",
+    "TypeScript Fundamentals"
+  ],
+  "certificates": []
+}

@@ -7,6 +7,7 @@
   --accent-tint: rgba(100, 255, 218, 0.1);
   --text-light: #ccd6f6;
   --text-dark: #8892b0;
+  --text-muted: #93a3c8; /* WCAG AA (4.5:1) on --bg-primary */
   --white: #e6f1ff;
 
   /* Typography */
@@ -879,7 +880,7 @@ section {
 /* Contact */
 #contact {
   max-width: 700px;
-  margin: 0 auto 100px;
+  margin: 0 auto 80px;
   text-align: center;
 }
 .contact-title {
