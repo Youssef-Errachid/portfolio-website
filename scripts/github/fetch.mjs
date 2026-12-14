@@ -22,24 +22,13 @@ import { dirname } from 'node:path';
 import { GITHUB_USERNAME, shapeGithubData, validateShapedData } from './shape.mjs';
 import { JSDOM } from 'jsdom';
 import DOMPurify from 'dompurify';
+import { REPO_KEYS } from '../lib/projects.js';
 
 const OUT = fileURLToPath(new URL('../../public/github-data.json', import.meta.url));
 const DEV_MAX_AGE = 30 * 60 * 1000; // 30 minutes
 
-// Project keys that the UI actually uses — only these get projectDetails
-const PROJECT_KEYS = new Set([
-  'youssef-errachid/intelligent-document-audio-search--system',
-  'youssef-errachid/e-social-systems',
-  'youssef-errachid/finpay',
-  'youssef-errachid/xtrade-app',
-  'youssef-errachid/e-bank-bank-management-system',
-  'youssef-errachid/system-de-gestion-de-cours-en-line',
-  'youssef-errachid/library-management-system',
-  'youssef-errachid/todo-list-manager',
-  'youssef-errachid/calculator-project',
-  'youssef-errachid/rock-paper-scissrock-paper-scissors-gameors-game',
-  'youssef-errachid/math-quiz-game',
-]);
+// Project keys derived from PROJECTS data — only these get projectDetails
+const PROJECT_KEYS = new Set(REPO_KEYS);
 
 // Load .env.local for local development
 loadEnvFile(fileURLToPath(new URL('../../.env.local', import.meta.url)));

@@ -4,6 +4,8 @@
  * Used by scripts/github/fetch.mjs to produce public/github-data.json.
  */
 
+import { REPO_KEYS, repoKeyFromUrl } from '../lib/projects.js';
+
 export const GITHUB_USERNAME = 'Youssef-Errachid';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -77,19 +79,7 @@ export function shapeGithubData({ user, repos, events = [], graph = null, projec
 
   // repoMap: only include repos that appear in PROJECTS, keyed by lowercase "owner/repo"
   // This avoids collisions and shrinks the file
-  const projectRepoKeys = new Set([
-    'youssef-errachid/intelligent-document-audio-search--system',
-    'youssef-errachid/e-social-systems',
-    'youssef-errachid/finpay',
-    'youssef-errachid/xtrade-app',
-    'youssef-errachid/e-bank-bank-management-system',
-    'youssef-errachid/system-de-gestion-de-cours-en-line',
-    'youssef-errachid/library-management-system',
-    'youssef-errachid/todo-list-manager',
-    'youssef-errachid/calculator-project',
-    'youssef-errachid/rock-paper-scissrock-paper-scissors-gameors-game',
-    'youssef-errachid/math-quiz-game',
-  ]);
+  const projectRepoKeys = new Set(REPO_KEYS);
 
   const repoMap = {};
   repos.forEach((r) => {
@@ -276,23 +266,26 @@ function findLastPushFromRepos(ownRepos) {
 
 import { JSDOM } from 'jsdom';
 import DOMPurify from 'dompurify';
+import { PROJECTS } from '../lib/projects.js';
 
 const window = new JSDOM('').window;
 const purify = DOMPurify(window);
 
-const PROJECT_BASE_URLS = new Map([
-  ['youssef-errachid/intelligent-document-audio-search--system', 'https://raw.githubusercontent.com/Youssef-Errachid/intelligent-document-audio-search--system/HEAD/'],
-  ['youssef-errachid/e-social-systems', 'https://raw.githubusercontent.com/Youssef-Errachid/e-Social-Systems/HEAD/'],
-  ['youssef-errachid/finpay', 'https://raw.githubusercontent.com/Youssef-Errachid/FinPay/HEAD/'],
-  ['youssef-errachid/xtrade-app', 'https://raw.githubusercontent.com/Youssef-Errachid/Xtrade-App/HEAD/'],
-  ['youssef-errachid/e-bank-bank-management-system', 'https://raw.githubusercontent.com/Youssef-Errachid/E-BANK-Bank-Management-System/HEAD/'],
-  ['youssef-errachid/system-de-gestion-de-cours-en-line', 'https://raw.githubusercontent.com/Youssef-Errachid/System-de-gestion-de-cours-en-line/HEAD/'],
-  ['youssef-errachid/library-management-system', 'https://raw.githubusercontent.com/Youssef-Errachid/Library-Management-System/HEAD/'],
-  ['youssef-errachid/todo-list-manager', 'https://raw.githubusercontent.com/Youssef-Errachid/Todo-List-Manager/HEAD/'],
-  ['youssef-errachid/calculator-project', 'https://raw.githubusercontent.com/Youssef-Errachid/calculator-project/HEAD/'],
-  ['youssef-errachid/rock-paper-scissrock-paper-scissors-gameors-game', 'https://raw.githubusercontent.com/Youssef-Errachid/Rock-Paper-ScissRock-Paper-Scissors-gameors-game/HEAD/'],
-  ['youssef-errachid/math-quiz-game', 'https://raw.githubusercontent.com/Youssef-Errachid/Math-Quiz-Game/HEAD/'],
-]);
+// Derive base URLs for README cleaning from PROJECTS data
+const PROJECT_BASE_URLS = new Map();
+for (const p of PROJECTS) {
+  const key = repoKeyFromUrl(p.github);
+  // Extract owner/repo from the github URL
+  try {
+    const url = new URL(p.github);
+    const [, owner = '', repo = ''] = url.pathname.split('/');
+    const cleanRepo = repo.replace(/\.git$/, '');
+    PROJECT_BASE_URLS.set(key, `https://raw.githubusercontent.com/${owner}/${cleanRepo}/HEAD/`);
+  } catch {
+    // Fallback
+    PROJECT_BASE_URLS.set(key, `https://raw.githubusercontent.com/${key}/HEAD/`);
+  }
+}
 
 function cleanReadme(html, owner, repo) {
   const key = `${owner}/${repo}`.toLowerCase();
