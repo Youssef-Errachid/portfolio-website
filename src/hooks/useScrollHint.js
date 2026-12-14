@@ -119,6 +119,12 @@ export function useScrollHint({ heroRef }) {
       });
     }
     hasShownRef.current = true;
+    // Mark hint as shown for this session
+    try {
+      sessionStorage.setItem('scroll-hint-shown', 'true');
+    } catch {
+      // ignore (private browsing, etc.)
+    }
     removeListeners();
   };
 
@@ -175,6 +181,12 @@ export function useScrollHint({ heroRef }) {
     const tl = gsap.timeline({
       onComplete: () => {
         hasShownRef.current = true;
+        // Mark hint as shown for this session
+        try {
+          sessionStorage.setItem('scroll-hint-shown', 'true');
+        } catch {
+          // ignore (private browsing, etc.)
+        }
         removeListeners();
         if (main) {
           gsap.set(main, { clearProps: 'transform' });
@@ -207,20 +219,20 @@ export function useScrollHint({ heroRef }) {
     () => {
       if (!ANIMATIONS_ENABLED || prefersReducedMotion()) return;
 
-      // Don't run if page loaded with hash
+      // Don't run if page loaded with hash (deep link to section)
       if (window.location.hash) return;
 
-      // Check if the restored section is 'hero' - only run hint on hero
-      let lastSection;
-      try {
-        lastSection = sessionStorage.getItem('last-section');
-      } catch {
-        lastSection = null;
-      }
-      if (lastSection && lastSection !== 'hero') return;
-
-      // Don't run if already scrolled
+      // Don't run if already scrolled past hero
       if (window.scrollY > 10) return;
+
+      // Check if hint was already shown this session
+      let hintShownThisSession = false;
+      try {
+        hintShownThisSession = sessionStorage.getItem('scroll-hint-shown') === 'true';
+      } catch {
+        hintShownThisSession = false;
+      }
+      if (hintShownThisSession) return;
 
       // Schedule the hint to start after 3 seconds, but only after window 'load' fires
       // This ensures section-restore scroll from useSectionRestore has finished

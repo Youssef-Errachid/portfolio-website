@@ -9,6 +9,7 @@ import {
   GitHubIcon,
   LinkedInIcon,
   DockerIcon,
+  DiscordIcon,
 } from './ui/index';
 import { useGSAP } from '@gsap/react';
 import { gsap, prefersReducedMotion } from '../animations/gsap';
@@ -262,6 +263,15 @@ export default function Header({ activeSection }) {
               rel="noopener noreferrer"
             >
               <DockerIcon />
+            </a>
+            <a
+              href={CONTACT_INFO.discord}
+              className="social-circle"
+              aria-label="Discord"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <DiscordIcon />
             </a>
             <a
               href={CONTACT_INFO.whatsapp}

@@ -145,12 +145,12 @@ export const staticCommands = {
 <span class="term-dim">───────────────────────────────────</span>
 I'm a self-driven <span class="term-bold">Full-Stack Developer</span> specializing
 in building (and occasionally designing) exceptional
-digital experiences. Currently, I'm focused on building
-accessible, human-centered products and expanding my
-technological horizons.
+digital experiences. Currently a Software Developer Intern
+at SNRT in Rabat, building an AI-powered (RAG) search
+system over documents and audio.
 
-<span class="term-dim">Role:</span>     <span class="term-bold">Full-Stack Developer</span>
-<span class="term-dim">Focus:</span>   <span class="term-bold">Java · Spring Boot · React</span>
+<span class="term-dim">Role:</span>     <span class="term-bold">Software Developer Intern</span>
+<span class="term-dim">Focus:</span>   <span class="term-bold">Java · Spring Boot · React · Python · FastAPI</span>
 <span class="term-dim">Location:</span> <span class="term-bold">Morocco</span>
 <span class="term-dim">Status:</span>  <span class="term-success">● Open to Opportunities</span>`
     })
@@ -167,9 +167,10 @@ the internet. My interest in software development started back
 when I began dissecting complex problems and realized the power of
 architecting elegant solutions.
 
-At <span class="term-bold">25</span>, my journey is driven by an unwavering passion for
-technology and a proactive, self-taught approach. Fast-forward to
-today, I dedicate my time to personal projects, mastering robust
+At <span class="term-bold">25</span>, I completed ENAA&apos;s Full-Stack Java &amp; React bootcamp
+(2026) and I am now interning at SNRT. My journey is driven by an
+unwavering passion for technology and a proactive, self-taught
+approach. I dedicate my time to personal projects, mastering robust
 backend logic, and crafting intuitive user interfaces.
 
 <span class="term-accent">Principles that drive my work:</span>
@@ -237,12 +238,13 @@ backend logic, and crafting intuitive user interfaces.
       content: `<span class="term-accent">⚡ Technical Arsenal</span>
 <span class="term-dim">───────────────────────────────────</span>
 <span class="term-warning">Languages:</span>  C/C++, C#, Java, JavaScript (ES6+), TypeScript, Python
-<span class="term-warning">Frontend:</span>    HTML5/CSS3, React.js, Next.js, Tailwind CSS
-<span class="term-warning">Backend:</span>     Spring Boot, Spring Security, Node.js, Express, FastAPI
-<span class="term-warning">Databases:</span>   MySQL, PostgreSQL, MongoDB, SQL Server, T-SQL
-<span class="term-warning">Tools & DevOps:</span> Git, GitHub, Docker, Maven, REST APIs, JWT
-<span class="term-warning">Testing:</span>      JUnit, Vitest, Playwright
-<span class="term-warning">Architecture:</span> MVC, Microservices, Clean Architecture`
+<span class="term-warning">Frontend:</span>    HTML5/CSS3, React.js, React Router, Redux Toolkit, React Hook Form, Yup/Zod, Tailwind CSS
+<span class="term-warning">Backend:</span>     Spring Boot, Spring Security, Spring Data JPA, JPA/Hibernate, Liquibase, MapStruct, FastAPI, Node.js, Express
+<span class="term-warning">Databases:</span>   MySQL, PostgreSQL, MongoDB, H2, SQL Server, T-SQL
+<span class="term-warning">Tools & DevOps:</span> Git, GitHub, Docker, Docker Compose, Maven, GitHub Actions, Jenkins, Nginx, REST APIs, JWT
+<span class="term-warning">Testing:</span>      JUnit, Mockito, Jest, Cypress
+<span class="term-warning">Architecture:</span> MVC, Microservices, Clean Architecture
+<span class="term-warning">AI & Search:</span>  RAG, Ollama, LLMs/Prompt Engineering, Apache Solr, Vector Search, Whisper, Apache Tika`
     })
   },
   

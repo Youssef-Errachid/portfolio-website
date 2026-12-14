@@ -48,8 +48,8 @@ export default function Hero() {
           <p className="hero-desc" data-reveal>
             I&apos;m a self-driven Full-Stack Developer specializing in building
             (and occasionally designing) exceptional digital experiences.
-            Currently, I&apos;m focused on building accessible, human-centered
-            products and expanding my technological horizons.
+            Currently a Software Developer Intern at SNRT in Rabat, building an
+            AI-powered (RAG) search system over documents and audio.
           </p>
           <div className="hero-cta" data-reveal>
             <a

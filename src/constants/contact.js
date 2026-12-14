@@ -9,4 +9,5 @@ export const CONTACT_INFO = {
   instagram: 'https://www.instagram.com/yousseferrachid01',
   youtube: 'https://www.youtube.com/@Y_Errachid',
   facebook: 'https://www.facebook.com/youssef.errachid.56',
+  discord: 'https://discord.com/users/1212458539466096643',
 };
