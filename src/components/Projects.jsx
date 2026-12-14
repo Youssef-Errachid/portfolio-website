@@ -24,7 +24,7 @@ const PROJECTS = [
     desc: 'A full-stack search engine over PDFs, DOCX, CSV, XML and audio recordings, with keyword, semantic and hybrid search plus an AI assistant that answers with cited sources.',
     tech: ['Python', 'FastAPI', 'React', 'Apache Solr', 'MongoDB', 'Ollama', 'Whisper', 'Apache Tika', 'Docker'],
     overview:
-      'An internship project: a RAG-based system that makes documents and audio searchable by keywords or by meaning. Files go through an extraction pipeline (Tika with OCR for documents, ffmpeg + faster-whisper for audio), get stored in MongoDB, then indexed in Solr for both BM25 keyword search and vector (KNN) search. A FastAPI backend serves the search and the assistant to a React frontend, and every result points back to its source file, with timestamps for audio.',
+      'My internship project at SNRT (Rabat), built in a team of two with Ayoub Sofi. A RAG-based system that makes documents and audio searchable by keywords or by meaning. Files go through an extraction pipeline (Tika with OCR for documents, ffmpeg + faster-whisper for audio), get stored in MongoDB, then indexed in Solr for both BM25 keyword search and vector (KNN) search. A FastAPI backend serves the search and the assistant to a React frontend, and every result points back to its source file, with timestamps for audio.',
     features: [
       'Hybrid search merging BM25 and vector results with Reciprocal Rank Fusion',
       'AI assistant (RAG) powered by a local LLM through Ollama, citing the passages it used',

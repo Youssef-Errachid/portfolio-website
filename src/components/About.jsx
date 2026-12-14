@@ -18,9 +18,10 @@ export default function About() {
             architecting elegant solutions.
           </p>
           <p data-reveal>
-            At 25, my journey is driven by an unwavering passion for
-            technology and a proactive, self-taught approach. Fast-forward to
-            today, I dedicate my time to personal projects, mastering robust
+            At 25, I completed ENAA&apos;s Full-Stack Java &amp; React bootcamp
+            (2026) and I am now interning at SNRT. My journey is driven by an
+            unwavering passion for technology and a proactive, self-taught
+            approach. I dedicate my time to personal projects, mastering robust
             backend logic, and crafting intuitive user interfaces.
           </p>
           <p data-reveal>Here are a few principles that drive my work:</p>
