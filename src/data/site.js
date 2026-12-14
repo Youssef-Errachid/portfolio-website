@@ -15,13 +15,4 @@ export const SITE = {
     stackoverflow: 'https://stackoverflow.com/users/27313124',
     linkedin: 'https://linkedin.com/in/youssef-errachid',
   },
-  // Navigation items matching the navbar (label + section id)
-  navItems: [
-    { label: 'About', href: '#about' },
-    { label: 'My Journey', href: '#experience' },
-    { label: 'Technical Arsenal', href: '#skills' },
-    { label: 'Work', href: '#projects' },
-    { label: 'Profiles', href: '#profiles' },
-    { label: 'Contact', href: '#contact' },
-  ],
 };
