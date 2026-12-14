@@ -38,3 +38,21 @@ export const SCROLL_PROGRESS_HEIGHT = 3;
 
 // Debounce delay for ScrollTrigger.refresh()
 export const REFRESH_DEBOUNCE = 150;
+
+// Scroll hint (Instagram Reels-style first-visit peek)
+export const SCROLL_HINT = {
+  // Distance will be calculated at runtime; these are max clamps
+  MAX_DISTANCE_DESKTOP: 180,
+  MAX_DISTANCE_MOBILE: 120,
+  // Minimum peek distance to even bother (if About already visible, skip)
+  MIN_PEEK_DISTANCE: 20,
+  // Timing (seconds)
+  DELAY_AFTER_REVEAL: 3.0,   // wait 3s after page load before starting
+  DURATION_UP: 0.45,         // upward movement
+  HOLD_DURATION: 0.15,       // pause at top
+  DURATION_DOWN: 0.6,        // return down
+  INTERRUPT_RETURN_DURATION: 0.2, // quick return when user interrupts
+  // Easing
+  EASE_UP: 'power2.out',
+  EASE_DOWN: 'power2.inOut',
+};

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,8 +18,131 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
+    <style>
+      /* Preloader - Inline for immediate display */
+      #preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: #0a192f; /* var(--bg-primary) */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.6s cubic-bezier(0.645, 0.045, 0.355, 1), visibility 0.6s cubic-bezier(0.645, 0.045, 0.355, 1);
+      }
+      #preloader.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .preloader-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        text-align: center;
+      }
+      .preloader-logo {
+        width: 64px;
+        height: 64px;
+        color: #64ffda; /* var(--accent) */
+        animation: preloader-pulse 2.5s ease-in-out infinite;
+        transform-origin: center;
+      }
+      @keyframes preloader-pulse {
+        0%, 100% {
+          transform: scale(1);
+          opacity: 0.8;
+        }
+        50% {
+          transform: scale(1.05);
+          opacity: 1;
+        }
+      }
+      .preloader-logo .logo-box {
+        stroke-dasharray: 112;
+        stroke-dashoffset: 112;
+        animation: preloader-draw 1.2s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+      }
+      .preloader-logo .logo-check {
+        stroke-dasharray: 34;
+        stroke-dashoffset: 34;
+        animation: preloader-draw 0.8s cubic-bezier(0.645, 0.045, 0.355, 1) 0.4s forwards;
+      }
+      @keyframes preloader-draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      .preloader-text {
+        font-family: "Fira Code", monospace;
+        font-size: 14px;
+        color: #8892b0; /* var(--text-dark) */
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        opacity: 0;
+        animation: preloader-fade-in 0.6s ease-out 1s forwards;
+      }
+      @keyframes preloader-fade-in {
+        to { opacity: 1; }
+      }
+      .preloader-progress {
+        width: 160px;
+        height: 2px;
+        background: #233554; /* var(--bg-tertiary) */
+        border-radius: 1px;
+        overflow: hidden;
+        margin-top: 8px;
+        opacity: 0;
+        animation: preloader-fade-in 0.6s ease-out 1.2s forwards;
+      }
+      .preloader-progress-bar {
+        width: 0%;
+        height: 100%;
+        background: #64ffda; /* var(--accent) */
+        border-radius: 1px;
+        animation: preloader-progress 1.8s cubic-bezier(0.645, 0.045, 0.355, 1) 1.4s forwards;
+      }
+      @keyframes preloader-progress {
+        to { width: 100%; }
+      }
+      /* Respect prefers-reduced-motion */
+      @media (prefers-reduced-motion: reduce) {
+        #preloader {
+          transition: none;
+        }
+        .preloader-logo {
+          animation: none;
+        }
+        .preloader-logo .logo-box,
+        .preloader-logo .logo-check {
+          animation: none;
+          stroke-dashoffset: 0;
+        }
+        .preloader-text,
+        .preloader-progress,
+        .preloader-progress-bar {
+          animation: none;
+          opacity: 1;
+          width: 100%;
+        }
+      }
+    </style>
   </head>
   <body>
+    <!-- Preloader - Shows immediately, hidden by React when ready -->
+    <div id="preloader" role="status" aria-label="Loading portfolio" aria-busy="true">
+      <div class="preloader-content">
+        <svg class="preloader-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect class="logo-box" x="2" y="2" width="28" height="28" rx="6" stroke="currentColor" strokeWidth="2" />
+          <path class="logo-check" d="M8 16L14 22L24 10" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <span class="preloader-text">Loading</span>
+        <div class="preloader-progress" aria-hidden="true">
+          <div class="preloader-progress-bar"></div>
+        </div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useReveal } from '../hooks/useReveal';
+import { CONTACT_INFO } from '../constants/contact';
 
 /**
  * Contact section with Netlify form.
@@ -29,7 +30,7 @@ export default function Contact() {
       e.target.reset();
     } catch {
       setStatus({
-        msg: 'Oops! Something went wrong. Please try again or email me directly.',
+        msg: 'Oops! Something went wrong. Please try again or contact me directly.',
         type: 'error',
       });
     } finally {
@@ -41,92 +42,215 @@ export default function Contact() {
     }
   };
 
+  const contactItems = [
+    {
+      icon: 'fab fa-whatsapp',
+      text: '+212 780-769587',
+      href: CONTACT_INFO.whatsapp,
+      external: true,
+    },
+    {
+      icon: 'fas fa-phone',
+      text: '+212 780-769587',
+      href: 'tel:+212780769587',
+    },
+    {
+      icon: 'far fa-envelope',
+      text: CONTACT_INFO.email,
+      href: `mailto:${CONTACT_INFO.email}`,
+    },
+    {
+      icon: 'fab fa-linkedin-in',
+      text: 'linkedin.com/in/youssef-errachid',
+      href: CONTACT_INFO.linkedin,
+      external: true,
+    },
+    {
+      icon: 'fab fa-github',
+      text: 'github.com/Youssef-Errachid',
+      href: CONTACT_INFO.github,
+      external: true,
+    },
+    {
+      icon: 'fas fa-location-dot',
+      text: 'Khenifra, Morocco',
+      href: null,
+    },
+  ];
+
+  const availabilityItems = [
+    'Monday – Friday: 9h – 18h',
+    'Saturday: 10h – 14h',
+    'Response time: within 24h',
+  ];
+
   return (
     <section id="contact" ref={contactRef}>
-      <p
-        style={{
-          color: 'var(--accent)',
-          fontFamily: 'var(--font-mono)',
-          marginBottom: '10px',
-        }}
-        data-reveal
-      >
-        07. What&apos;s Next?
-      </p>
-      <h2 className="contact-title" data-reveal>Get In Touch</h2>
-      <p className="contact-desc" data-reveal>
-        Although I&apos;m not currently looking for any new opportunities, my inbox
-        is always open. Whether you have a question or just want to say hi,
-        I&apos;ll try my best to get back to you!
-      </p>
+      {/* Centered Header */}
+      <div className="contact-header" data-reveal>
+        <p className="contact-label">
+          07. What&apos;s Next?
+        </p>
+        <h2 className="contact-title">Need more information?</h2>
+      </div>
 
-      <div className="contact-form-wrapper" data-reveal>
-        <form
-          id="contact-form"
-          className="contact-form"
-          name="contact"
-          method="POST"
-          data-netlify="true"
-          netlify-honeypot="bot-field"
-          action="/thank-you.html"
-          onSubmit={handleSubmit}
-        >
-          <input type="hidden" name="form-name" value="contact" />
-          <p hidden>
-            <label>
-              Don&apos;t fill this out:
-              <input name="bot-field" />
-            </label>
-          </p>
+      {/* Two-column Grid */}
+      <div className="contact-grid" data-reveal>
+        {/* LEFT COLUMN - Info */}
+        <div className="contact-info">
+          {/* Send me a message */}
+          <div className="contact-info-block">
+            <h3 className="contact-info-heading">
+              Send me a message
+              <i className="fa-regular fa-envelope-open" aria-hidden="true"></i>
+            </h3>
+            <p className="contact-info-text">
+              For any question, project or collaboration, feel free to reach out using the form, or contact me directly.
+            </p>
+            <p className="contact-info-note">
+              For quick replies, WhatsApp is the fastest way to reach me.
+            </p>
+          </div>
 
-          <div className="form-row">
+          {/* Contact List */}
+          <div className="contact-info-block">
+            <ul className="contact-list">
+              {contactItems.map((item, index) => (
+                <li key={index} className="contact-list-item">
+                  <i className={item.icon} aria-hidden="true"></i>
+                  <span className="contact-list-text">
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        target={item.external ? '_blank' : undefined}
+                        rel={item.external ? 'noopener noreferrer' : undefined}
+                      >
+                        {item.text}
+                      </a>
+                    ) : (
+                      item.text
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Availability */}
+          <div className="contact-info-block">
+            <h3 className="contact-info-heading">Availability</h3>
+            <ul className="contact-availability">
+              {availabilityItems.map((item, index) => (
+                <li key={index}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* RIGHT COLUMN - Form */}
+        <div className="contact-form-wrapper" data-reveal>
+          <form
+            id="contact-form"
+            className="contact-form"
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            action="/thank-you.html"
+            onSubmit={handleSubmit}
+          >
+            <input type="hidden" name="form-name" value="contact" />
+            <p hidden>
+              <label>
+                Don&apos;t fill this out:
+                <input name="bot-field" />
+              </label>
+            </p>
+
             <div className="form-group">
-              <input type="text" id="name" name="name" required placeholder=" " />
-              <label htmlFor="name">Name</label>
-              <span className="input-bar"></span>
+              <label htmlFor="firstName" className="form-label">
+                First name
+              </label>
+              <input
+                type="text"
+                id="firstName"
+                name="firstName"
+                placeholder="Enter your first name"
+                required
+                className="form-input"
+              />
             </div>
+
             <div className="form-group">
-              <input type="email" id="email" name="email" required placeholder=" " />
-              <label htmlFor="email">Email</label>
-              <span className="input-bar"></span>
+              <label htmlFor="lastName" className="form-label">
+                Last name
+              </label>
+              <input
+                type="text"
+                id="lastName"
+                name="lastName"
+                placeholder="Enter your last name"
+                required
+                className="form-input"
+              />
             </div>
-          </div>
 
-          <div className="form-group">
-            <input type="text" id="subject" name="subject" required placeholder=" " />
-            <label htmlFor="subject">Subject</label>
-            <span className="input-bar"></span>
-          </div>
+            <div className="form-group">
+              <label htmlFor="phone" className="form-label">
+                Phone number
+              </label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="Enter your phone number"
+                className="form-input"
+              />
+            </div>
 
-          <div className="form-group">
-            <textarea id="message" name="message" rows="4" required placeholder=" "></textarea>
-            <label htmlFor="message">Message</label>
-            <span className="input-bar"></span>
-          </div>
+            <div className="form-group">
+              <label htmlFor="email" className="form-label">
+                Email
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+                className="form-input"
+              />
+            </div>
 
-          <div className="form-footer">
-            <button type="submit" className="btn btn-fill submit-btn" disabled={submitting}>
-              {btnText || (
-                <>
-                  Send Message
-                  <i className="fas fa-paper-plane" style={{ marginLeft: '10px' }}></i>
-                </>
-              )}
+            <div className="form-group">
+              <label htmlFor="message" className="form-label">
+                Message
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows={6}
+                placeholder="Enter your message"
+                required
+                className="form-input form-textarea"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="btn btn-fill submit-btn"
+              disabled={submitting}
+            >
+              {btnText || 'Send'}
             </button>
-            <div className="email-fallback">
-              or email directly at{' '}
-              <a href="mailto:yousseferrachid91@gmail.com" className="email-link">
-                yousseferrachid91@gmail.com
-              </a>
-            </div>
-          </div>
-        </form>
 
-        {status.msg && (
-          <div className={`form-status ${status.type}`} id="form-status" data-reveal>
-            {status.msg}
-          </div>
-        )}
+            {status.msg && (
+              <div className={`form-status ${status.type}`} id="form-status" data-reveal>
+                {status.msg}
+              </div>
+            )}
+          </form>
+        </div>
       </div>
     </section>
   );
