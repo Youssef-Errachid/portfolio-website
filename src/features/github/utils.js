@@ -19,6 +19,12 @@ export function repoNameFromUrl(url) {
   return repoFromUrl(url).repo.toLowerCase();
 }
 
+/** Full "owner/repo" key (lowercase) matching repoMap from shape.mjs */
+export function repoKeyFromUrl(url) {
+  const { owner, repo } = repoFromUrl(url);
+  return `${owner}/${repo}`.toLowerCase();
+}
+
 export function timeAgo(dateString) {
   const diff = (new Date(dateString) - Date.now()) / 1000;
   const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });

@@ -224,7 +224,7 @@ export default function Header({ activeSection }) {
                       className={`primary-nav__link ${isActive ? 'primary-nav__link--active' : ''}`}
                       onClick={(e) => {
                         e.preventDefault();
-                        scrollToSection(link.href, prefersReducedMotion);
+                        scrollToSection(link.href, prefersReducedMotion());
                         handleLinkClick();
                       }}
                     >

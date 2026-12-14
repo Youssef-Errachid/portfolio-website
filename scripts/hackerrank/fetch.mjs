@@ -109,7 +109,8 @@ try {
       console.warn(`[hackerrank] ${result.reason}`);
     }
   }
-  apiData = api;
+  // If all endpoints failed, api will be empty - treat as no API data
+  apiData = Object.keys(api).length ? api : null;
 } catch (err) {
   console.warn('[hackerrank] API fetch failed:', err.message);
 }

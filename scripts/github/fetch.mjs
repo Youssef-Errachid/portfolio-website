@@ -20,9 +20,26 @@ import { mkdir, stat, writeFile, rename } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname } from 'node:path';
 import { GITHUB_USERNAME, shapeGithubData, validateShapedData } from './shape.mjs';
+import { JSDOM } from 'jsdom';
+import DOMPurify from 'dompurify';
 
 const OUT = fileURLToPath(new URL('../../public/github-data.json', import.meta.url));
 const DEV_MAX_AGE = 30 * 60 * 1000; // 30 minutes
+
+// Project keys that the UI actually uses — only these get projectDetails
+const PROJECT_KEYS = new Set([
+  'youssef-errachid/intelligent-document-audio-search--system',
+  'youssef-errachid/e-social-systems',
+  'youssef-errachid/finpay',
+  'youssef-errachid/xtrade-app',
+  'youssef-errachid/e-bank-bank-management-system',
+  'youssef-errachid/system-de-gestion-de-cours-en-line',
+  'youssef-errachid/library-management-system',
+  'youssef-errachid/todo-list-manager',
+  'youssef-errachid/calculator-project',
+  'youssef-errachid/rock-paper-scissrock-paper-scissors-gameors-game',
+  'youssef-errachid/math-quiz-game',
+]);
 
 // Load .env.local for local development
 loadEnvFile(fileURLToPath(new URL('../../.env.local', import.meta.url)));
@@ -46,13 +63,18 @@ const headers = {
   ...(token ? { Authorization: `Bearer ${token}` } : {}),
 };
 
-async function rest(path) {
-  const res = await fetch(`https://api.github.com${path}`, { headers });
+const readmeHeaders = {
+  ...headers,
+  Accept: 'application/vnd.github.html+json', // Returns HTML rendered by GitHub
+};
+
+async function rest(path, customHeaders = headers) {
+  const res = await fetch(`https://api.github.com${path}`, { headers: customHeaders });
   if (!res.ok) throw new Error(`GET ${path} → ${res.status}`);
   return res.json();
 }
 
-// GraphQL query for: profile, stats, repos (paginated), pinned, calendar, project details
+// GraphQL query for: profile, stats, repos (paginated), pinned, calendar, project details (languages, last commit)
 const QUERY = `
 query ($login: String!) {
   user(login: $login) {
@@ -93,11 +115,6 @@ query ($login: String!) {
             }
           }
         }
-        object(expression: "HEAD:README.md") {
-          ... on Blob {
-            text
-          }
-        }
       }
     }
   }
@@ -118,9 +135,6 @@ async function graphql() {
 }
 
 // Clean README using the same logic as shape.mjs
-import { JSDOM } from 'jsdom';
-import DOMPurify from 'dompurify';
-
 const window = new JSDOM('').window;
 const purify = DOMPurify(window);
 
@@ -161,6 +175,37 @@ function cleanReadme(html, owner, repo) {
   return cleanHtml;
 }
 
+// Fetch README as HTML from REST API and sanitize with cleanReadme
+async function fetchReadmeHtml(owner, repo) {
+  if (!token) {
+    console.warn('[github] No GITHUB_TOKEN — skipping README fetch (rate limit)');
+    return null;
+  }
+  try {
+    const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/readme`, { headers: readmeHeaders });
+    if (!res.ok) {
+      if (res.status === 404) return null;
+      throw new Error(`GET /repos/${owner}/${repo}/readme → ${res.status}`);
+    }
+    const text = await res.text();
+    let html;
+    try {
+      const data = JSON.parse(text);
+      html = data.html;
+    } catch {
+      // If not JSON, assume it's already HTML
+      html = text;
+    }
+    return html ? cleanReadme(html, owner, repo) : null;
+  } catch (err) {
+    if (err.message.includes('404')) {
+      return null; // No README
+    }
+    console.warn(`[github] README fetch failed for ${owner}/${repo}: ${err.message}`);
+    return null;
+  }
+}
+
 try {
   if (requireToken && !token) {
     throw new Error('REQUIRE_GITHUB_TOKEN=1 but no GITHUB_TOKEN provided');
@@ -183,12 +228,12 @@ try {
     }),
   ]);
 
-  // Process project details from GraphQL if available
+  // Process project details from GraphQL if available — only for portfolio projects
   const projectDetails = {};
   if (graph?.repositories?.nodes) {
     for (const repo of graph.repositories.nodes) {
       const key = `${GITHUB_USERNAME}/${repo.name}`.toLowerCase();
-      if (!repo.isFork) {
+      if (!repo.isFork && PROJECT_KEYS.has(key)) {
         // Languages: compute by bytes from GraphQL (edge.node has name and color)
         const totalBytes = repo.languages?.edges?.reduce((sum, e) => sum + e.size, 0) || 0;
         const languages = repo.languages?.edges?.map((e) => ({
@@ -206,9 +251,8 @@ try {
           url: lastCommitNode.url,
         } : null;
 
-        // README
-        const readmeText = repo.object?.text;
-        const readmeHtml = readmeText ? cleanReadme(readmeText, GITHUB_USERNAME, repo.name) : null;
+        // README: fetch rendered HTML from REST API
+        const readmeHtml = await fetchReadmeHtml(GITHUB_USERNAME, repo.name);
 
         projectDetails[key] = { languages, lastCommit, readmeHtml };
       }
@@ -227,19 +271,7 @@ try {
   await rename(tempFile, OUT);
 
   // Check projectDetails coverage for PROJECTS
-  const projectKeys = [
-    'youssef-errachid/intelligent-document-audio-search--system',
-    'youssef-errachid/e-social-systems',
-    'youssef-errachid/finpay',
-    'youssef-errachid/xtrade-app',
-    'youssef-errachid/e-bank-bank-management-system',
-    'youssef-errachid/system-de-gestion-de-cours-en-line',
-    'youssef-errachid/library-management-system',
-    'youssef-errachid/todo-list-manager',
-    'youssef-errachid/calculator-project',
-    'youssef-errachid/rock-paper-scissrock-paper-scissors-gameors-game',
-    'youssef-errachid/math-quiz-game',
-  ];
+  const projectKeys = [...PROJECT_KEYS];
   const projectDetailsKeys = Object.keys(data.projectDetails);
   const missingProjects = projectKeys.filter(k => !projectDetailsKeys.includes(k));
 

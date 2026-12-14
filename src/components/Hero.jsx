@@ -2,6 +2,7 @@ import { useTypewriter } from "../hooks/useTypewriter";
 import { LastPush } from "../features/github/components";
 import { useReveal } from "../hooks/useReveal";
 import { useScrollHint } from "../hooks/useScrollHint";
+import { useGithub } from "../features/github/GithubProvider";
 import { useRef, useEffect, useState } from "react";
 
 /**
@@ -13,6 +14,7 @@ export default function Hero() {
   const heroImageRef = useReveal({ selector: '[data-reveal]', stagger: 0 });
   const heroSectionRef = useRef(null);
   const [prefersReducedMotionState, setPrefersReducedMotionState] = useState(false);
+  const { data: githubData } = useGithub();
 
   // Scroll hint animates the main container; needs Hero section ref for bounds
   useScrollHint({ heroRef: heroSectionRef });
@@ -77,7 +79,9 @@ export default function Hero() {
               ></i>
             </a>
           </div>
-          <LastPush data-reveal />
+          <div data-reveal>
+            <LastPush data={githubData} />
+          </div>
         </div>
 
         <div className="hero-image-wrapper" ref={heroImageRef}>

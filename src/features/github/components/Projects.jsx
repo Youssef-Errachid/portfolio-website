@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useGithub } from '../GithubProvider';
-import { repoNameFromUrl, LANG_COLORS, timeAgo } from '../utils';
+import { repoKeyFromUrl, LANG_COLORS, timeAgo } from '../utils';
 import ProjectModal from './ProjectModal';
 import { useReveal } from '../../../hooks/useReveal';
 import { scheduleRefresh } from '../../../animations/gsap';
@@ -247,7 +247,7 @@ export default function Projects() {
 
       <div className="projects-grid projects-track" ref={trackRef} onScroll={updateEdges}>
         {visible.map((p) => {
-          const repoLive = repoMap[repoNameFromUrl(p.github)];
+          const repoLive = repoMap[repoKeyFromUrl(p.github)];
           const live = p.demo ? { ...repoLive, homepage: p.demo } : repoLive;
           return (
             <div
@@ -340,7 +340,7 @@ export default function Projects() {
         <ProjectModal
           key={selected.id}
           project={selected}
-          live={repoMap[repoNameFromUrl(selected.github)]}
+          live={repoMap[repoKeyFromUrl(selected.github)]}
           demo={selected.demo}
           onClose={closeModal}
         />

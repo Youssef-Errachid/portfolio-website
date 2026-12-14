@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useGSAP } from '@gsap/react';
+import { useGSAP } from '../../../animations/gsap';
 import { gsap, prefersReducedMotion } from '../../../animations/gsap';
 import { isValidUrl, getFirstName, warnMissingPortfolio } from '../utils';
 import SectionErrorBoundary from '../../../components/SectionErrorBoundary';
@@ -14,6 +14,7 @@ import './DeveloperModal.css';
  */
 export default function DeveloperModal({ developer, onClose }) {
   const dialogRef = useRef(null);
+  const backdropRef = useRef(null);
   const closeBtnRef = useRef(null);
   const previousActiveElement = useRef(null);
   const [mounted, setMounted] = useState(false);
@@ -33,9 +34,9 @@ export default function DeveloperModal({ developer, onClose }) {
   // GSAP animation for modal open/close
   useGSAP(
     () => {
-      if (!dialogRef.current || !mounted) return;
+      if (!dialogRef.current || !backdropRef.current || !mounted) return;
       const dialog = dialogRef.current;
-      const backdrop = dialog.querySelector('.dm-backdrop');
+      const backdrop = backdropRef.current;
 
       if (prefersReducedMotion()) {
         gsap.set(backdrop, { opacity: 1 });
@@ -109,7 +110,7 @@ export default function DeveloperModal({ developer, onClose }) {
   const firstName = getFirstName(developer.name);
 
   const modalContent = (
-    <div className="dm-backdrop" onClick={onClose} role="presentation">
+    <div className="dm-backdrop" onClick={onClose} role="presentation" ref={backdropRef}>
       <div
         ref={dialogRef}
         className="dm-dialog"
