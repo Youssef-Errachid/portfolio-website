@@ -8,13 +8,16 @@ import Skills from './components/Skills';
 import { Projects } from './features/github/components';
 import { ProfileSwitcher } from './features/profile-switcher';
 import { NetworkSection } from './features/network/components';
+import Terminal from './features/terminal/Terminal.jsx';
 import { HackerRankProvider } from './features/hackerrank/HackerRankProvider';
 import { StackOverflowProvider } from './features/stackoverflow/StackOverflowProvider';
 import { DockerHubProvider } from './features/dockerhub/DockerHubProvider';
+import { GithubProvider } from './features/github/GithubProvider';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ScrollProgress from './components/ScrollProgress';
 import { CONTACT_INFO } from './constants/contact';
+import { useSectionRestore } from './hooks/useSectionRestore';
 
 /**
  * Root application component.
@@ -22,6 +25,9 @@ import { CONTACT_INFO } from './constants/contact';
  */
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero');
+
+  // Section-based scroll restoration (must be called early)
+  useSectionRestore({ activeSection });
 
   // Track active section for header highlighting
   useEffect(() => {
@@ -113,6 +119,9 @@ export default function App() {
           </StackOverflowProvider>
         </HackerRankProvider>
         <NetworkSection />
+        <GithubProvider>
+          <Terminal />
+        </GithubProvider>
         <Contact />
       </main>
       <Footer />

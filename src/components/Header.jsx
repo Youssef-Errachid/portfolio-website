@@ -14,6 +14,18 @@ import { useGSAP } from '@gsap/react';
 import { gsap, prefersReducedMotion } from '../animations/gsap';
 import './Header.css';
 
+/**
+ * Scroll to section with smooth behavior (respects reduced motion)
+ */
+function scrollToSection(href, prefersReducedMotion) {
+  const id = href.replace('#', '');
+  const target = document.getElementById(id);
+  if (target) {
+    target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    target.focus({ preventScroll: true });
+  }
+}
+
 const FINAL_NAME = 'Youssef Errachid';
 const CHARS = '!<>-_\\/[]{}—=+*^?#';
 
@@ -209,7 +221,11 @@ export default function Header({ activeSection }) {
                     <a
                       href={link.href}
                       className={`primary-nav__link ${isActive ? 'primary-nav__link--active' : ''}`}
-                      onClick={handleLinkClick}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollToSection(link.href, prefersReducedMotion);
+                        handleLinkClick();
+                      }}
                     >
                       {link.label}
                     </a>

@@ -53,6 +53,15 @@ export default function Footer() {
     return () => observer.disconnect();
   }, []);
 
+  const scrollToSection = (href) => {
+    const id = href.replace('#', '');
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      target.focus({ preventScroll: true });
+    }
+  };
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
   };
@@ -66,7 +75,15 @@ export default function Footer() {
         <div className="site-footer__grid">
           {/* Brand column */}
           <div className="site-footer__brand" data-reveal>
-            <a href="#hero" className="site-footer__logo" aria-label={`${SITE.name} - Home`}>
+            <a
+              href="#hero"
+              className="site-footer__logo"
+              aria-label={`${SITE.name} - Home`}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('#hero');
+              }}
+            >
               <span className="site-footer__logo-bracket">&lt;</span>
               <span className="site-footer__logo-text">{SITE.name}</span>
               <span className="site-footer__logo-slash">/&gt;</span>
@@ -89,11 +106,7 @@ export default function Footer() {
                     className="site-footer__link"
                     onClick={(e) => {
                       e.preventDefault();
-                      const target = document.queryselector(link.href);
-                      if (target) {
-                        target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-                        target.focus({ preventScroll: true });
-                      }
+                      scrollToSection(link.href);
                     }}
                   >
                     {link.label}

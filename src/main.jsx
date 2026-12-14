@@ -13,10 +13,31 @@ if (typeof window !== 'undefined') {
   document.fonts?.ready?.then(() => scheduleRefresh(100));
 }
 
-createRoot(document.getElementById('root')).render(
+/**
+ * Hide the preloader once React has mounted and the first paint is done.
+ * This ensures a seamless transition from preloader to app.
+ */
+function hidePreloader() {
+  const preloader = document.getElementById('preloader');
+  if (preloader && !preloader.classList.contains('hidden')) {
+    // Use requestAnimationFrame to wait for the next paint
+    requestAnimationFrame(() => {
+      preloader.classList.add('hidden');
+      // Remove from DOM after transition completes
+      setTimeout(() => preloader.remove(), 600);
+    });
+  }
+}
+
+const root = createRoot(document.getElementById('root'));
+root.render(
   <StrictMode>
     <GithubProvider>
       <App />
     </GithubProvider>
   </StrictMode>,
-)
+);
+
+// Hide preloader after React has flushed its initial render
+// Using setTimeout(0) to run after the current task (React render) completes
+setTimeout(hidePreloader, 0);
