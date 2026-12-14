@@ -4,6 +4,7 @@
  */
 
 export const MIN_REPUTATION_TO_SHOW = 50;
+export const STACKOVERFLOW_USER_ID = '27313124';
 
 /**
  * Relative time formatting (e.g., "2 months ago").
@@ -37,4 +38,44 @@ export function formatNumber(n) {
  */
 export function shouldShowReputation(reputation) {
   return reputation >= MIN_REPUTATION_TO_SHOW;
+}
+
+/**
+ * Browser-safe shaper for Stack Overflow manual fallback.
+ * Returns the same structure as defaultData in scripts/stackoverflow/shape.mjs.
+ * Does NOT depend on any Node.js APIs.
+ */
+export function shapeStackOverflowData({ manual = null, api = null }) {
+  // If API data is provided and valid, use it (but this is mainly for manual fallback)
+  if (api?.profile?.items?.length) {
+    // Note: The full API shaping logic is in scripts/stackoverflow/shape.mjs at build time.
+    // This browser fallback only handles the manual case.
+    console.warn('[stackoverflow] Browser fallback received API data but only manual shaping is implemented');
+  }
+
+  // Manual profile from src/data/stackoverflow.manual.json
+  const manualProfile = manual || {
+    id: STACKOVERFLOW_USER_ID,
+    profileUrl: `https://stackoverflow.com/users/${STACKOVERFLOW_USER_ID}`,
+    name: 'Youssef Errachid',
+  };
+
+  // Return the same structure as defaultData in shape.mjs
+  return {
+    generatedAt: new Date().toISOString(),
+    source: 'manual',
+    profile: {
+      id: manualProfile.id,
+      name: manualProfile.name,
+      link: manualProfile.profileUrl,
+      avatar: '',
+      memberSince: '',
+    },
+    reputation: 0,
+    badges: { gold: 0, silver: 0, bronze: 0 },
+    answers: 0,
+    questions: 0,
+    topTags: [],
+    topPosts: [],
+  };
 }

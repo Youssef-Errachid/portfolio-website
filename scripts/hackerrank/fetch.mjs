@@ -109,7 +109,8 @@ try {
       console.warn(`[hackerrank] ${result.reason}`);
     }
   }
-  apiData = api;
+  // If all endpoints failed, api will be empty - treat as no API data
+  apiData = Object.keys(api).length ? api : null;
 } catch (err) {
   console.warn('[hackerrank] API fetch failed:', err.message);
 }
@@ -122,7 +123,12 @@ try {
   validateShapedData(data, HACKERRANK_USERNAME);
 } catch (err) {
   console.warn('[hackerrank] Validation failed:', err.message);
-  // Don't exit - write manual-only data
+  // If validation fails and we have an existing snapshot, keep it
+  if (existsSync(OUT)) {
+    console.warn('[hackerrank] Validation failed — keeping existing snapshot');
+    console.log('[hackerrank] Keeping the previous public/hackerrank-data.json');
+    process.exit(0);
+  }
 }
 
 // Write atomically

@@ -67,34 +67,36 @@ async function fetchWithTimeout(url, options = {}) {
   }
 }
 
-async function fetchWithRetry(url, options = {}, retries = 1) {
-  for (let attempt = 0; attempt <= retries; attempt++) {
-    try {
-      return await fetchWithTimeout(url, options);
-    } catch (err) {
-      if (attempt === retries) throw err;
-      console.warn(`[stackoverflow] Retry ${attempt + 1}/${retries} for ${url}: ${err.message}`);
-      await new Promise(r => setTimeout(r, 500 * (attempt + 1)));
-    }
+// Module-level timestamp to respect API backoff across all requests
+let nextAllowedAt = 0;
+
+async function waitForBackoff() {
+  const now = Date.now();
+  if (nextAllowedAt > now) {
+    const waitMs = nextAllowedAt - now;
+    console.warn(`[stackoverflow] Respecting API backoff, waiting ${waitMs}ms`);
+    await new Promise(r => setTimeout(r, waitMs));
   }
 }
 
-// Respect API backoff
+// Fetch with bounded retries (max 2 extra attempts = 3 total) and honor backoff in successful responses
 async function fetchWithBackoff(url, options = {}) {
-  let attempt = 0;
-  while (true) {
+  const maxAttempts = 3;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    await waitForBackoff();
     try {
-      return await fetchWithRetry(url, options);
-    } catch (err) {
-      // Check if it's a backoff response
-      if (err.name === 'AbortError' || err.message.includes('backoff')) {
-        const backoffMatch = err.message.match(/backoff[=:]\s*(\d+)/i);
-        const waitMs = backoffMatch ? parseInt(backoffMatch[1], 10) * 1000 : 5000;
-        console.warn(`[stackoverflow] Backoff requested, waiting ${waitMs}ms`);
-        await new Promise(r => setTimeout(r, waitMs));
-        continue;
+      const data = await fetchWithTimeout(url, options);
+      // Stack Exchange returns backoff in the JSON body of successful responses
+      if (data && typeof data.backoff === 'number' && data.backoff > 0) {
+        nextAllowedAt = Date.now() + data.backoff * 1000;
+        console.warn(`[stackoverflow] API returned backoff=${data.backoff}s, will wait before next request`);
       }
-      throw err;
+      return data;
+    } catch (err) {
+      if (attempt === maxAttempts) throw err;
+      const isTimeout = err.name === 'AbortError';
+      console.warn(`[stackoverflow] Attempt ${attempt}/${maxAttempts} failed for ${url}: ${err.message}${isTimeout ? ' (timeout)' : ''}`);
+      await new Promise(r => setTimeout(r, 500 * attempt));
     }
   }
 }
@@ -174,6 +176,13 @@ try {
 } catch (err) {
   console.warn('[stackoverflow] Validation failed:', err.message);
   // Don't exit - write manual-only data
+}
+
+// If only manual data and we have an existing snapshot, keep the existing one
+if (data.source === 'manual' && existsSync(OUT)) {
+  console.warn('[stackoverflow] API unavailable and manual-only data — keeping existing snapshot');
+  console.log('[stackoverflow] Keeping the previous public/stackoverflow-data.json');
+  process.exit(0);
 }
 
 // Write atomically

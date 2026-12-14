@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
-import { useGSAP } from '@gsap/react';
-import { gsap, ScrollTrigger, prefersReducedMotion, isMobile, scheduleRefresh } from '../animations/gsap';
+import { useRef } from 'react';
+import { useGSAP } from '../animations/gsap';
+import { gsap, prefersReducedMotion, isMobile, scheduleRefresh } from '../animations/gsap';
 import {
   ANIMATIONS_ENABLED,
   EASE,
@@ -37,7 +37,6 @@ export function useReveal(options = {}) {
   } = options;
 
   const containerRef = useRef(null);
-  const ctxRef = useRef(null);
 
   // Resolve distance based on viewport and reduced motion
   const getDistance = () => {
@@ -51,61 +50,34 @@ export function useReveal(options = {}) {
   useGSAP(
     () => {
       if (!ANIMATIONS_ENABLED || !containerRef.current) return;
+      if (prefersReducedMotion()) return;
 
       const container = containerRef.current;
       const children = container.querySelectorAll(selector);
 
       if (!children.length) return;
 
-      // Ensure elements start visible (for no-JS / slow-JS)
       // GSAP.from() with immediateRender handles the initial state
-      ctxRef.current = gsap.context(() => {
-        gsap.from(children, {
-          autoAlpha: 0,
-          y: getDistance(),
-          ease: EASE,
-          duration: DURATION,
-          stagger: getStagger(),
-          scrollTrigger: {
-            trigger: container,
-            start,
-            once,
-            onEnter: () => {
-              // Force final state immediately if reduced motion
-              if (prefersReducedMotion()) {
-                gsap.set(children, { autoAlpha: 1, y: 0, clearProps: 'all' });
-              }
-            },
-            onLeave: () => {
-              // Ensure final state after scroll past
-              gsap.set(children, { autoAlpha: 1, y: 0, clearProps: 'all' });
-            },
-            onRefresh: () => {
-              // Ensure final state after refresh (e.g., anchor jump)
-              gsap.set(children, { autoAlpha: 1, y: 0, clearProps: 'all' });
-            },
-          },
-          immediateRender: true,
-          clearProps: 'all',
-        });
-      }, container);
+      gsap.from(children, {
+        autoAlpha: 0,
+        y: getDistance(),
+        ease: EASE,
+        duration: DURATION,
+        stagger: getStagger(),
+        scrollTrigger: {
+          trigger: container,
+          start,
+          once,
+        },
+        immediateRender: true,
+        clearProps: 'opacity,visibility,transform',
+      });
 
       // Schedule refresh after fonts/images load
       scheduleRefresh();
     },
     { scope: containerRef }
   );
-
-  // Cleanup handled by useGSAP automatically via context revert
-  // But we also ensure ScrollTrigger refresh on unmount to keep things clean
-  useEffect(() => {
-    return () => {
-      if (ctxRef.current) {
-        ctxRef.current.revert();
-        ctxRef.current = null;
-      }
-    };
-  }, []);
 
   return containerRef;
 }

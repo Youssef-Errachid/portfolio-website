@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { SITE } from '../data/site';
+import { NAV_LINKS } from '../constants/navigation';
 import HalftoneDivider from './HalftoneDivider';
 import { useReveal } from '../hooks/useReveal';
 import './Footer.css';
@@ -9,15 +10,6 @@ import './Footer.css';
  * Responsive: 3 cols >900px, 2 cols 640–900px, 1 col <640px.
  * All content LEFT-aligned; connect icons in fixed 20px cells.
  */
-
-const FOOTER_NAV_ITEMS = [
-  { label: 'About', href: '#about' },
-  { label: 'My Journey', href: '#experience' },
-  { label: 'Technical Arsenal', href: '#skills' },
-  { label: 'Work', href: '#projects' },
-  { label: 'Profiles', href: '#profiles' },
-  { label: 'Contact', href: '#contact' },
-];
 
 const CONNECT_ITEMS = [
   { label: 'GitHub', href: SITE.links.github, icon: 'fab fa-github', external: true },
@@ -99,7 +91,7 @@ export default function Footer() {
           <nav className="site-footer__col" aria-label="Footer navigation" data-reveal>
             <h3 className="site-footer__heading">Navigate</h3>
             <ul className="site-footer__list">
-              {FOOTER_NAV_ITEMS.map((link) => (
+              {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
@@ -109,7 +101,7 @@ export default function Footer() {
                       scrollToSection(link.href);
                     }}
                   >
-                    {link.label}
+                    {link.footerLabel ?? link.label}
                   </a>
                 </li>
               ))}

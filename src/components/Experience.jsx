@@ -1,6 +1,7 @@
 import { useRef } from 'react';
-import { useGSAP } from '@gsap/react';
-import { gsap, ScrollTrigger, prefersReducedMotion } from '../animations/gsap';
+import { useGSAP } from '../animations/gsap';
+import { useReveal } from '../hooks/useReveal';
+import { gsap, prefersReducedMotion } from '../animations/gsap';
 
 /**
  * Experience Timeline section — modern design with GSAP scroll animations.
@@ -9,6 +10,7 @@ export default function Experience() {
   const sectionRef = useRef(null);
   const timelineRef = useRef(null);
   const itemsRef = useRef([]);
+  const headingRef = useReveal({ selector: '[data-reveal]', stagger: 0 });
 
   // Experience data
   const experiences = [
@@ -24,7 +26,7 @@ export default function Experience() {
     {
       icon: 'fas fa-university',
       date: 'Jan 2026 — Sep 2026',
-      title: 'Full-Stack Java &amp; React Bootcamp',
+      title: 'Full-Stack Java & React Bootcamp',
       org: 'École Numérique Ahmed Al Hansali (ENAA), Beni Mellal',
       desc: 'Completed an intensive 9-month program covering Java/OOP, Java EE (Servlets, JPA, Thymeleaf), Spring Boot REST APIs, Spring Security + JWT, Docker and CI/CD (Jenkins, GitHub Actions), React (hooks, Router, Redux Toolkit, testing), and microservices with Spring Cloud. Included a first look at LLMs, RAG, and AI agents.',
       tags: ['Java', 'Spring Boot', 'React', 'Spring Cloud', 'Docker', 'CI/CD', 'LLMs/RAG'],
@@ -35,7 +37,7 @@ export default function Experience() {
       date: '2023 — Present',
       title: 'Full-Stack Developer in Growth',
       org: 'Self-taught builder of modern web and backend solutions',
-      desc: 'I&apos;m focused on building secure, modern applications with Java, Spring Boot, React, and REST APIs. My work centers on turning real-world ideas into practical projects with strong architecture, clean code, and a problem-solving mindset.',
+      desc: "I'm focused on building secure, modern applications with Java, Spring Boot, React, and REST APIs. My work centers on turning real-world ideas into practical projects with strong architecture, clean code, and a problem-solving mindset.",
       tags: ['Java', 'Spring Boot', 'React', 'REST APIs', 'Clean Architecture'],
       current: false,
     },
@@ -55,75 +57,71 @@ export default function Experience() {
     () => {
       if (prefersReducedMotion()) return;
 
-      const ctx = gsap.context(() => {
-        const tl = gsap.timeline({
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: timelineRef.current,
+          start: 'top 75%',
+          end: 'bottom 25%',
+          scrub: 0.5,
+        },
+      });
+
+      // Animate the vertical line drawing
+      tl.fromTo(
+        timelineRef.current,
+        { '--line-height': '0%' },
+        { '--line-height': '100%', duration: 1, ease: 'none' },
+        0
+      );
+
+      // Staggered reveal of timeline items
+      gsap.fromTo(
+        itemsRef.current,
+        { y: 50, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          ease: 'power3.out',
+          stagger: 0.15,
           scrollTrigger: {
             trigger: timelineRef.current,
-            start: 'top 75%',
-            end: 'bottom 25%',
-            scrub: 0.5,
+            start: 'top 80%',
+            end: 'bottom 20%',
+            toggleActions: 'play none none reverse',
           },
-        });
+        }
+      );
 
-        // Animate the vertical line drawing
-        tl.fromTo(
-          timelineRef.current,
-          { '--line-height': '0%' },
-          { '--line-height': '100%', duration: 1, ease: 'none' },
-          0
-        );
-
-        // Staggered reveal of timeline items
-        gsap.fromTo(
-          itemsRef.current,
-          { y: 50, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.8,
-            ease: 'power3.out',
-            stagger: 0.15,
-            scrollTrigger: {
-              trigger: timelineRef.current,
-              start: 'top 80%',
-              end: 'bottom 20%',
-              toggleActions: 'play none none reverse',
-            },
-          }
-        );
-
-        // Animate icons with a subtle pulse
-        itemsRef.current.forEach((item, index) => {
-          const icon = item.querySelector('.timeline-icon');
-          if (icon) {
-            gsap.fromTo(
-              icon,
-              { scale: 0, rotation: -180 },
-              {
-                scale: 1,
-                rotation: 0,
-                duration: 0.6,
-                ease: 'back.out(1.7)',
-                delay: index * 0.15 + 0.2,
-                scrollTrigger: {
-                  trigger: item,
-                  start: 'top 85%',
-                  toggleActions: 'play none none reverse',
-                },
-              }
-            );
-          }
-        });
-      }, sectionRef);
-
-      return () => ctx.revert();
+      // Animate icons with a subtle pulse
+      itemsRef.current.forEach((item, index) => {
+        const icon = item.querySelector('.timeline-icon-modern');
+        if (icon) {
+          gsap.fromTo(
+            icon,
+            { scale: 0, rotation: -180 },
+            {
+              scale: 1,
+              rotation: 0,
+              duration: 0.6,
+              ease: 'back.out(1.7)',
+              delay: index * 0.15 + 0.2,
+              scrollTrigger: {
+                trigger: item,
+                start: 'top 85%',
+                toggleActions: 'play none none reverse',
+              },
+            }
+          );
+        }
+      });
     },
     { scope: sectionRef }
   );
 
   return (
     <section id="experience" ref={sectionRef}>
-      <h2 className="section-heading" data-reveal>My Journey</h2>
+      <h2 className="section-heading" ref={headingRef} data-reveal>My Journey</h2>
       <div className="timeline-modern" ref={timelineRef}>
         {experiences.map((exp, index) => (
           <div

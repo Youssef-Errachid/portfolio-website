@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useReveal } from '../hooks/useReveal';
 import { CONTACT_INFO } from '../constants/contact';
 
@@ -11,6 +11,16 @@ export default function Contact() {
   const [status, setStatus] = useState({ msg: '', type: '' });
   const [submitting, setSubmitting] = useState(false);
   const [btnText, setBtnText] = useState(null); // null = default
+  const resetTimeoutRef = useRef(null);
+
+  // Clear timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (resetTimeoutRef.current) {
+        clearTimeout(resetTimeoutRef.current);
+      }
+    };
+  }, []);
 
   const contactRef = useReveal({ selector: '[data-reveal]', stagger: 0.08 });
 
@@ -21,9 +31,10 @@ export default function Contact() {
 
     const formData = new FormData(e.target);
     try {
-      const response = await fetch(e.target.action || window.location.pathname, {
+      const response = await fetch('/', {
         method: 'POST',
-        body: formData,
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(formData).toString(),
       });
       if (!response.ok) throw new Error('Form submission failed');
       setStatus({ msg: 'Thank you! Your message has been sent successfully.', type: 'success' });
@@ -36,7 +47,11 @@ export default function Contact() {
     } finally {
       setSubmitting(false);
       setBtnText(null);
-      setTimeout(() => {
+      // Clear any existing timeout before setting a new one
+      if (resetTimeoutRef.current) {
+        clearTimeout(resetTimeoutRef.current);
+      }
+      resetTimeoutRef.current = setTimeout(() => {
         setStatus({ msg: '', type: '' });
       }, 5000);
     }
@@ -156,7 +171,7 @@ export default function Contact() {
             method="POST"
             data-netlify="true"
             netlify-honeypot="bot-field"
-            action="/thank-you.html"
+            action="/"
             onSubmit={handleSubmit}
           >
             <input type="hidden" name="form-name" value="contact" />
