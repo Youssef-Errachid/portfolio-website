@@ -178,6 +178,13 @@ try {
   // Don't exit - write manual-only data
 }
 
+// If only manual data and we have an existing snapshot, keep the existing one
+if (data.source === 'manual' && existsSync(OUT)) {
+  console.warn('[stackoverflow] API unavailable and manual-only data — keeping existing snapshot');
+  console.log('[stackoverflow] Keeping the previous public/stackoverflow-data.json');
+  process.exit(0);
+}
+
 // Write atomically
 await mkdir(dirname(OUT), { recursive: true });
 const tempFile = OUT + '.tmp';

@@ -22,21 +22,14 @@ const DEV_MAX_AGE = 30 * 60 * 1000; // 30 minutes
 
 const BASE_URL = 'https://hub.docker.com/v2';
 
-// Load .env.local for local development
+// Load .env.local for local development (same as GitHub fetcher - no override, strips quotes)
 function loadEnvFile(path) {
-  try {
-    const content = readFileSync(path, 'utf8');
-    for (const line of content.split('\n')) {
-      const trimmed = line.trim();
-      if (trimmed && !trimmed.startsWith('#')) {
-        const [key, ...valueParts] = trimmed.split('=');
-        if (key && valueParts.length) {
-          process.env[key.trim()] = valueParts.join('=').trim();
-        }
-      }
-    }
-  } catch {
-    // .env.local is optional
+  if (!existsSync(path)) return;
+  for (const line of readFileSync(path, 'utf8').split(/\r?\n/)) {
+    const m = line.match(/^\s*([\w.-]+)\s*=\s*(.*)\s*$/);
+    if (!m || line.trim().startsWith('#')) continue;
+    const value = m[2].replace(/^(['"])(.*)\1$/, '$2');
+    if (process.env[m[1]] === undefined) process.env[m[1]] = value;
   }
 }
 
@@ -140,7 +133,7 @@ function shapeData(profile, repos) {
     profile: {
       username: DOCKERHUB_USERNAME,
       displayName: 'YOUSSEF ERRACHID', // As specified
-      avatar: profile?.avatar_url || `https://www.docker.com/sites/default/files/d8/styles/role_icon/public/2019-07/Whale_0.png?itok=xxxxx`,
+      avatar: profile?.avatar_url || '',
       url: `https://hub.docker.com/u/${DOCKERHUB_USERNAME}`,
       publicRepos,
       totalPulls,
@@ -180,6 +173,15 @@ async function main() {
       fetchUserProfile(),
       fetchRepositories(),
     ]);
+
+    // If both profile and repositories failed, keep the existing snapshot
+    if (!profile && repos.length === 0) {
+      console.warn('[dockerhub] Both profile and repositories failed — keeping existing snapshot');
+      if (existsSync(OUT)) {
+        console.log('[dockerhub] Keeping the previous public/dockerhub-data.json');
+      }
+      process.exit(0);
+    }
 
     const shaped = shapeData(profile, repos);
     validateData(shaped);
