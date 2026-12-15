@@ -2,7 +2,6 @@ import { useContext } from 'react';
 import { HackerRankContext } from '../HackerRankProvider';
 import { timeAgo, getStarIcons } from '../utils';
 import { useReveal } from '../../../hooks/useReveal';
-import '../../../github.css';
 
 export default function HackerRankSection() {
   const { data, loading, error } = useContext(HackerRankContext);

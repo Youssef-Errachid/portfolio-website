@@ -2,7 +2,6 @@ import { useContext } from 'react';
 import { DockerHubContext } from '../DockerHubProvider';
 import { timeAgo } from '../utils';
 import { useReveal } from '../../../hooks/useReveal';
-import '../../../github.css';
 
 export default function DockerHubSection() {
   const { data, loading, error } = useContext(DockerHubContext);
