@@ -2,7 +2,6 @@ import { useContext } from 'react';
 import { StackOverflowContext } from '../StackOverflowProvider';
 import { timeAgo, formatNumber, shouldShowReputation } from '../utils';
 import { useReveal } from '../../../hooks/useReveal';
-import '../../../github.css';
 
 export default function StackOverflowPanel() {
   const { data, loading, error } = useContext(StackOverflowContext);
