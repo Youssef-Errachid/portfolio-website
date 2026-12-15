@@ -2,6 +2,7 @@ import { useContext } from 'react';
 import { HackerRankContext } from '../HackerRankProvider';
 import { timeAgo, getStarIcons } from '../utils';
 import { useReveal } from '../../../hooks/useReveal';
+import { SITE } from '../../../data/site';
 
 export default function HackerRankSection() {
   const { data, loading, error } = useContext(HackerRankContext);
@@ -124,7 +125,7 @@ export default function HackerRankSection() {
       )}
 
       <div className="hr-cta" data-reveal>
-        <a href={`https://www.hackerrank.com/profile/yousseferrachid1`} target="_blank" rel="noopener noreferrer" className="btn">
+        <a href={SITE.links.hackerrank} target="_blank" rel="noopener noreferrer" className="btn">
           <i className="fab fa-hackerrank" style={{ marginRight: '10px' }}></i>View on HackerRank
         </a>
       </div>

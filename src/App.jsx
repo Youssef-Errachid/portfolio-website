@@ -100,7 +100,7 @@ export default function App() {
       </nav>
       
       <aside className="email-rail" aria-label="Email contact">
-        <a href="mailto:youssefErrachid91@gmail.com">youssefErrachid91@gmail.com</a>
+        <a href={`mailto:${CONTACT_INFO.email}`}>{CONTACT_INFO.email}</a>
       </aside>
 
       <main className="container">
