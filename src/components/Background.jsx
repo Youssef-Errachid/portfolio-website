@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { prefersReducedMotion } from '../animations/gsap';
 
 /**
  * Background visual layer: mouse-following glow + bokeh parallax.
@@ -49,6 +50,7 @@ export default function Background() {
     curRef.current   = { ...mouseRef.current };
 
     const lerp = (a, b, t) => a + (b - a) * t;
+    const reduceMotion = prefersReducedMotion();
 
     const tick = () => {
       curRef.current.x = lerp(curRef.current.x, mouseRef.current.x, 0.06);
@@ -64,21 +66,36 @@ export default function Background() {
         el.style.transform = `translate(${dx}px, ${dy}px)`;
       });
 
+      if (
+        Math.abs(curRef.current.x - mouseRef.current.x) < 0.5 &&
+        Math.abs(curRef.current.y - mouseRef.current.y) < 0.5
+      ) {
+        rafRef.current = null;
+        return;
+      }
+
       rafRef.current = requestAnimationFrame(tick);
     };
 
-    rafRef.current = requestAnimationFrame(tick);
+    const startLoop = () => {
+      if (reduceMotion || rafRef.current !== null) return;
+      rafRef.current = requestAnimationFrame(tick);
+    };
+
+    startLoop();
 
     /* ── Event listeners ─────────────────────────────────────── */
     const onMouseMove = (e) => {
       mouseRef.current = { x: e.clientX, y: e.clientY };
       setPointerGlow(e.clientX, e.clientY);
+      startLoop();
     };
     const onTouchMove = (e) => {
       const t = e.touches[0];
       if (!t) return;
       mouseRef.current = { x: t.clientX, y: t.clientY };
       setPointerGlow(t.clientX, t.clientY);
+      startLoop();
     };
     const onResize = () => {
       mouseRef.current = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
