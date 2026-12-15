@@ -62,8 +62,7 @@ export function shapeGithubData({ user, repos, events = [], graph = null, projec
 
   const totalStars = own.reduce((sum, r) => sum + r.stargazers_count, 0);
 
-  // Languages: compute by bytes when GraphQL language data is available
-  // Fall back to repo count method when only REST is available
+  // Languages: compute by number of repositories
   const langCount = {};
   own.forEach((r) => {
     if (r.language) langCount[r.language] = (langCount[r.language] || 0) + 1;
@@ -74,7 +73,7 @@ export function shapeGithubData({ user, repos, events = [], graph = null, projec
     .map(([name, count]) => ({
       name,
       count,
-      percent: Math.round((count / own.length) * 100),
+      percent: Math.round((count / (own.length || 1)) * 100),
     }));
 
   // repoMap: only include repos that appear in PROJECTS, keyed by lowercase "owner/repo"
@@ -172,7 +171,7 @@ function calendarFromEvents(events) {
   events.forEach((e) => {
     const day = e.created_at.slice(0, 10);
     // Don't rely on payload.size (GitHub no longer sends it). Count each push as 1.
-    const weight = e.type === 'PushEvent' ? 1 : 1;
+    const weight = 1;
     counts[day] = (counts[day] || 0) + weight;
   });
 
