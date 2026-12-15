@@ -18,7 +18,9 @@ This portfolio was originally built with pure HTML, CSS, and vanilla JavaScript,
 
 *   **Interactive Hero Section:** Dynamic typewriter effect and a custom GSAP-powered logo scramble animation.
 *   **Custom Micro-Interactions:** Smooth scroll-reveal animations using Intersection Observer logic and an ambient mouse-tracking glow effect.
-*   **Project Showcase:** Dynamic filtering system to sort projects by technology (Java, JavaScript, C++).
+*   **Project Showcase:** Dynamic filtering system to sort projects by technology (Python / AI, Java, JavaScript, C++).
+*   **Profiles Section:** Tabbed panel showcasing GitHub activity, HackerRank progress, Stack Overflow reputation, Docker Hub repositories, and completed courses, all backed by build-time snapshots or manual data.
+*   **Developer Network:** Curated directory of developers from my circle with skills, links, and optional detail modals.
 *   **Responsive Design:** Fully fluid layout that works seamlessly across desktop, tablet, and mobile devices with a custom off-canvas navigation menu.
 *   **Functional Contact Form:** Built-in form using Netlify's serverless form handling.
 
@@ -62,19 +64,47 @@ Endpoints used (all GET, `site=stackoverflow`):
 
 Optional: set `STACKEXCHANGE_KEY` (in `.env.local` or Netlify env) to raise quota from 300 to 10,000 requests/day. The script uses 10s timeout, one retry, and respects API `backoff`. On any error or missing user, it falls back to `src/data/stackoverflow.manual.json` and exits 0 — never fails the build.
 
+### HackerRank Data
+
+The build fetches HackerRank profile data (badges, scores/Elo, submission histories, and recent challenges) from HackerRank's REST endpoints and merges it with the manually maintained `src/data/hackerrank.manual.json`. Certificates come only from the manual file. The result is saved to `public/hackerrank-data.json`; no browser calls HackerRank directly. If the API fails or validation fails, the script keeps the existing snapshot or falls back to the manual data and exits 0 — never fails the build.
+
+### Docker Hub Data
+
+The build fetches the Docker Hub profile and public repositories for `errachid` from the Docker Hub REST API v2 and saves a static snapshot to `public/dockerhub-data.json`. No browser calls `hub.docker.com` directly. If the fetch fails, the script keeps the existing snapshot and exits 0 — never fails the build.
+
+### Other Data
+
+Courses and Developer Network data are manual JSON files in `src/data/` (`courses.manual.json` and `network.manual.json`) with no API fetching; see `src/data/README.md` for their structure and update instructions.
+
+## 📜 NPM Scripts
+
+*   `npm run dev` — runs the fetch wrapper, then starts the Vite dev server.
+*   `npm run build` — runs the fetch wrapper with `--force`, then builds for production.
+*   `npm run preview` — previews the production build locally.
+*   `npm run lint` — runs oxlint.
+*   `npm run github:fetch` — force-refreshes `public/github-data.json`.
+*   `npm run hackerrank:fetch` — force-refreshes `public/hackerrank-data.json`.
+*   `npm run stackoverflow:fetch` — force-refreshes `public/stackoverflow-data.json`.
+*   `npm run dockerhub:fetch` — force-refreshes `public/dockerhub-data.json`.
+
 ## 📂 Project Structure
 
-*   `public/`: Contains static assets like images and the CV file.
-*   `src/components/`: Reusable React components for each section of the page (Hero, About, Projects, etc.).
-*   `src/hooks/`: Custom React hooks for animations (`useReveal`, `useTypewriter`).
+*   `public/`: Contains static assets like images, the CV file, and build-time generated snapshots (ignored by git).
+*   `src/components/`: Reusable React components for each section of the page (Hero, About, Experience, Skills, Contact, etc.).
+*   `src/features/`: Feature modules for the Projects and Profiles sections (`github`, `hackerrank`, `stackoverflow`, `dockerhub`, `courses`, `network`, `profile-switcher`).
+*   `src/data/`: Project definitions, site metadata, and manually maintained JSON data.
+*   `src/hooks/`: Custom React hooks for animations and scroll behavior (`useReveal`, `useTypewriter`, `useSectionRestore`).
+*   `src/animations/`: Centralized GSAP setup and helpers.
+*   `src/utils/`: Shared utilities (e.g. URL validation).
 *   `src/index.css`: Global styles and design system tokens.
+*   `scripts/`: Build-time fetch and shaping scripts for GitHub, HackerRank, Stack Overflow, and Docker Hub, plus the `fetch-all.mjs` wrapper.
 
 ## 📬 Contact
 
 Feel free to reach out if you're looking for a developer, have a question, or just want to connect!
 
 *   **Email:** yousseferrachid91@gmail.com
-*   **LinkedIn:** [youssef-errachid](http://linkedin.com/in/youssef-errachid)
+*   **LinkedIn:** [youssef-errachid](https://linkedin.com/in/youssef-errachid)
 *   **GitHub:** [Youssef-Errachid](https://github.com/Youssef-Errachid)
 
 ---
