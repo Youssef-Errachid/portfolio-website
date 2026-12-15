@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { CONTACT_INFO } from '../constants/contact';
 import { NAV_LINKS } from '../constants/navigation';
+import { SITE } from '../data/site';
 import { useGithub } from '../features/github/GithubProvider';
 import {
   CircleArrowIcon,
@@ -124,7 +125,7 @@ export default function Header({ activeSection }) {
 
   return (
     <header ref={headerRef} className={`site-header ${scrolled ? 'site-header--scrolled' : ''}`}>
-      {/* Top Row: Avatar + Logo + Contact Info + Resume */}
+      {/* Top Row: Avatar + Logo + Hamburger */}
       <div className="header-top">
         <div className="header-top-inner container">
           {/* Brand: Avatar + Logo */}
@@ -197,7 +198,19 @@ export default function Header({ activeSection }) {
             </a>
           </div>
         </div>
-      </div>
+
+          {/* Mobile Menu Toggle - stays hidden on desktop */}
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-label="Menu"
+            aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <HamburgerIcon />
+          </button>
+        </div>
 
       {/* Bottom Row: Navigation + Social Icons */}
       <div className="header-bottom">
@@ -227,6 +240,78 @@ export default function Header({ activeSection }) {
                 );
               })}
             </ul>
+            <div className="primary-nav__extra">
+              <a
+                href={`mailto:${CONTACT_INFO.email}`}
+                className="primary-nav__extra-item"
+              >
+                <span className="primary-nav__extra-label">Email</span>
+                <span className="primary-nav__extra-value">{CONTACT_INFO.email}</span>
+              </a>
+              <span className="primary-nav__extra-divider" aria-hidden="true" />
+              <a
+                href={`tel:${CONTACT_INFO.phone}`}
+                className="primary-nav__extra-item"
+              >
+                <span className="primary-nav__extra-label">Phone</span>
+                <span className="primary-nav__extra-value">{CONTACT_INFO.phoneDisplay}</span>
+              </a>
+              <a
+                href={SITE.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="primary-nav__extra-item btn btn--primary"
+              >
+                <CircleArrowIcon /> Resume
+              </a>
+              <div className="primary-nav__extra-socials">
+                <a
+                  href={CONTACT_INFO.linkedin}
+                  className="social-circle"
+                  aria-label="LinkedIn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <LinkedInIcon />
+                </a>
+                <a
+                  href={CONTACT_INFO.github}
+                  className="social-circle"
+                  aria-label="GitHub"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <GitHubIcon />
+                </a>
+                <a
+                  href={CONTACT_INFO.dockerhub}
+                  className="social-circle"
+                  aria-label="Docker Hub"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <DockerIcon />
+                </a>
+                <a
+                  href={CONTACT_INFO.discord}
+                  className="social-circle"
+                  aria-label="Discord"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <DiscordIcon />
+                </a>
+                <a
+                  href={CONTACT_INFO.whatsapp}
+                  className="social-circle"
+                  aria-label="WhatsApp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <WhatsAppIcon />
+                </a>
+              </div>
+            </div>
           </nav>
 
           <div className="header-socials">
@@ -276,17 +361,6 @@ export default function Header({ activeSection }) {
               <WhatsAppIcon />
             </a>
           </div>
-
-          <button
-            type="button"
-            className="menu-toggle"
-            aria-label="Menu"
-            aria-expanded={menuOpen}
-            aria-controls="primary-navigation"
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            <HamburgerIcon />
-          </button>
         </div>
       </div>
     </header>

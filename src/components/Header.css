@@ -436,6 +436,7 @@
 @media (max-width: 900px) {
   .header-top-inner {
     height: 56px;
+    gap: 12px;
     padding: 0 16px;
   }
 
@@ -460,6 +461,10 @@
 
   .logo-subtitle {
     font-size: 8px;
+  }
+
+  .header-contact {
+    display: none;
   }
 
   .header-contact__label {
@@ -490,14 +495,16 @@
     justify-content: center;
   }
 
+  .header-bottom,
   .header-bottom-inner {
-    height: 60px;
-    padding: 0 16px;
+    height: 0;
+    padding: 0;
+    border: 0;
   }
 
   .primary-nav {
-    position: fixed;
-    top: 120px; /* top row (56px) + bottom row (60px) + small gap */
+    position: absolute;
+    top: 100%;
     left: 0;
     right: 0;
     background: rgba(10, 25, 47, 0.98);
@@ -506,10 +513,9 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     padding: 24px;
     box-shadow: 0 20px 40px -20px rgba(2, 12, 27, 0.7);
-    transform: translateY(-100%);
-    opacity: 0;
-    visibility: hidden;
-    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
     z-index: 999;
   }
 
@@ -544,12 +550,75 @@
     display: none;
   }
 
+  .primary-nav__extra {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .primary-nav__extra .primary-nav__extra-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .primary-nav__extra .primary-nav__extra-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .primary-nav__extra .primary-nav__extra-value {
+    font-family: var(--font-main);
+    font-size: 13px;
+    color: var(--text-light);
+  }
+
+  .primary-nav__extra-divider {
+    width: 1px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
+  }
+
+  .primary-nav__extra-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .primary-nav__extra-socials .social-circle {
+    width: 32px;
+    height: 32px;
+  }
+
   .header-socials {
     display: none;
   }
 
   .menu-toggle {
     display: flex;
+  }
+}
+
+/* Small phones */
+@media (max-width: 400px) {
+  .header-logo {
+    font-size: 1rem;
+  }
+
+  .logo-subtitle {
+    display: none;
   }
 }
 
