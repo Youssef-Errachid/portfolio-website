@@ -100,17 +100,41 @@ export function shapeHackerRankData({ manual, api = null }) {
   const manualStats = manual.stats || {};
   const apiScores = api?.scores_elo || [];
 
-  const trackStats = { ...manualStats.tracks };
-  for (const track of apiScores) {
-    const slug = track.slug;
-    trackStats[slug] = {
-      ...trackStats[slug],
-      score: track.practice?.score ?? trackStats[slug]?.score,
-      rank: track.practice?.rank ?? trackStats[slug]?.rank,
-      level: track.contest?.level ?? trackStats[slug]?.level,
-      solved: trackStats[slug]?.solved,
-    };
+  const formatTrackName = (slug) =>
+    slug
+      .split('-')
+      .filter(Boolean)
+      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+      .join(' ');
+
+  const trackStats = {};
+  const mergeTrack = (rawSlug, incoming = {}) => {
+    if (!rawSlug) return;
+    const slug = String(rawSlug).replace(/_/g, '-');
+    const merged = { ...trackStats[slug] };
+    for (const [key, value] of Object.entries(incoming)) {
+      if (value !== undefined && value !== null) merged[key] = value;
+    }
+    trackStats[slug] = { ...merged, name: formatTrackName(slug) };
+  };
+
+  for (const [slug, track] of Object.entries(manualStats.tracks || {})) {
+    mergeTrack(slug, track);
   }
+  for (const track of apiScores) {
+    mergeTrack(track.slug, {
+      score: track.practice?.score,
+      rank: track.practice?.rank,
+      level: track.contest?.level,
+    });
+  }
+
+  // Keep only meaningful tracks: positive score or solved problems
+  const filteredTrackStats = Object.fromEntries(
+    Object.entries(trackStats).filter(
+      ([, track]) => track.score > 0 || track.solved > 0
+    )
+  );
 
   // Total submissions from submission_histories
   let totalSubmissions = manualStats.totalSubmissions || 0;
@@ -124,7 +148,7 @@ export function shapeHackerRankData({ manual, api = null }) {
     country: manualStats.country || '',
     totalProblemsSolved: manualStats.totalProblemsSolved || 0,
     totalSubmissions,
-    tracks: trackStats,
+    tracks: filteredTrackStats,
   };
 
   return {

@@ -107,17 +107,20 @@ export default function HackerRankSection() {
             <div className="hr-tracks" data-reveal>
               <p className="hr-subtitle">Track Scores</p>
               <div className="hr-tracks-grid">
-                {Object.entries(data.stats.tracks).map(([slug, track]) => (
-                  <a key={slug} href={`https://www.hackerrank.com/domains/${slug}`} target="_blank" rel="noopener noreferrer" className="hr-track">
-                    <span className="hr-track-name">{slug.charAt(0).toUpperCase() + slug.slice(1)}</span>
-                    <div className="hr-track-meta">
-                      {track.score !== undefined && <span><i className="fas fa-medal"></i> {track.score}</span>}
-                      {track.rank > 0 && <span><i className="fas fa-ranking-star"></i> #{track.rank.toLocaleString()}</span>}
-                      {track.level > 0 && <span><i className="fas fa-layer-group"></i> Level {track.level}</span>}
-                      {track.solved > 0 && <span><i className="fas fa-check-circle"></i> {track.solved} solved</span>}
-                    </div>
-                  </a>
-                ))}
+                {Object.entries(data.stats.tracks).map(([slug, track]) => {
+                  const normalizedSlug = slug.replace(/_/g, '-');
+                  return (
+                    <a key={slug} href={`https://www.hackerrank.com/domains/${normalizedSlug}`} target="_blank" rel="noopener noreferrer" className="hr-track">
+                      <span className="hr-track-name">{track.name || normalizedSlug}</span>
+                      <div className="hr-track-meta">
+                        {track.score !== undefined && <span><i className="fas fa-medal"></i> {track.score}</span>}
+                        {track.rank > 0 && <span><i className="fas fa-ranking-star"></i> #{track.rank.toLocaleString()}</span>}
+                        {track.level > 0 && <span><i className="fas fa-layer-group"></i> Level {track.level}</span>}
+                        {track.solved > 0 && <span><i className="fas fa-check-circle"></i> {track.solved} solved</span>}
+                      </div>
+                    </a>
+                  );
+                })}
               </div>
             </div>
           )}
