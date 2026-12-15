@@ -551,13 +551,29 @@
   }
 
   .primary-nav__extra {
-    display: flex;
     flex-direction: column;
     gap: 12px;
     margin-top: 16px;
     padding-top: 16px;
     border-top: 1px solid rgba(255, 255, 255, 0.05);
   }
+}
+
+/* Show/hide primary-nav__extra based on screen size */
+@media (max-width: 900px) {
+  .primary-nav__extra {
+    display: flex;
+  }
+}
+
+@media (min-width: 901px) {
+  .primary-nav__extra {
+    display: none;
+  }
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
 
   .primary-nav__extra .primary-nav__extra-item {
     display: flex;
