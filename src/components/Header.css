@@ -501,7 +501,7 @@
     flex-direction: column;
     justify-content: flex-start;
     gap: 28px;
-    padding: 8px 20px 28px;
+    padding: 8px 20px calc(28px + env(safe-area-inset-bottom, 0px));
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--bg-primary);
@@ -552,7 +552,6 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-    flex: 1;
   }
   .mobile-menu__title {
     font-family: var(--font-mono);
@@ -615,9 +614,9 @@
   .mobile-menu__socials {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 12px;
-    margin-top: auto;
-    padding-top: 20px;
+    padding-top: 12px;
   }
   .mobile-menu__socials .social-circle { width: 44px; height: 44px; }
 }
