@@ -118,6 +118,9 @@ section {
   max-width: 1000px;
   margin: 0 auto;
 }
+section[tabindex="-1"]:focus {
+  outline: none;
+}
 @media (max-width: 768px) {
   section {
     padding: 80px 0;

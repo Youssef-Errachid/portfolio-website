@@ -7,7 +7,7 @@ export default function About() {
   const aboutRef = useReveal({ selector: '[data-reveal]', stagger: 0.08 });
 
   return (
-    <section id="about" className="section-container" ref={aboutRef}>
+    <section id="about" className="section-container" tabIndex={-1} ref={aboutRef}>
       <h2 className="section-heading" data-reveal>About Me</h2>
       <div className="about-inner">
         <div className="about-text">

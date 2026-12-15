@@ -81,8 +81,8 @@ export default function NetworkSection() {
   };
 
   return (
-    <SectionErrorBoundary fallback={<section id="network" className="error-fallback" style={{ padding: '40px 20px', textAlign: 'center' }}><p style={{ color: 'var(--text-dark)', fontFamily: 'var(--font-mono)', fontSize: '14px' }}>Unable to load Developer Network section.</p></section>}>
-      <section id="network" ref={networkRef}>
+    <SectionErrorBoundary fallback={<section id="network" className="error-fallback" tabIndex={-1} style={{ padding: '40px 20px', textAlign: 'center' }}><p style={{ color: 'var(--text-dark)', fontFamily: 'var(--font-mono)', fontSize: '14px' }}>Unable to load Developer Network section.</p></section>}>
+      <section id="network" tabIndex={-1} ref={networkRef}>
         <h2 className="section-heading" data-reveal>Developer Network</h2>
 
         {intro && (

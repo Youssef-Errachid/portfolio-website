@@ -3,6 +3,7 @@ import { SITE } from '../data/site';
 import { NAV_LINKS } from '../constants/navigation';
 import HalftoneDivider from './HalftoneDivider';
 import { useReveal } from '../hooks/useReveal';
+import { scrollToSection } from '../utils/scroll';
 import './Footer.css';
 
 /**
@@ -32,15 +33,6 @@ export default function Footer() {
     mq.addEventListener?.('change', handler);
     return () => mq.removeEventListener?.('change', handler);
   }, []);
-
-  const scrollToSection = (href) => {
-    const id = href.replace('#', '');
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-      target.focus({ preventScroll: true });
-    }
-  };
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });

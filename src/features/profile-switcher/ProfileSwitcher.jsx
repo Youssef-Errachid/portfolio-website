@@ -69,7 +69,7 @@ export default function ProfileSwitcher() {
   }, [activeTab]);
 
   return (
-    <section id="profiles" className="profile-switcher" ref={profilesRef}>
+    <section id="profiles" className="profile-switcher" tabIndex={-1} ref={profilesRef}>
       <h2 className="section-heading" data-reveal>Profiles</h2>
       <div className="profile-switcher-tabs" role="tablist" aria-label="Profile platforms" ref={tabsRef} onKeyDown={handleKeyDown} data-reveal>
         {tabs.map((tab) => (

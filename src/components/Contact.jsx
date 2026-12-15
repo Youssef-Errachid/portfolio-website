@@ -100,7 +100,7 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" ref={contactRef}>
+    <section id="contact" tabIndex={-1} ref={contactRef}>
       {/* Centered Header */}
       <div className="contact-header" data-reveal>
         <p className="contact-label">

@@ -8,7 +8,7 @@ export default function Skills() {
   const skillsRef = useReveal({ selector: '[data-reveal]', stagger: 0.08 });
 
   return (
-    <section id="skills" ref={skillsRef}>
+    <section id="skills" tabIndex={-1} ref={skillsRef}>
       <h2 className="section-heading" data-reveal>Technical Arsenal</h2>
       <div className="skills-grid">
 
