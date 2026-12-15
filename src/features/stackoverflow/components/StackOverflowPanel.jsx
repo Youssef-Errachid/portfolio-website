@@ -2,6 +2,7 @@ import { useContext } from 'react';
 import { StackOverflowContext } from '../StackOverflowProvider';
 import { timeAgo, formatNumber, shouldShowReputation } from '../utils';
 import { useReveal } from '../../../hooks/useReveal';
+import { SITE } from '../../../data/site';
 
 export default function StackOverflowPanel() {
   const { data, loading, error } = useContext(StackOverflowContext);
@@ -122,7 +123,7 @@ export default function StackOverflowPanel() {
       )}
 
       <div className="hr-cta" data-reveal>
-        <a href={data?.profile?.link || `https://stackoverflow.com/users/${27313124}`} target="_blank" rel="noopener noreferrer" className="btn">
+        <a href={data?.profile?.link || SITE.links.stackoverflow} target="_blank" rel="noopener noreferrer" className="btn">
           <i className="fab fa-stack-overflow" style={{ marginRight: '10px' }}></i>View on Stack Overflow
         </a>
       </div>

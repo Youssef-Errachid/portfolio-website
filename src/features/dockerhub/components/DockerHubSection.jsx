@@ -2,6 +2,7 @@ import { useContext } from 'react';
 import { DockerHubContext } from '../DockerHubProvider';
 import { timeAgo } from '../utils';
 import { useReveal } from '../../../hooks/useReveal';
+import { SITE } from '../../../data/site';
 
 export default function DockerHubSection() {
   const { data, loading, error } = useContext(DockerHubContext);
@@ -74,7 +75,7 @@ export default function DockerHubSection() {
       )}
 
       <div className="hr-cta" data-reveal>
-        <a href={`https://hub.docker.com/u/errachid`} target="_blank" rel="noopener noreferrer" className="btn">
+        <a href={SITE.links.dockerhub} target="_blank" rel="noopener noreferrer" className="btn">
           <i className="fab fa-docker" style={{ marginRight: '10px' }}></i>View on Docker Hub
         </a>
       </div>
