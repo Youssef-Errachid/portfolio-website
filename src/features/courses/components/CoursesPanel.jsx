@@ -1,6 +1,7 @@
 import coursesData from '../../../data/courses.manual.json';
 import SectionErrorBoundary from '../../../components/SectionErrorBoundary';
 import { useReveal } from '../../../hooks/useReveal';
+import { isValidUrl } from '../../../utils/url';
 
 /**
  * Courses Panel — renders only the panel content for the Profiles tab switcher.
@@ -157,24 +158,41 @@ export default function CoursesPanel() {
                   borderRadius: '12px',
                   transition: 'var(--transition)',
                 }}>
-                  <a
-                    href={cert.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cert-link"
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '12px',
-                      padding: '14px 18px',
-                      color: 'var(--text-light)',
-                      textDecoration: 'none',
-                    }}
-                  >
-                    <i className="fas fa-certificate" style={{ color: 'var(--accent)', fontSize: '16px' }} aria-hidden="true" />
-                    <span>{cert.title}</span>
-                    <i className="fas fa-external-link-alt" style={{ marginLeft: 'auto', color: 'var(--text-dark)', fontSize: '12px' }} aria-hidden="true" />
-                  </a>
+                  {isValidUrl(cert.url) ? (
+                    <a
+                      href={cert.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cert-link"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '12px',
+                        padding: '14px 18px',
+                        color: 'var(--text-light)',
+                        textDecoration: 'none',
+                      }}
+                    >
+                      <i className="fas fa-certificate" style={{ color: 'var(--accent)', fontSize: '16px' }} aria-hidden="true" />
+                      <span>{cert.title}</span>
+                      <i className="fas fa-external-link-alt" style={{ marginLeft: 'auto', color: 'var(--text-dark)', fontSize: '12px' }} aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <span
+                      className="cert-link"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '12px',
+                        padding: '14px 18px',
+                        color: 'var(--text-light)',
+                        textDecoration: 'none',
+                      }}
+                    >
+                      <i className="fas fa-certificate" style={{ color: 'var(--accent)', fontSize: '16px' }} aria-hidden="true" />
+                      <span>{cert.title}</span>
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>

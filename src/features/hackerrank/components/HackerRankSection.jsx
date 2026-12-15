@@ -3,6 +3,7 @@ import { HackerRankContext } from '../HackerRankProvider';
 import { timeAgo, getStarIcons } from '../utils';
 import { useReveal } from '../../../hooks/useReveal';
 import { SITE } from '../../../data/site';
+import { isValidUrl } from '../../../utils/url';
 
 export default function HackerRankSection() {
   const { data, loading, error } = useContext(HackerRankContext);
@@ -70,11 +71,18 @@ export default function HackerRankSection() {
               <ul className="hr-cert-list">
                 {data.certificates.map((cert) => (
                   <li key={cert.title} className="hr-cert-item">
-                    <a href={cert.url} target="_blank" rel="noopener noreferrer" className="hr-cert-link">
-                      <i className="fas fa-certificate"></i>
-                      <span>{cert.title}</span>
-                      <i className="fas fa-external-link-alt"></i>
-                    </a>
+                    {isValidUrl(cert.url) ? (
+                      <a href={cert.url} target="_blank" rel="noopener noreferrer" className="hr-cert-link">
+                        <i className="fas fa-certificate"></i>
+                        <span>{cert.title}</span>
+                        <i className="fas fa-external-link-alt"></i>
+                      </a>
+                    ) : (
+                      <span className="hr-cert-link">
+                        <i className="fas fa-certificate"></i>
+                        <span>{cert.title}</span>
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>

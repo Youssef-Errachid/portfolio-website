@@ -47,6 +47,8 @@ Certificates **only come from this file** (API doesn't provide them). Add entrie
 { "title": "Certificate Name", "url": "https://www.hackerrank.com/certificates/..." }
 ```
 
+> TODO(verify): add real certificate URLs. Placeholder URLs containing `...` are treated as invalid and render as plain text instead of links.
+
 ### Updating Stats
 
 Stats are merged: API values override manual where present. Manual values act as fallbacks.
@@ -264,7 +266,7 @@ When present, a **"View details"** button appears on the card, opening a modal w
 #### URL Validation (important!)
 
 - `portfolioUrl`, `github`, `linkedin` **must be full `https://` (or `http://`) URLs** when provided.
-- The helper `isValidUrl()` in `src/features/network/utils.js` validates them.
+- The helper `isValidUrl()` in `src/utils/url.js` validates them (re-exported from `src/features/network/utils.js`).
 - **Invalid or empty URLs are never rendered** — buttons/links are hidden entirely.
 - In the modal footer:
   - If `portfolioUrl` is valid → teal "Visit {firstName}'s portfolio" button (opens new tab)
