@@ -3,6 +3,8 @@
  * Pure functions — no fetching, no side effects.
  */
 
+import { timeAgo, formatGeneratedAt } from '../../utils/time';
+
 export const GITHUB_USERNAME = 'Youssef-Errachid';
 
 /** { owner, repo } from any GitHub URL (handles .git, /tree/master, /blob/...) */
@@ -25,22 +27,7 @@ export function repoKeyFromUrl(url) {
   return `${owner}/${repo}`.toLowerCase();
 }
 
-export function timeAgo(dateString) {
-  const diff = (new Date(dateString) - Date.now()) / 1000;
-  const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
-  const units = [
-    ['year', 31536000],
-    ['month', 2592000],
-    ['week', 604800],
-    ['day', 86400],
-    ['hour', 3600],
-    ['minute', 60],
-  ];
-  for (const [unit, secs] of units) {
-    if (Math.abs(diff) >= secs) return rtf.format(Math.round(diff / secs), unit);
-  }
-  return 'just now';
-}
+export { timeAgo, formatGeneratedAt };
 
 export const LANG_COLORS = {
   JavaScript: '#f1e05a',
@@ -56,12 +43,6 @@ export const LANG_COLORS = {
   Dockerfile: '#384d54',
   Shell: '#89e051',
 };
-
-/** Format "Updated {timeAgo(generatedAt)}" */
-export function formatGeneratedAt(generatedAt) {
-  if (!generatedAt) return '';
-  return `Updated ${timeAgo(generatedAt)}`;
-}
 
 /** Get project details from snapshot */
 export function getRepoDetails(projectDetails, owner, repo) {

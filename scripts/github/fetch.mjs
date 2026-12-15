@@ -15,7 +15,7 @@
  * on fetch or validation failure only when REQUIRE_GITHUB_TOKEN=1.
  */
 
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { mkdir, stat, writeFile, rename } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname } from 'node:path';
@@ -23,6 +23,7 @@ import { GITHUB_USERNAME, shapeGithubData, validateShapedData } from './shape.mj
 import { JSDOM } from 'jsdom';
 import DOMPurify from 'dompurify';
 import { REPO_KEYS } from '../lib/projects.js';
+import { loadEnvFile } from '../lib/common.mjs';
 
 const OUT = fileURLToPath(new URL('../../public/github-data.json', import.meta.url));
 const DEV_MAX_AGE = 30 * 60 * 1000; // 30 minutes
@@ -287,15 +288,4 @@ try {
       ? '[github] Keeping the previous public/github-data.json'
       : '[github] No snapshot — the site will show an error state'
   );
-}
-
-/** Minimal .env.local reader (so you don't need the dotenv package). */
-function loadEnvFile(path) {
-  if (!existsSync(path)) return;
-  for (const line of readFileSync(path, 'utf8').split(/\r?\n/)) {
-    const m = line.match(/^\s*([\w.-]+)\s*=\s*(.*)\s*$/);
-    if (!m || line.trim().startsWith('#')) continue;
-    const value = m[2].replace(/^(['"])(.*)\1$/, '$2');
-    if (process.env[m[1]] === undefined) process.env[m[1]] = value;
-  }
 }

@@ -23,6 +23,7 @@ import {
   shapeStackOverflowData,
   validateShapedData,
 } from './shape.mjs';
+import { loadEnvFile, fetchWithTimeout } from '../lib/common.mjs';
 
 const OUT = fileURLToPath(new URL('../../public/stackoverflow-data.json', import.meta.url));
 const DEV_MAX_AGE = 30 * 60 * 1000; // 30 minutes
@@ -50,21 +51,6 @@ try {
 } catch (err) {
   console.warn('[stackoverflow] No manual fallback file, using minimal defaults');
   manual = { id: STACKOVERFLOW_USER_ID, profileUrl: `https://stackoverflow.com/users/${STACKOVERFLOW_USER_ID}`, name: 'Youssef Errachid' };
-}
-
-// Fetch with timeout and retry
-async function fetchWithTimeout(url, options = {}) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 10000);
-  try {
-    const res = await fetch(url, { ...options, signal: controller.signal });
-    clearTimeout(timeout);
-    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-    return res.json();
-  } catch (err) {
-    clearTimeout(timeout);
-    throw err;
-  }
 }
 
 // Module-level timestamp to respect API backoff across all requests
@@ -204,14 +190,3 @@ console.log(`[stackoverflow] File size: ${(JSON.stringify(data).length / 1024).t
 
 // Always exit 0 - never fail the build
 process.exit(0);
-
-/** Minimal .env.local reader */
-function loadEnvFile(path) {
-  if (!existsSync(path)) return;
-  for (const line of readFileSync(path, 'utf8').split(/\r?\n/)) {
-    const m = line.match(/^\s*([\w.-]+)\s*=\s*(.*)\s*$/);
-    if (!m || line.trim().startsWith('#')) continue;
-    const value = m[2].replace(/^(['"])(.*)\1$/, '$2');
-    if (process.env[m[1]] === undefined) process.env[m[1]] = value;
-  }
-}

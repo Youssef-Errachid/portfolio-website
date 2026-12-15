@@ -11,10 +11,11 @@
  * - Validates, writes atomically, exits 0 on any error (never fails the build)
  */
 
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { mkdir, stat, writeFile, rename } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname } from 'node:path';
+import { loadEnvFile, fetchWithRetry } from '../lib/common.mjs';
 
 const DOCKERHUB_USERNAME = 'errachid';
 const OUT = fileURLToPath(new URL('../../public/dockerhub-data.json', import.meta.url));
@@ -23,16 +24,6 @@ const DEV_MAX_AGE = 30 * 60 * 1000; // 30 minutes
 const BASE_URL = 'https://hub.docker.com/v2';
 
 // Load .env.local for local development (same as GitHub fetcher - no override, strips quotes)
-function loadEnvFile(path) {
-  if (!existsSync(path)) return;
-  for (const line of readFileSync(path, 'utf8').split(/\r?\n/)) {
-    const m = line.match(/^\s*([\w.-]+)\s*=\s*(.*)\s*$/);
-    if (!m || line.trim().startsWith('#')) continue;
-    const value = m[2].replace(/^(['"])(.*)\1$/, '$2');
-    if (process.env[m[1]] === undefined) process.env[m[1]] = value;
-  }
-}
-
 loadEnvFile(fileURLToPath(new URL('../../.env.local', import.meta.url)));
 
 const force = process.argv.includes('--force') || process.env.CI || process.env.NETLIFY || process.env.VERCEL;
@@ -42,33 +33,6 @@ if (!force && existsSync(OUT)) {
   if (Date.now() - mtimeMs < DEV_MAX_AGE) {
     console.log('[dockerhub] Using cached public/dockerhub-data.json (run "npm run dockerhub:fetch" to refresh)');
     process.exit(0);
-  }
-}
-
-// Fetch with timeout and retry
-async function fetchWithTimeout(url, options = {}) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 10000);
-  try {
-    const res = await fetch(url, { ...options, signal: controller.signal });
-    clearTimeout(timeout);
-    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-    return res.json();
-  } catch (err) {
-    clearTimeout(timeout);
-    throw err;
-  }
-}
-
-async function fetchWithRetry(url, options = {}, retries = 1) {
-  for (let attempt = 0; attempt <= retries; attempt++) {
-    try {
-      return await fetchWithTimeout(url, options);
-    } catch (err) {
-      if (attempt === retries) throw err;
-      console.warn(`[dockerhub] Retry ${attempt + 1}/${retries} for ${url}: ${err.message}`);
-      await new Promise(r => setTimeout(r, 500 * (attempt + 1)));
-    }
   }
 }
 
