@@ -1,4 +1,4 @@
-import { useTypewriter } from "../hooks/useTypewriter";
+import { useTypewriter, PHRASES } from "../hooks/useTypewriter";
 import { LastPush } from "../features/github/components";
 import { useReveal } from "../hooks/useReveal";
 import { useScrollHint } from "../hooks/useScrollHint";
@@ -25,8 +25,9 @@ export default function Hero() {
         <div className="hero-content" ref={heroContentRef}>
           <p className="hero-eyebrow" data-reveal>Hi, my name is</p>
           <h1 className="hero-title" data-reveal>Youssef Errachid.</h1>
-          <h2 className="hero-subtitle" aria-live="polite" data-reveal>
-            <span id="typewriter">{typewriterText}</span>
+          <h2 className="hero-subtitle" data-reveal>
+            <span className="sr-only">{PHRASES.join(' ')}</span>
+            <span id="typewriter" aria-hidden="true">{typewriterText}</span>
             <span className="typewriter-caret" aria-hidden="true">|</span>
           </h2>
           <p className="hero-desc" data-reveal>

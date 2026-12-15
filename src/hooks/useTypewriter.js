@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 
-const PHRASES = [
+export const PHRASES = [
   'Building Digital Solutions.',
   'Crafting Robust Applications.',
   'Evolving Full-Stack Dev.',
@@ -23,6 +23,11 @@ export function useTypewriter() {
   });
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplayText(PHRASES[0]);
+      return;
+    }
+
     let timeoutId;
 
     function loop() {
