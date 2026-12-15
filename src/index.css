@@ -65,15 +65,7 @@ body {
 }
 
 @media (max-width: 900px) {
-  html {
-    scroll-padding-top: 56px;
-  }
-  body {
-    padding-top: 56px; /* Mobile header height */
-  }
-  #hero {
-    min-height: calc(100vh - 56px);
-  }
+  :root { --header-h: 56px; }
 }
 
 /* Custom Scrollbar */

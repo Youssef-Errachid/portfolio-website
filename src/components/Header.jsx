@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { FaEnvelope, FaPhoneAlt } from 'react-icons/fa';
 import { CONTACT_INFO } from '../constants/contact';
 import { NAV_LINKS } from '../constants/navigation';
 import { SITE } from '../data/site';
@@ -12,12 +13,21 @@ import {
   DockerIcon,
   DiscordIcon,
 } from './ui/index';
-import { gsap, prefersReducedMotion, useGSAP } from '../animations/gsap';
+import { gsap, prefersReducedMotion, supportsHover, useGSAP } from '../animations/gsap';
 import { scrollToSection } from '../utils/scroll';
 import './Header.css';
 
 const FINAL_NAME = 'Youssef Errachid';
 const CHARS = '!<>-_\\/[]{}—=+*^?#';
+const FALLBACK_AVATAR = 'https://avatars.githubusercontent.com/u/210685089?v=4';
+
+const SOCIAL_LINKS = [
+  { href: CONTACT_INFO.linkedin, label: 'LinkedIn', Icon: LinkedInIcon },
+  { href: CONTACT_INFO.github, label: 'GitHub', Icon: GitHubIcon },
+  { href: CONTACT_INFO.dockerhub, label: 'Docker Hub', Icon: DockerIcon },
+  { href: CONTACT_INFO.discord, label: 'Discord', Icon: DiscordIcon },
+  { href: CONTACT_INFO.whatsapp, label: 'WhatsApp', Icon: WhatsAppIcon },
+];
 
 export default function Header({ activeSection }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -29,9 +39,12 @@ export default function Header({ activeSection }) {
   const logoSlashRef = useRef(null);
   const scrambleRef = useRef(null);
   const headerRef = useRef(null);
+  const toggleRef = useRef(null);
+
+  const closeMenu = () => setMenuOpen(false);
 
   const scrambleText = (element, targetText, duration = 1000) => {
-    let startTime = Date.now();
+    const startTime = Date.now();
     clearInterval(scrambleRef.current);
     scrambleRef.current = setInterval(() => {
       const elapsed = Date.now() - startTime;
@@ -51,7 +64,7 @@ export default function Header({ activeSection }) {
     }, 30);
   };
 
-  // GSAP logo intro animation using useGSAP for proper cleanup
+  // Logo intro animation
   useGSAP(
     () => {
       if (!logoTextRef.current) return;
@@ -67,7 +80,7 @@ export default function Header({ activeSection }) {
 
       logoText.style.width = 'auto';
       logoText.style.opacity = '1';
-      logoText.textContent = '\u00A0'.repeat(FINAL_NAME.length);
+      logoText.textContent = ' '.repeat(FINAL_NAME.length);
 
       const centerOffset = logoText.offsetWidth / 2;
       gsap.set(logoBracket, { x: centerOffset, opacity: 0 });
@@ -87,9 +100,9 @@ export default function Header({ activeSection }) {
     { scope: headerRef }
   );
 
-  // Logo hover: scramble + GSAP bracket wiggle
+  // Logo hover (mouse only — touch taps must not trigger a stuck hover state)
   const handleLogoEnter = () => {
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion() || !supportsHover()) return;
     gsap.to(logoBracketRef.current, { color: 'var(--text-light)', scale: 1.1, x: -4, duration: 0.3 });
     gsap.to(logoSlashRef.current, { color: 'var(--text-light)', scale: 1.1, x: 4, duration: 0.3 });
     gsap.to(logoTextRef.current, { color: 'var(--accent)', duration: 0.3 });
@@ -97,7 +110,7 @@ export default function Header({ activeSection }) {
   };
 
   const handleLogoLeave = () => {
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion() || !supportsHover()) return;
     gsap.to(logoBracketRef.current, { color: 'var(--accent)', scale: 1, x: 0, duration: 0.3 });
     gsap.to(logoSlashRef.current, { color: 'var(--accent)', scale: 1, x: 0, duration: 0.3 });
     gsap.to(logoTextRef.current, { color: 'var(--text-light)', duration: 0.3 });
@@ -105,57 +118,83 @@ export default function Header({ activeSection }) {
     logoTextRef.current.innerText = FINAL_NAME;
   };
 
-  // Scroll effect for header
+  // Header shadow on scroll
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleLinkClick = () => {
-    setMenuOpen(false);
-  };
+  // Mobile menu: Escape, outside tap, resize to desktop, body scroll lock
+  useEffect(() => {
+    if (!menuOpen) return undefined;
 
-  // Fallback avatar in case GitHub data fails to load
-  const fallbackAvatar = 'https://avatars.githubusercontent.com/u/210685089?v=4';
-  const avatarUrl = githubData?.profile?.avatar || fallbackAvatar;
-  const githubUrl = githubData?.profile?.url || 'https://github.com/Youssef-Errachid';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    const onPointerDown = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+    const desktopQuery = window.matchMedia('(min-width: 901px)');
+    const onDesktop = (e) => {
+      if (e.matches) setMenuOpen(false);
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    desktopQuery.addEventListener('change', onDesktop);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+      desktopQuery.removeEventListener('change', onDesktop);
+    };
+  }, [menuOpen]);
+
+  const avatarUrl = githubData?.profile?.avatar || FALLBACK_AVATAR;
+  const githubUrl = githubData?.profile?.url || CONTACT_INFO.github;
 
   return (
     <header ref={headerRef} className={`site-header ${scrolled ? 'site-header--scrolled' : ''}`}>
-      {/* Top Row: Avatar + Logo + Hamburger */}
+      {/* Top row: brand | contact + resume (desktop) | menu toggle (mobile) */}
       <div className="header-top">
         <div className="header-top-inner container">
-          {/* Brand: Avatar + Logo */}
           <div className="header-brand">
-            {avatarUrl && (
-              <a
-                href={githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="header-avatar-wrapper"
-                aria-label={`View ${githubData?.profile?.name || 'Youssef Errachid'}'s GitHub profile`}
-              >
-                <div className="header-avatar-ring">
-                  <img
-                    src={avatarUrl}
-                    alt=""
-                    className="header-avatar"
-                    onError={(e) => {
-                      if (!e.target.dataset.fallback) {
-                        e.target.dataset.fallback = '1';
-                        e.target.src = 'https://avatars.githubusercontent.com/u/210685089?v=4';
-                      }
-                    }}
-                  />
-                  <span className="open-to-work-badge">
-                    <span className="open-to-work-text">OPEN TO WORK</span>
-                  </span>
-                </div>
-              </a>
-            )}
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="header-avatar-wrapper"
+              aria-label={`View ${githubData?.profile?.name || 'Youssef Errachid'}'s GitHub profile`}
+            >
+              <div className="header-avatar-ring">
+                <img
+                  src={avatarUrl}
+                  alt=""
+                  className="header-avatar"
+                  onError={(e) => {
+                    if (!e.target.dataset.fallback) {
+                      e.target.dataset.fallback = '1';
+                      e.target.src = FALLBACK_AVATAR;
+                    }
+                  }}
+                />
+                <span className="open-to-work-badge" aria-hidden="true">
+                  <span className="open-to-work-text">OPEN TO WORK</span>
+                </span>
+                <span className="open-to-work-dot" aria-hidden="true" />
+                <span className="sr-only">Open to work</span>
+              </div>
+            </a>
 
             <a
               href="#hero"
@@ -163,6 +202,11 @@ export default function Header({ activeSection }) {
               aria-label="Youssef Errachid - Home"
               onMouseEnter={handleLogoEnter}
               onMouseLeave={handleLogoLeave}
+              onClick={(e) => {
+                e.preventDefault();
+                closeMenu();
+                scrollToSection('#hero');
+              }}
             >
               <span className="logo-bracket" ref={logoBracketRef}>&lt;</span>
               <div className="logo-content">
@@ -173,7 +217,7 @@ export default function Header({ activeSection }) {
             </a>
           </div>
 
-          {/* Contact Info + Resume */}
+          {/* Desktop only (hidden ≤900px) */}
           <div className="header-contact">
             <a href={`mailto:${CONTACT_INFO.email}`} className="header-contact__item">
               <span className="header-contact__label">Email</span>
@@ -188,31 +232,32 @@ export default function Header({ activeSection }) {
             </a>
 
             <a
-              href="/files/Youssef-Errachid-CV.pdf"
+              href={SITE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn--primary header-cta"
+              className="btn header-cta"
             >
               <CircleArrowIcon />
               <span>Resume</span>
             </a>
           </div>
-        </div>
 
-          {/* Mobile Menu Toggle - stays hidden on desktop */}
+          {/* Mobile only (hidden >900px) */}
           <button
+            ref={toggleRef}
             type="button"
             className="menu-toggle"
-            aria-label="Menu"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             aria-controls="primary-navigation"
             onClick={() => setMenuOpen((prev) => !prev)}
           >
-            <HamburgerIcon />
+            <HamburgerIcon open={menuOpen} />
           </button>
         </div>
+      </div>
 
-      {/* Bottom Row: Navigation + Social Icons */}
+      {/* Bottom row: nav + socials (desktop). On mobile the nav becomes the menu panel. */}
       <div className="header-bottom">
         <div className="header-bottom-inner container">
           <nav
@@ -221,145 +266,93 @@ export default function Header({ activeSection }) {
             aria-label="Main Navigation"
           >
             <ul className="primary-nav__list">
-              {NAV_LINKS.map((link) => {
+              {NAV_LINKS.map((link, index) => {
                 const isActive = activeSection === link.href;
                 return (
                   <li key={link.href} className="primary-nav__item">
                     <a
                       href={link.href}
                       className={`primary-nav__link ${isActive ? 'primary-nav__link--active' : ''}`}
+                      aria-current={isActive ? 'true' : undefined}
                       onClick={(e) => {
                         e.preventDefault();
+                        closeMenu();
                         scrollToSection(link.href);
-                        handleLinkClick();
                       }}
                     >
+                      <span className="primary-nav__num" aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}.
+                      </span>
                       {link.label}
                     </a>
                   </li>
                 );
               })}
             </ul>
-            <div className="primary-nav__extra">
-              <a
-                href={`mailto:${CONTACT_INFO.email}`}
-                className="primary-nav__extra-item"
-              >
-                <span className="primary-nav__extra-label">Email</span>
-                <span className="primary-nav__extra-value">{CONTACT_INFO.email}</span>
+
+            {/* Mobile-only block (display: none on desktop) */}
+            <div className="mobile-menu__extra">
+              <p className="mobile-menu__title">Get in touch</p>
+
+              <a href={`mailto:${CONTACT_INFO.email}`} className="mobile-menu__contact" onClick={closeMenu}>
+                <span className="mobile-menu__icon" aria-hidden="true"><FaEnvelope size={16} /></span>
+                <span className="mobile-menu__text">
+                  <span className="mobile-menu__label">Email</span>
+                  <span className="mobile-menu__value">{CONTACT_INFO.email}</span>
+                </span>
               </a>
-              <span className="primary-nav__extra-divider" aria-hidden="true" />
-              <a
-                href={`tel:${CONTACT_INFO.phone}`}
-                className="primary-nav__extra-item"
-              >
-                <span className="primary-nav__extra-label">Phone</span>
-                <span className="primary-nav__extra-value">{CONTACT_INFO.phoneDisplay}</span>
+
+              <a href={`tel:${CONTACT_INFO.phone}`} className="mobile-menu__contact" onClick={closeMenu}>
+                <span className="mobile-menu__icon" aria-hidden="true"><FaPhoneAlt size={15} /></span>
+                <span className="mobile-menu__text">
+                  <span className="mobile-menu__label">Phone</span>
+                  <span className="mobile-menu__value">{CONTACT_INFO.phoneDisplay}</span>
+                </span>
               </a>
+
               <a
                 href={SITE.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="primary-nav__extra-item btn btn--primary"
+                className="btn mobile-menu__resume"
+                onClick={closeMenu}
               >
-                <CircleArrowIcon /> Resume
+                <CircleArrowIcon />
+                Download Resume
               </a>
-              <div className="primary-nav__extra-socials">
-                <a
-                  href={CONTACT_INFO.linkedin}
-                  className="social-circle"
-                  aria-label="LinkedIn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <LinkedInIcon />
-                </a>
-                <a
-                  href={CONTACT_INFO.github}
-                  className="social-circle"
-                  aria-label="GitHub"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <GitHubIcon />
-                </a>
-                <a
-                  href={CONTACT_INFO.dockerhub}
-                  className="social-circle"
-                  aria-label="Docker Hub"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <DockerIcon />
-                </a>
-                <a
-                  href={CONTACT_INFO.discord}
-                  className="social-circle"
-                  aria-label="Discord"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <DiscordIcon />
-                </a>
-                <a
-                  href={CONTACT_INFO.whatsapp}
-                  className="social-circle"
-                  aria-label="WhatsApp"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <WhatsAppIcon />
-                </a>
+
+              <div className="mobile-menu__socials header-socials--menu">
+                {SOCIAL_LINKS.map(({ href, label, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    className="social-circle"
+                    aria-label={label}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={closeMenu}
+                  >
+                    <Icon />
+                  </a>
+                ))}
               </div>
             </div>
           </nav>
 
+          {/* Desktop socials (hidden ≤900px) */}
           <div className="header-socials">
-            <a
-              href={CONTACT_INFO.linkedin}
-              className="social-circle"
-              aria-label="LinkedIn"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <LinkedInIcon />
-            </a>
-            <a
-              href={CONTACT_INFO.github}
-              className="social-circle"
-              aria-label="GitHub"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <GitHubIcon />
-            </a>
-            <a
-              href={CONTACT_INFO.dockerhub}
-              className="social-circle"
-              aria-label="Docker Hub"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <DockerIcon />
-            </a>
-            <a
-              href={CONTACT_INFO.discord}
-              className="social-circle"
-              aria-label="Discord"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <DiscordIcon />
-            </a>
-            <a
-              href={CONTACT_INFO.whatsapp}
-              className="social-circle"
-              aria-label="WhatsApp"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <WhatsAppIcon />
-            </a>
+            {SOCIAL_LINKS.map(({ href, label, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                className="social-circle"
+                aria-label={label}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon />
+              </a>
+            ))}
           </div>
         </div>
       </div>
