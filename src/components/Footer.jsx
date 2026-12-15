@@ -21,7 +21,6 @@ const CONNECT_ITEMS = [
 ];
 
 export default function Footer() {
-  const [footerInView, setFooterInView] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   const footerRef = useReveal({ selector: '[data-reveal]', stagger: 0.06 });
@@ -32,17 +31,6 @@ export default function Footer() {
     const handler = (e) => setPrefersReducedMotion(e.matches);
     mq.addEventListener?.('change', handler);
     return () => mq.removeEventListener?.('change', handler);
-  }, []);
-
-  useEffect(() => {
-    const footer = document.querySelector('footer.site-footer');
-    if (!footer) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setFooterInView(entry.isIntersecting),
-      { rootMargin: '0px 0px -100px 0px' }
-    );
-    observer.observe(footer);
-    return () => observer.disconnect();
   }, []);
 
   const scrollToSection = (href) => {
@@ -61,7 +49,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="site-footer" role="contentinfo" aria-hidden={!footerInView} ref={footerRef}>
+    <footer className="site-footer" ref={footerRef}>
       <HalftoneDivider />
       <div className="site-footer__inner container">
         <div className="site-footer__grid">
