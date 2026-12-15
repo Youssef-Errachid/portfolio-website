@@ -48,6 +48,7 @@
 html {
   scrollbar-width: thin;
   scrollbar-color: var(--text-dark) var(--bg-primary);
+  scroll-padding-top: 136px;
 }
 
 body {
@@ -61,6 +62,9 @@ body {
 }
 
 @media (max-width: 900px) {
+  html {
+    scroll-padding-top: 116px;
+  }
   body {
     padding-top: 116px; /* Mobile header: top row (56px) + bottom row (60px) */
   }
