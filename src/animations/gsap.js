@@ -17,17 +17,6 @@ gsap.defaults({
   duration: 0.8,
 });
 
-// Helper: safely kill all ScrollTriggers in a scope
-export function killScrollTriggers(scope) {
-  if (!scope) return;
-  const triggers = ScrollTrigger.getAll();
-  triggers.forEach((trigger) => {
-    if (trigger.vars && trigger.vars.trigger && scope.contains(trigger.vars.trigger)) {
-      trigger.kill();
-    }
-  });
-}
-
 // Helper: refresh ScrollTrigger with debounce
 let refreshTimeout = null;
 export function scheduleRefresh(delay = 150) {
