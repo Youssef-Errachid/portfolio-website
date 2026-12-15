@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { CONTACT_INFO } from '../constants/contact';
 import { NAV_LINKS } from '../constants/navigation';
 import { useGithub } from '../features/github/GithubProvider';
@@ -11,8 +11,7 @@ import {
   DockerIcon,
   DiscordIcon,
 } from './ui/index';
-import { useGSAP } from '@gsap/react';
-import { gsap, prefersReducedMotion } from '../animations/gsap';
+import { gsap, prefersReducedMotion, useGSAP } from '../animations/gsap';
 import { scrollToSection } from '../utils/scroll';
 import './Header.css';
 
@@ -60,6 +59,11 @@ export default function Header({ activeSection }) {
       const logoBracket = logoBracketRef.current;
       const logoSlash = logoSlashRef.current;
 
+      if (prefersReducedMotion()) {
+        logoText.textContent = FINAL_NAME;
+        return;
+      }
+
       logoText.style.width = 'auto';
       logoText.style.opacity = '1';
       logoText.textContent = '\u00A0'.repeat(FINAL_NAME.length);
@@ -71,9 +75,10 @@ export default function Header({ activeSection }) {
       const tl = gsap.timeline({ delay: 0.2 });
       tl.to([logoBracket, logoSlash], { x: 0, opacity: 1, duration: 1, ease: 'expo.out' });
 
-      setTimeout(() => scrambleText(logoText, FINAL_NAME, 1200), 300);
+      const introTimeoutId = setTimeout(() => scrambleText(logoText, FINAL_NAME, 1200), 300);
 
       return () => {
+        clearTimeout(introTimeoutId);
         clearInterval(scrambleRef.current);
         tl.kill();
       };
@@ -137,7 +142,6 @@ export default function Header({ activeSection }) {
                     src={avatarUrl}
                     alt=""
                     className="header-avatar"
-                    loading="lazy"
                     onError={(e) => {
                       if (!e.target.dataset.fallback) {
                         e.target.dataset.fallback = '1';
@@ -145,7 +149,7 @@ export default function Header({ activeSection }) {
                       }
                     }}
                   />
-                  <span className="open-to-work-badge" aria-label="Open to work">
+                  <span className="open-to-work-badge">
                     <span className="open-to-work-text">OPEN TO WORK</span>
                   </span>
                 </div>
