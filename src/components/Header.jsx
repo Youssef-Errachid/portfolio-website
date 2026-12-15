@@ -188,9 +188,9 @@ export default function Header({ activeSection }) {
 
             <span className="header-divider" aria-hidden="true" />
 
-            <a href={`tel:${CONTACT_INFO.phone.replace(/\s+/g, '')}`} className="header-contact__item">
+            <a href={`tel:${CONTACT_INFO.phone}`} className="header-contact__item">
               <span className="header-contact__label">Phone</span>
-              <span className="header-contact__value">{CONTACT_INFO.phone}</span>
+              <span className="header-contact__value">{CONTACT_INFO.phoneDisplay}</span>
             </a>
 
             <a

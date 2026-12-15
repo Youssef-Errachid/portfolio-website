@@ -361,7 +361,7 @@ backend logic, and crafting intuitive user interfaces.
       content: `<span class="term-accent">📬 Contact Information</span>
 <span class="term-dim">───────────────────────────────────</span>
 <span class="term-bold">Email:</span>     <span class="term-link" data-action="open-url" data-url="mailto:${CONTACT_INFO.email}">${CONTACT_INFO.email}</span>
-<span class="term-bold">Phone:</span>    ${CONTACT_INFO.phone}
+<span class="term-bold">Phone:</span>    ${CONTACT_INFO.phoneDisplay}
 <span class="term-bold">WhatsApp:</span>  <span class="term-link" data-action="open-url" data-url="${CONTACT_INFO.whatsapp}">Open Chat</span>
 <span class="term-bold">Resume:</span>    <span class="term-link" data-action="open-url" data-url="/files/Youssef-Errachid-CV.pdf">Download PDF</span>
 

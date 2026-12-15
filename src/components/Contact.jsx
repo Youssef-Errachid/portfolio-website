@@ -60,14 +60,14 @@ export default function Contact() {
   const contactItems = [
     {
       icon: 'fab fa-whatsapp',
-      text: '+212 780-769587',
+      text: CONTACT_INFO.phoneDisplay,
       href: CONTACT_INFO.whatsapp,
       external: true,
     },
     {
       icon: 'fas fa-phone',
-      text: '+212 780-769587',
-      href: 'tel:+212780769587',
+      text: CONTACT_INFO.phoneDisplay,
+      href: `tel:${CONTACT_INFO.phone}`,
     },
     {
       icon: 'far fa-envelope',
