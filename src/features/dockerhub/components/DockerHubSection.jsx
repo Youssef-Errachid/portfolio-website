@@ -45,7 +45,7 @@ export default function DockerHubSection() {
               <div className="hr-repos-grid">
                 {data.repositories.map((repo) => (
                   <a
-                    key={repo.id}
+                    key={`${repo.namespace || ''}/${repo.name}`}
                     href={repo.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"

@@ -27,7 +27,7 @@ export default class SectionErrorBoundary extends React.Component {
           <p style={{ color: 'var(--text-dark)', fontFamily: 'var(--font-mono)', fontSize: '14px' }}>
             Unable to load this section.
           </p>
-          {process.env.NODE_ENV === 'development' && this.state.error && (
+          {import.meta.env.DEV && this.state.error && (
             <pre style={{ marginTop: '16px', color: '#ff5555', fontSize: '12px', textAlign: 'left', overflow: 'auto' }}>
               {this.state.error.toString()}
             </pre>

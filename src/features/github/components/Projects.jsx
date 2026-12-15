@@ -112,17 +112,7 @@ export default function Projects() {
               key={p.id}
               className="project project-clickable"
               data-cat={p.cat}
-              role="button"
-              tabIndex={0}
-              aria-label={`Open details for ${p.title}`}
               onClick={() => setSelected(p)}
-              onKeyDown={(e) => {
-                if (e.target !== e.currentTarget) return;
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setSelected(p);
-                }
-              }}
             >
               <div className="project-img">
                 <img src={p.img} alt={p.alt} />
@@ -171,7 +161,7 @@ export default function Projects() {
                       e.stopPropagation();
                       setSelected(p);
                     }}
-                    tabIndex={-1}
+                    aria-label={`Open details for ${p.title}`}
                   >
                     More <i className="fas fa-plus"></i>
                   </button>

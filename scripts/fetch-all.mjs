@@ -1,7 +1,8 @@
 /**
- * Wrapper to run GitHub, HackerRank, and Stack Overflow fetch scripts independently.
- * All scripts run regardless of each other's success/failure.
- * Exits with non-zero only if ALL fail (or if GitHub fails in CI with REQUIRE_GITHUB_TOKEN=1).
+ * Wrapper to run GitHub, HackerRank, Stack Overflow, and Docker Hub fetch scripts independently.
+ * All scripts run regardless of each other's outcome.
+ * Only GitHub can fail the build: with REQUIRE_GITHUB_TOKEN=1 in CI, a GitHub failure exits non-zero.
+ * HackerRank, Stack Overflow, and Docker Hub always fall back and exit 0.
  */
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';

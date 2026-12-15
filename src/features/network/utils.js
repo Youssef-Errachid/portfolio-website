@@ -2,22 +2,7 @@
  * Utility functions for the Developer Network feature.
  */
 
-/**
- * Checks if a URL is a valid http(s) URL.
- * @param {string} url - The URL to validate
- * @returns {boolean} True if valid https URL, false otherwise
- */
-export function isValidUrl(url) {
-  if (!url || typeof url !== 'string') return false;
-  const trimmed = url.trim();
-  if (!trimmed) return false;
-  try {
-    const parsed = new URL(trimmed);
-    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
-  } catch {
-    return false;
-  }
-}
+export { isValidUrl } from '../../utils/url';
 
 /**
  * Gets the first name from a full name.
@@ -37,7 +22,7 @@ export function getFirstName(name) {
  */
 const warnedDevs = new Set();
 export function warnMissingPortfolio(devId, devName) {
-  if (process.env.NODE_ENV !== 'development') return;
+  if (!import.meta.env.DEV) return;
   if (warnedDevs.has(devId)) return;
   warnedDevs.add(devId);
   console.warn(`[Developer Network] "${devName}" (${devId}) has no valid portfolioUrl. The modal will show "Portfolio link coming soon" instead of a button.`);

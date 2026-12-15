@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useGithub } from '../GithubProvider';
 import { repoFromUrl, timeAgo, LANG_COLORS, getRepoDetails } from '../utils';
@@ -11,22 +11,36 @@ export default function ProjectModal({ project, live, demo, onClose }) {
   const demoUrl = demo || live?.homepage;
   const { owner, repo } = repoFromUrl(project.github);
   const { data: githubData } = useGithub();
-  const projectDetails = getRepoDetails(githubData?.projectDetails, owner, repo);
-
-  const [state, setState] = useState({ loading: false, data: projectDetails, error: null });
+  const data = getRepoDetails(githubData?.projectDetails, owner, repo);
   const closeRef = useRef(null);
+  const dialogRef = useRef(null);
+  const previousActiveElement = useRef(null);
 
+  // Close on Escape, trap focus, lock page scroll, focus the close button
   useEffect(() => {
-    if (projectDetails) {
-      setState({ loading: false, data: projectDetails, error: null });
-    } else {
-      setState({ loading: false, data: null, error: 'Details not available in snapshot' });
-    }
-  }, [projectDetails]);
+    previousActiveElement.current = document.activeElement;
 
-  // Close on Escape, lock page scroll, focus the close button
-  useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && onClose();
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+      // Focus trap: Tab/Shift+Tab within modal
+      if (e.key === 'Tab') {
+        const focusable = dialogRef.current?.querySelectorAll(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusable?.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
     document.addEventListener('keydown', onKey);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -34,14 +48,15 @@ export default function ProjectModal({ project, live, demo, onClose }) {
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = prevOverflow;
+      // Return focus to the trigger card
+      previousActiveElement.current?.focus?.();
     };
   }, [onClose]);
-
-  const { data, loading, error } = state;
 
   const modalContent = (
     <div className="pm-backdrop" onClick={onClose}>
       <div
+        ref={dialogRef}
         className="pm-dialog"
         role="dialog"
         aria-modal="true"
@@ -116,16 +131,6 @@ export default function ProjectModal({ project, live, demo, onClose }) {
             </div>
           )}
 
-          {loading && (
-            <div className="pm-loading">
-              <div className="gh-sk gh-sk-line" style={{ width: '100%' }}></div>
-              <div className="gh-sk gh-sk-line" style={{ width: '60%' }}></div>
-              <div className="gh-sk gh-sk-card"></div>
-            </div>
-          )}
-
-          {error && <p className="gh-error">Couldn&apos;t load details — {error}</p>}
-
           {data && (
             <>
               {data.languages.length > 0 && (
@@ -191,4 +196,4 @@ export default function ProjectModal({ project, live, demo, onClose }) {
   );
 
   return createPortal(modalContent, document.body);
-};
+}

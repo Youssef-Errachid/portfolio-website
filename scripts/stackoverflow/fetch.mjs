@@ -32,7 +32,7 @@ const DEV_MAX_AGE = 30 * 60 * 1000; // 30 minutes
 loadEnvFile(fileURLToPath(new URL('../../.env.local', import.meta.url)));
 
 const apiKey = process.env.STACKEXCHANGE_KEY || '';
-const KEY_PARAM = apiKey ? `&key=${apiKey}` : '';
+const KEY_PARAM = apiKey ? `&key=${encodeURIComponent(apiKey)}` : '';
 const force = process.argv.includes('--force') || process.env.CI || process.env.NETLIFY || process.env.VERCEL;
 
 if (!force && existsSync(OUT)) {

@@ -22,7 +22,7 @@ import { useSectionRestore } from './hooks/useSectionRestore';
  * Wires together all sections preserving the exact original layout.
  */
 export default function App() {
-  const [activeSection, setActiveSection] = useState('hero');
+  const [activeSection, setActiveSection] = useState('#hero');
 
   // Section-based scroll restoration (must be called early)
   useSectionRestore({ activeSection });

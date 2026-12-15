@@ -64,7 +64,9 @@ export default function GithubActivity({ github }) {
           )}
 
           {/* Contribution heatmap */}
-          <ContributionGraph calendar={data.calendar} data-reveal />
+          <div data-reveal>
+            <ContributionGraph calendar={data.calendar} />
+          </div>
 
           {/* Pinned or recently updated repos */}
           <p className="gh-subtitle" data-reveal>{reposTitle}</p>
@@ -92,7 +94,9 @@ export default function GithubActivity({ github }) {
           </div>
 
           {/* Recent activity */}
-          <ActivityFeed items={data.activity} login={data.profile.login} data-reveal />
+          <div data-reveal>
+            <ActivityFeed items={data.activity} login={data.profile.login} />
+          </div>
         </>
       )}
 

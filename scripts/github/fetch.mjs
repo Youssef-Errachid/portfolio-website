@@ -20,8 +20,7 @@ import { mkdir, stat, writeFile, rename } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname } from 'node:path';
 import { GITHUB_USERNAME, shapeGithubData, validateShapedData } from './shape.mjs';
-import { JSDOM } from 'jsdom';
-import DOMPurify from 'dompurify';
+import { cleanReadme } from './readme.mjs';
 import { REPO_KEYS } from '../lib/projects.js';
 import { loadEnvFile } from '../lib/common.mjs';
 
@@ -122,47 +121,6 @@ async function graphql() {
     throw new Error(json.errors?.[0]?.message || `GraphQL → ${res.status}`);
   }
   return json.data.user;
-}
-
-// Clean README using the same logic as shape.mjs
-const window = new JSDOM('').window;
-const purify = DOMPurify(window);
-
-function cleanReadme(html, owner, repo) {
-  const baseUrl = `https://raw.githubusercontent.com/${owner}/${repo}/HEAD/`;
-  const doc = new JSDOM(html).window.document;
-  const isAbsolute = (url) => /^(https?:|data:|mailto:|#)/i.test(url);
-  const clean = (path) => path.replace(/^\.?\//, '');
-
-  doc.querySelectorAll('script, iframe, style, object, embed, form').forEach((el) => el.remove());
-  doc.querySelectorAll('*').forEach((el) => {
-    [...el.attributes].forEach((attr) => {
-      if (attr.name.startsWith('on')) el.removeAttribute(attr.name);
-    });
-  });
-  doc.querySelectorAll('img[src]').forEach((img) => {
-    const src = img.getAttribute('src');
-    if (!isAbsolute(src)) {
-      img.setAttribute('src', baseUrl + clean(src));
-    }
-    img.setAttribute('loading', 'lazy');
-  });
-  doc.querySelectorAll('a[href]').forEach((a) => {
-    const href = a.getAttribute('href');
-    if (href.startsWith('#')) return;
-    if (/^javascript:/i.test(href)) {
-      a.removeAttribute('href');
-      return;
-    }
-    if (!isAbsolute(href)) {
-      a.setAttribute('href', `https://github.com/${owner}/${repo}/blob/HEAD/${clean(href)}`);
-    }
-    a.setAttribute('target', '_blank');
-    a.setAttribute('rel', 'noopener noreferrer');
-  });
-
-  const cleanHtml = purify.sanitize(doc.body.innerHTML);
-  return cleanHtml;
 }
 
 // Fetch README as HTML from REST API and sanitize with cleanReadme

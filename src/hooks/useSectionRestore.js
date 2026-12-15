@@ -1,4 +1,5 @@
 import { useEffect, useRef, useCallback } from 'react';
+import { ScrollTrigger } from '../animations/gsap';
 
 const STORAGE_KEY = 'last-section';
 
@@ -86,6 +87,8 @@ export function useSectionRestore({ activeSection }) {
       window.scrollTo({ top: targetTop, behavior });
     };
 
+    let loadHandler = null;
+
     // Wait for layout to settle: window load + fonts ready + 2 rAF
     const waitForLayout = () => {
       return new Promise((resolve) => {
@@ -98,32 +101,15 @@ export function useSectionRestore({ activeSection }) {
         if (document.readyState === 'complete') {
           document.fonts.ready.then(onReady);
         } else {
-          window.addEventListener('load', () => {
+          loadHandler = () => {
             document.fonts.ready.then(onReady);
-          });
+          };
+          window.addEventListener('load', loadHandler);
         }
       });
     };
 
-    waitForLayout().then(() => {
-      scrollToTarget('instant');
-      // Refresh ScrollTrigger after initial scroll
-      if (typeof window.ScrollTrigger !== 'undefined') {
-        window.ScrollTrigger.refresh();
-      }
-
-      // Second scroll 500ms later in case async data changed heights
-      secondScrollTimeoutRef.current = setTimeout(() => {
-        if (!isScrollingRef.current) {
-          scrollToTarget('instant');
-          if (typeof window.ScrollTrigger !== 'undefined') {
-            window.ScrollTrigger.refresh();
-          }
-        }
-      }, 500);
-    });
-
-    // Cleanup: cancel second scroll if user interacts
+    // Cancel second scroll if user interacts after the first programmatic scroll
     const handleUserInteraction = () => {
       isScrollingRef.current = true;
       if (secondScrollTimeoutRef.current) {
@@ -132,19 +118,36 @@ export function useSectionRestore({ activeSection }) {
       }
     };
 
-    window.addEventListener('scroll', handleUserInteraction, { passive: true });
-    window.addEventListener('wheel', handleUserInteraction, { passive: true });
-    window.addEventListener('touchstart', handleUserInteraction, { passive: true });
-    window.addEventListener('keydown', handleUserInteraction, { passive: true });
+    waitForLayout().then(() => {
+      scrollToTarget('instant');
+      // Refresh ScrollTrigger after initial scroll
+      ScrollTrigger.refresh();
+
+      window.addEventListener('wheel', handleUserInteraction, { passive: true });
+      window.addEventListener('touchstart', handleUserInteraction, { passive: true });
+      window.addEventListener('keydown', handleUserInteraction, { passive: true });
+      window.addEventListener('pointerdown', handleUserInteraction, { passive: true });
+
+      // Second scroll 500ms later in case async data changed heights
+      secondScrollTimeoutRef.current = setTimeout(() => {
+        if (!isScrollingRef.current) {
+          scrollToTarget('instant');
+          ScrollTrigger.refresh();
+        }
+      }, 500);
+    });
 
     return () => {
       if (secondScrollTimeoutRef.current) {
         clearTimeout(secondScrollTimeoutRef.current);
       }
-      window.removeEventListener('scroll', handleUserInteraction);
+      if (loadHandler) {
+        window.removeEventListener('load', loadHandler);
+      }
       window.removeEventListener('wheel', handleUserInteraction);
       window.removeEventListener('touchstart', handleUserInteraction);
       window.removeEventListener('keydown', handleUserInteraction);
+      window.removeEventListener('pointerdown', handleUserInteraction);
     };
   }, []); // Run once on mount
 }

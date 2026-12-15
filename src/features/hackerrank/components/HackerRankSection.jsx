@@ -3,6 +3,7 @@ import { HackerRankContext } from '../HackerRankProvider';
 import { timeAgo, getStarIcons } from '../utils';
 import { useReveal } from '../../../hooks/useReveal';
 import { SITE } from '../../../data/site';
+import { isValidUrl } from '../../../utils/url';
 
 export default function HackerRankSection() {
   const { data, loading, error } = useContext(HackerRankContext);
@@ -29,7 +30,7 @@ export default function HackerRankSection() {
               </p>
               <h3 className="hr-name">@{data.profile.username}</h3>
               {data.profile.country && <p className="hr-country">{data.profile.country}</p>}
-              {data.profile.level && <p className="hr-level">Level {data.profile.level}</p>}
+              {data.profile.level > 0 && <p className="hr-level">Level {data.profile.level}</p>}
             </div>
           </div>
 
@@ -70,11 +71,18 @@ export default function HackerRankSection() {
               <ul className="hr-cert-list">
                 {data.certificates.map((cert) => (
                   <li key={cert.title} className="hr-cert-item">
-                    <a href={cert.url} target="_blank" rel="noopener noreferrer" className="hr-cert-link">
-                      <i className="fas fa-certificate"></i>
-                      <span>{cert.title}</span>
-                      <i className="fas fa-external-link-alt"></i>
-                    </a>
+                    {isValidUrl(cert.url) ? (
+                      <a href={cert.url} target="_blank" rel="noopener noreferrer" className="hr-cert-link">
+                        <i className="fas fa-certificate"></i>
+                        <span>{cert.title}</span>
+                        <i className="fas fa-external-link-alt"></i>
+                      </a>
+                    ) : (
+                      <span className="hr-cert-link">
+                        <i className="fas fa-certificate"></i>
+                        <span>{cert.title}</span>
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -86,16 +94,16 @@ export default function HackerRankSection() {
             <div className="hr-stats-section" data-reveal>
               <p className="hr-subtitle">Statistics</p>
               <div className="hr-stats-grid">
-                {data.stats.level && (
+                {data.stats.level > 0 && (
                   <Stat value={data.stats.level} label="Level" />
                 )}
                 {data.stats.country && (
                   <Stat value={data.stats.country} label="Country" isText={true} />
                 )}
-                {data.stats.totalProblemsSolved && (
+                {data.stats.totalProblemsSolved > 0 && (
                   <Stat value={data.stats.totalProblemsSolved} label="Problems Solved" />
                 )}
-                {data.stats.totalSubmissions && (
+                {data.stats.totalSubmissions > 0 && (
                   <Stat value={data.stats.totalSubmissions} label="Total Submissions" />
                 )}
               </div>
@@ -107,17 +115,20 @@ export default function HackerRankSection() {
             <div className="hr-tracks" data-reveal>
               <p className="hr-subtitle">Track Scores</p>
               <div className="hr-tracks-grid">
-                {Object.entries(data.stats.tracks).map(([slug, track]) => (
-                  <a key={slug} href={`https://www.hackerrank.com/domains/${slug}`} target="_blank" rel="noopener noreferrer" className="hr-track">
-                    <span className="hr-track-name">{slug.charAt(0).toUpperCase() + slug.slice(1)}</span>
-                    <div className="hr-track-meta">
-                      {track.score !== undefined && <span><i className="fas fa-medal"></i> {track.score}</span>}
-                      {track.rank && <span><i className="fas fa-ranking-star"></i> #{track.rank.toLocaleString()}</span>}
-                      {track.level && <span><i className="fas fa-layer-group"></i> Level {track.level}</span>}
-                      {track.solved && <span><i className="fas fa-check-circle"></i> {track.solved} solved</span>}
-                    </div>
-                  </a>
-                ))}
+                {Object.entries(data.stats.tracks).map(([slug, track]) => {
+                  const normalizedSlug = slug.replace(/_/g, '-');
+                  return (
+                    <a key={slug} href={`https://www.hackerrank.com/domains/${normalizedSlug}`} target="_blank" rel="noopener noreferrer" className="hr-track">
+                      <span className="hr-track-name">{track.name || normalizedSlug}</span>
+                      <div className="hr-track-meta">
+                        {track.score !== undefined && <span><i className="fas fa-medal"></i> {track.score}</span>}
+                        {track.rank > 0 && <span><i className="fas fa-ranking-star"></i> #{track.rank.toLocaleString()}</span>}
+                        {track.level > 0 && <span><i className="fas fa-layer-group"></i> Level {track.level}</span>}
+                        {track.solved > 0 && <span><i className="fas fa-check-circle"></i> {track.solved} solved</span>}
+                      </div>
+                    </a>
+                  );
+                })}
               </div>
             </div>
           )}
@@ -136,7 +147,9 @@ export default function HackerRankSection() {
 function Stat({ value, label, isText = false }) {
   return (
     <div className="hr-stat">
-      <span className="hr-stat-num">{isText ? value : value.toLocaleString()}</span>
+      <span className="hr-stat-num">
+        {isText ? value : typeof value === 'number' ? Number(value).toLocaleString() : value}
+      </span>
       <span className="hr-stat-label">{label}</span>
     </div>
   );

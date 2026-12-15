@@ -9,8 +9,6 @@ export default function HalftoneDivider() {
     <div
       className="halftone-divider"
       aria-hidden="true"
-      role="img"
-      aria-label="Decorative halftone pattern"
     >
       {/* 7 rows with increasing then decreasing dot sizes */}
       <div className="halftone-row" style={{ '--r': '0.04', '--o': '0.10' }} />
