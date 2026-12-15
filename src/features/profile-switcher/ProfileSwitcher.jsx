@@ -1,7 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
 import { useGithub } from '../github/GithubProvider';
-import { useHackerRank } from '../hackerrank/HackerRankProvider';
-import { useDockerHub } from '../dockerhub/DockerHubProvider';
 import GithubActivity from '../github/components/GithubActivity';
 import { HackerRankSection } from '../hackerrank/components';
 import { StackOverflowPanel } from '../stackoverflow/components';
@@ -15,8 +13,6 @@ export default function ProfileSwitcher() {
   const [activeTab, setActiveTab] = useState('github');
   const tabsRef = useRef(null);
   const github = useGithub();
-  const _hackerrank = useHackerRank();
-  const _dockerhub = useDockerHub();
 
   // Reveal for section heading and tabs
   const profilesRef = useReveal({ selector: '[data-reveal]', stagger: 0.06 });
@@ -64,6 +60,7 @@ export default function ProfileSwitcher() {
     }
     e.preventDefault();
     setActiveTab(tabs[newIndex]);
+    tabsRef.current?.querySelector(`[data-tab="${tabs[newIndex]}"]`)?.focus();
   };
 
   // Refresh ScrollTrigger when tab changes (panel content height changes)
