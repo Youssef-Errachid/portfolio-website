@@ -54,11 +54,7 @@ export default function ScrollProgress() {
     <div
       ref={barRef}
       className="scroll-progress"
-      role="progressbar"
-      aria-valuenow={0}
-      aria-valuemin={0}
-      aria-valuemax={100}
-      aria-label="Page scroll progress"
+      aria-hidden="true"
       style={{
         position: 'fixed',
         top: 0,

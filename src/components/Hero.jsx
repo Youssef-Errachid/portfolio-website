@@ -3,7 +3,7 @@ import { LastPush } from "../features/github/components";
 import { useReveal } from "../hooks/useReveal";
 import { useScrollHint } from "../hooks/useScrollHint";
 import { useGithub } from "../features/github/GithubProvider";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { scrollToSection } from "../utils/scroll";
 
 /**
@@ -14,6 +14,7 @@ export default function Hero() {
   const heroContentRef = useReveal({ selector: '[data-reveal]', stagger: 0.1 });
   const heroImageRef = useReveal({ selector: '[data-reveal]', stagger: 0 });
   const heroSectionRef = useRef(null);
+  const [imgFailed, setImgFailed] = useState(false);
   const { data: githubData } = useGithub();
 
   // Scroll hint animates the main container; needs Hero section ref for bounds
@@ -67,21 +68,18 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero-image-wrapper" ref={heroImageRef}>
-          <div className="hero-image-simple" data-reveal>
-            <img
-              src="/images/profile.png"
-              alt="Youssef Errachid"
-              className="hero-img-clean"
-              onError={(e) => {
-                if (e.target.dataset.fallback) return;
-                e.target.dataset.fallback = "1";
-                e.target.src =
-                  "https://images.unsplash.com/photo-1549692520-acc6669e2f0c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80";
-              }}
-            />
+        {!imgFailed && (
+          <div className="hero-image-wrapper" ref={heroImageRef}>
+            <div className="hero-image-simple" data-reveal>
+              <img
+                src="/images/profile.png"
+                alt="Youssef Errachid"
+                className="hero-img-clean"
+                onError={() => setImgFailed(true)}
+              />
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );
