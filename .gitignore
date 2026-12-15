@@ -12,10 +12,11 @@ dist
 dist-ssr
 *.local
 
-# Generated at build time by scripts/fetch-github.mjs
+# Generated at build time by scripts/fetch-all.mjs
 public/github-data.json
 public/hackerrank-data.json
 public/stackoverflow-data.json
+public/dockerhub-data.json
 
 # Editor directories and files
 .vscode/*
