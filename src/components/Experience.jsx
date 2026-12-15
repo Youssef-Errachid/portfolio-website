@@ -120,7 +120,7 @@ export default function Experience() {
   );
 
   return (
-    <section id="experience" ref={sectionRef}>
+    <section id="experience" tabIndex={-1} ref={sectionRef}>
       <h2 className="section-heading" ref={headingRef} data-reveal>My Journey</h2>
       <div className="timeline-modern" ref={timelineRef}>
         {experiences.map((exp, index) => (

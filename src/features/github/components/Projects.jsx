@@ -74,7 +74,7 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" ref={projectsRef}>
+    <section id="projects" tabIndex={-1} ref={projectsRef}>
       <h2 className="section-heading" data-reveal>Some Things I&apos;ve Built</h2>
 
       {/* Filter Tabs */}

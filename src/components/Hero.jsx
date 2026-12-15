@@ -1,9 +1,10 @@
-import { useTypewriter } from "../hooks/useTypewriter";
+import { useTypewriter, PHRASES } from "../hooks/useTypewriter";
 import { LastPush } from "../features/github/components";
 import { useReveal } from "../hooks/useReveal";
 import { useScrollHint } from "../hooks/useScrollHint";
 import { useGithub } from "../features/github/GithubProvider";
-import { useRef, useEffect, useState } from "react";
+import { useRef } from "react";
+import { scrollToSection } from "../utils/scroll";
 
 /**
  * Hero section with typewriter effect, profile image, and CTA buttons.
@@ -13,38 +14,20 @@ export default function Hero() {
   const heroContentRef = useReveal({ selector: '[data-reveal]', stagger: 0.1 });
   const heroImageRef = useReveal({ selector: '[data-reveal]', stagger: 0 });
   const heroSectionRef = useRef(null);
-  const [prefersReducedMotionState, setPrefersReducedMotionState] = useState(false);
   const { data: githubData } = useGithub();
 
   // Scroll hint animates the main container; needs Hero section ref for bounds
   useScrollHint({ heroRef: heroSectionRef });
 
-  // Track reduced motion preference
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setPrefersReducedMotionState(mq.matches);
-    const handler = (e) => setPrefersReducedMotionState(e.matches);
-    mq.addEventListener?.('change', handler);
-    return () => mq.removeEventListener?.('change', handler);
-  }, []);
-
-  const scrollToSection = (href) => {
-    const id = href.replace('#', '');
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: prefersReducedMotionState ? 'auto' : 'smooth' });
-      target.focus({ preventScroll: true });
-    }
-  };
-
   return (
-    <section id="hero" ref={heroSectionRef}>
+    <section id="hero" tabIndex={-1} ref={heroSectionRef}>
       <div className="container hero-grid">
         <div className="hero-content" ref={heroContentRef}>
           <p className="hero-eyebrow" data-reveal>Hi, my name is</p>
           <h1 className="hero-title" data-reveal>Youssef Errachid.</h1>
-          <h2 className="hero-subtitle" aria-live="polite" data-reveal>
-            <span id="typewriter">{typewriterText}</span>
+          <h2 className="hero-subtitle" data-reveal>
+            <span className="sr-only">{PHRASES.join(' ')}</span>
+            <span id="typewriter" aria-hidden="true">{typewriterText}</span>
             <span className="typewriter-caret" aria-hidden="true">|</span>
           </h2>
           <p className="hero-desc" data-reveal>
