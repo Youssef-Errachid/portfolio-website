@@ -501,7 +501,7 @@
     flex-direction: column;
     justify-content: flex-start;
     gap: 28px;
-    padding: 8px 20px 28px;
+    padding: 8px 20px calc(28px + env(safe-area-inset-bottom, 0px));
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--bg-primary);
@@ -552,7 +552,6 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-    flex: 1;
   }
   .mobile-menu__title {
     font-family: var(--font-mono);
@@ -615,11 +614,17 @@
   .mobile-menu__socials {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 12px;
-    margin-top: auto;
-    padding-top: 20px;
+    padding-top: 12px;
   }
   .mobile-menu__socials .social-circle { width: 44px; height: 44px; }
+
+  .mobile-menu__socials .social-circle:nth-child(1) { /* LinkedIn */ background: #0A66C2; color: #fff; }
+  .mobile-menu__socials .social-circle:nth-child(2) { /* GitHub */ background: #24292F; color: #fff; }
+  .mobile-menu__socials .social-circle:nth-child(3) { /* Docker Hub */ background: #0db7ed; color: #000; }
+  .mobile-menu__socials .social-circle:nth-child(4) { /* Discord */ background: #5865F2; color: #fff; }
+  .mobile-menu__socials .social-circle:nth-child(5) { /* WhatsApp */ background: #25D366; color: #fff; }
 }
 
 @media (max-width: 400px) {
