@@ -3,8 +3,11 @@ import { LastPush } from "../features/github/components";
 import { useReveal } from "../hooks/useReveal";
 import { useScrollHint } from "../hooks/useScrollHint";
 import { useGithub } from "../features/github/GithubProvider";
+import { CONTACT_INFO } from "../constants/contact";
 import { useRef, useState } from "react";
 import { scrollToSection } from "../utils/scroll";
+
+const TECH_CHIPS = ['Java', 'Spring Boot', 'React', 'Node.js', 'Python'];
 
 /**
  * Hero section with typewriter effect, profile image, and CTA buttons.
@@ -32,25 +35,41 @@ export default function Hero() {
             <span className="typewriter-caret" aria-hidden="true">|</span>
           </h2>
           <p className="hero-desc" data-reveal>
-            I&apos;m a self-driven Full-Stack Developer specializing in building
-            (and occasionally designing) exceptional digital experiences.
-            Currently a Software Developer Intern at SNRT in Rabat, building an
-            AI-powered (RAG) search system over documents and audio.
+            <span className="hero-desc--full">
+              I&apos;m a self-driven Full-Stack Developer specializing in building
+              (and occasionally designing) exceptional digital experiences.
+              Currently a Software Developer Intern at SNRT in Rabat, building an
+              AI-powered (RAG) search system over documents and audio.
+            </span>
+            <span className="hero-desc--short">
+              Full-Stack Developer, currently an intern at{' '}
+              <span className="hero-highlight">SNRT</span> in Rabat building an
+              AI-powered (<span className="hero-highlight">RAG</span>) search
+              system over documents and audio.
+            </span>
           </p>
+
+          <div className="hero-tech" data-reveal aria-label="Core technologies">
+            {TECH_CHIPS.map((tech) => (
+              <span key={tech} className="skill-tag">{tech}</span>
+            ))}
+          </div>
+
           <div className="hero-cta" data-reveal>
             <a
               href="#projects"
-              className="btn"
+              className="btn hero-cta__work"
               onClick={(e) => {
                 e.preventDefault();
                 scrollToSection('#projects');
               }}
             >
-              Check out my work!
+              <span className="hero-cta__label-desktop">Check out my work!</span>
+              <span className="hero-cta__label-mobile">View work</span>
             </a>
             <a
               href="#contact"
-              className="btn btn-fill"
+              className="btn btn-fill hero-cta__contact"
               onClick={(e) => {
                 e.preventDefault();
                 scrollToSection('#contact');
@@ -62,10 +81,57 @@ export default function Hero() {
                 aria-hidden="true"
               ></i>
             </a>
+            <a
+              href="/files/Youssef-Errachid-CV.pdf"
+              className="btn hero-cta__cv"
+              download
+            >
+              <i className="fas fa-download" aria-hidden="true"></i>
+              Download CV
+            </a>
           </div>
-          <div data-reveal>
+
+          <div className="hero-socials" data-reveal aria-label="Social links">
+            <a
+              href={CONTACT_INFO.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero-social-btn"
+              aria-label="GitHub profile"
+            >
+              <i className="fab fa-github" aria-hidden="true"></i>
+            </a>
+            <a
+              href={CONTACT_INFO.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero-social-btn"
+              aria-label="LinkedIn profile"
+            >
+              <i className="fab fa-linkedin-in" aria-hidden="true"></i>
+            </a>
+            <a
+              href={`mailto:${CONTACT_INFO.email}`}
+              className="hero-social-btn"
+              aria-label={`Send email to ${CONTACT_INFO.email}`}
+            >
+              <i className="fas fa-envelope" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div className="hero-last-push" data-reveal>
             <LastPush data={githubData} />
           </div>
+
+          <button
+            type="button"
+            className="hero-scroll-hint"
+            data-reveal
+            onClick={() => scrollToSection('#about')}
+            aria-label="Scroll to About section"
+          >
+            <i className="fas fa-chevron-down" aria-hidden="true"></i>
+          </button>
         </div>
 
         {!imgFailed && (
@@ -77,6 +143,10 @@ export default function Hero() {
                 className="hero-img-clean"
                 onError={() => setImgFailed(true)}
               />
+            </div>
+            <div className="hero-status" data-reveal>
+              <span className="hero-status__dot" aria-hidden="true" />
+              <span>Open to work</span>
             </div>
           </div>
         )}
