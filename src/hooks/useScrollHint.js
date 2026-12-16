@@ -29,14 +29,15 @@ export function useScrollHint({ heroRef }) {
     if (mainElRef.current) return mainElRef.current;
     const hero = heroRef?.current;
     if (!hero) return null;
-    // Walk up to find main.container
-    let el = hero.parentElement;
+    // The .container.hero-grid is a child of the hero section, not an ancestor.
+    // Walk down to find it.
+    let el = hero.firstElementChild;
     while (el) {
-      if (el.tagName === 'MAIN' && el.classList.contains('container')) {
+      if (el.classList.contains('container')) {
         mainElRef.current = el;
         return el;
       }
-      el = el.parentElement;
+      el = el.nextElementSibling;
     }
     return null;
   };
