@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useGSAP } from '../../../animations/gsap';
 import { gsap, prefersReducedMotion } from '../../../animations/gsap';
@@ -17,7 +17,13 @@ export default function DeveloperModal({ developer, onClose }) {
   const backdropRef = useRef(null);
   const closeBtnRef = useRef(null);
   const previousActiveElement = useRef(null);
-  const [mounted, setMounted] = useState(false);
+  const onCloseRef = useRef(onClose);
+
+  // Keep the latest onClose in a ref so mount-only effects can call it
+  // without depending on the callback identity.
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   // Validate URLs once
   const validPortfolioUrl = isValidUrl(developer?.portfolioUrl);
@@ -31,40 +37,49 @@ export default function DeveloperModal({ developer, onClose }) {
     }
   }, [developer?.id, developer?.name, validPortfolioUrl]);
 
-  // GSAP animation for modal open/close
+  // GSAP open animation — the single animation system for the modal
+  // (CSS keyframes removed). fromTo with explicit end values is idempotent,
+  // so a StrictMode double-run can't leave the modal at an intermediate state.
   useGSAP(
     () => {
-      if (!dialogRef.current || !backdropRef.current || !mounted) return;
+      if (!dialogRef.current || !backdropRef.current) return;
       const dialog = dialogRef.current;
       const backdrop = backdropRef.current;
 
       if (prefersReducedMotion()) {
         gsap.set(backdrop, { opacity: 1 });
-        gsap.set(dialog, { scale: 1, opacity: 1 });
+        gsap.set(dialog, { opacity: 1, scale: 1 });
         return;
       }
 
       const tl = gsap.timeline();
-      tl.from(backdrop, { opacity: 0, duration: 0.2, ease: 'power2.out' })
-        .from(dialog, { scale: 0.95, opacity: 0, duration: 0.25, ease: 'power2.out' }, '-=0.15');
+      tl.fromTo(
+        backdrop,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.2, ease: 'power2.out' }
+      ).fromTo(
+        dialog,
+        { opacity: 0, scale: 0.95 },
+        { opacity: 1, scale: 1, duration: 0.25, ease: 'power2.out' },
+        '-=0.15'
+      );
 
       return () => {
         tl.kill();
       };
     },
-    { scope: dialogRef, dependencies: [mounted] }
+    { scope: dialogRef }
   );
 
-  // Focus management, scroll lock, Escape key
+  // Focus management, scroll lock, Escape key — runs once on mount.
+  // onClose is read through a ref so parent re-renders never re-run this effect.
   useEffect(() => {
-    if (!mounted) return;
-
     previousActiveElement.current = document.activeElement;
 
     const onKey = (e) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        onClose();
+        onCloseRef.current();
       }
       // Focus trap: Tab/Shift+Tab within modal
       if (e.key === 'Tab') {
@@ -85,26 +100,36 @@ export default function DeveloperModal({ developer, onClose }) {
     };
 
     document.addEventListener('keydown', onKey);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
 
-    // Focus close button initially
-    setTimeout(() => closeBtnRef.current?.focus(), 50);
+    // Lock scroll and compensate for the scrollbar width so the page
+    // behind the modal doesn't shift (which would trigger IntersectionObserver
+    // and re-render the app).
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    const prevOverflow = document.body.style.overflow;
+    const prevPaddingRight = document.body.style.paddingRight;
+    document.body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) {
+      const computedPadding = parseFloat(window.getComputedStyle(document.body).paddingRight) || 0;
+      document.body.style.paddingRight = `${computedPadding + scrollbarWidth}px`;
+    }
+
+    // Focus close button initially (without scrolling the page)
+    const focusTimer = setTimeout(
+      () => closeBtnRef.current?.focus({ preventScroll: true }),
+      50
+    );
 
     return () => {
+      clearTimeout(focusTimer);
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = prevOverflow;
-      // Return focus to the trigger button
-      previousActiveElement.current?.focus?.();
+      document.body.style.paddingRight = prevPaddingRight;
+      // Return focus to the trigger button without scrolling
+      previousActiveElement.current?.focus?.({ preventScroll: true });
     };
-  }, [mounted, onClose]);
-
-  // Render after mount to allow animation
-  useEffect(() => {
-    setMounted(true);
   }, []);
 
-  if (!mounted || !developer) return null;
+  if (!developer) return null;
 
   const details = developer.details || {};
   const firstName = getFirstName(developer.name);

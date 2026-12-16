@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import networkData from '../../../data/network.manual.json';
 import SectionErrorBoundary from '../../../components/SectionErrorBoundary';
 import { useReveal } from '../../../hooks/useReveal';
@@ -76,9 +76,11 @@ export default function NetworkSection() {
     }
   };
 
-  const handleCloseModal = () => {
+  // Stable identity so the modal's focus/scroll-lock effect doesn't re-run
+  // every time App re-renders (e.g. on activeSection changes while scrolling).
+  const handleCloseModal = useCallback(() => {
     setOpenModal(null);
-  };
+  }, []);
 
   return (
     <SectionErrorBoundary fallback={<section id="network" className="error-fallback" tabIndex={-1} style={{ padding: '40px 20px', textAlign: 'center' }}><p style={{ color: 'var(--text-dark)', fontFamily: 'var(--font-mono)', fontSize: '14px' }}>Unable to load Developer Network section.</p></section>}>
