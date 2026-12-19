@@ -24,11 +24,11 @@ export default class SectionErrorBoundary extends React.Component {
       if (fallback) return fallback;
       return (
         <section className="error-fallback" style={{ padding: '40px 20px', textAlign: 'center' }}>
-          <p style={{ color: 'var(--text-dark)', fontFamily: 'var(--font-mono)', fontSize: '14px' }}>
+          <p style={{ color: 'var(--text-dark)', fontFamily: 'var(--font-mono)', fontSize: 'var(--fs-sm)' }}>
             Unable to load this section.
           </p>
           {import.meta.env.DEV && this.state.error && (
-            <pre style={{ marginTop: '16px', color: '#ff5555', fontSize: '12px', textAlign: 'left', overflow: 'auto' }}>
+            <pre style={{ marginTop: '16px', color: '#ff5555', fontSize: 'var(--fs-xs)', textAlign: 'left', overflow: 'auto' }}>
               {this.state.error.toString()}
             </pre>
           )}

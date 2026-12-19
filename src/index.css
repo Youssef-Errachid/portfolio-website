@@ -17,6 +17,25 @@
   --font-main: "Inter", sans-serif;
   --font-mono: "Fira Code", monospace;
 
+  /* Fluid type scale — tuned for a 1280px → 1920px desktop range.
+     html stays at 100% so the user's browser font size is respected. */
+  --fs-2xs: clamp(0.5rem, 0.45rem + 0.1vw, 0.5625rem);
+  --fs-xs: clamp(0.75rem, 0.6rem + 0.2vw, 0.875rem);
+  --fs-sm: clamp(0.875rem, 0.75rem + 0.25vw, 1rem);
+  --fs-base: clamp(1rem, 0.85rem + 0.3vw, 1.125rem);
+  --fs-lg: clamp(1.125rem, 0.9rem + 0.45vw, 1.375rem);
+  --fs-xl: clamp(1.5rem, 1.1rem + 0.9vw, 2rem);
+  --fs-h1: clamp(2rem, 1.4rem + 1.6vw, 3.25rem);
+  --fs-h2: clamp(1.75rem, 1.2rem + 1.2vw, 2.5rem);
+  --fs-hero: clamp(2.75rem, 1.5rem + 3.6vw, 5.5rem);
+
+  /* Fluid layout — containers grow with the viewport on wide screens
+     while keeping the existing mobile/tablet widths untouched.
+     min(92vw, ...) prevents the container from exceeding the viewport. */
+  --space-section: clamp(80px, 4vw + 40px, 140px);
+  --container: min(92vw, clamp(1000px, 62vw + 200px, 1400px));
+  --container-narrow: min(92vw, clamp(900px, 45vw + 300px, 1100px));
+
   /* Transitions */
   --transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
 
@@ -105,15 +124,15 @@ ul {
 
 /* Layout */
 .container {
-  max-width: 1200px;
+  max-width: var(--container);
   margin: 0 auto;
   padding: 0 24px;
   counter-reset: section;
 }
 
 section {
-  padding: 100px 0;
-  max-width: 1000px;
+  padding: var(--space-section) 0;
+  max-width: var(--container);
   margin: 0 auto;
 }
 section[tabindex="-1"]:focus {
@@ -142,7 +161,7 @@ section[tabindex="-1"]:focus {
   position: relative;
   margin: 10px 0 40px;
   width: 100%;
-  font-size: clamp(26px, 5vw, 32px);
+  font-size: var(--fs-h2);
   white-space: nowrap;
   color: var(--text-light);
   font-weight: 700;
@@ -151,7 +170,7 @@ section[tabindex="-1"]:focus {
   content: "0" counter(section) ". ";
   counter-increment: section;
   font-family: var(--font-mono);
-  font-size: clamp(16px, 3vw, 20px);
+  font-size: var(--fs-lg);
   color: var(--accent);
   margin-right: 10px;
   font-weight: 400;
@@ -160,14 +179,25 @@ section[tabindex="-1"]:focus {
   content: "";
   display: block;
   height: 1px;
-  width: 300px;
+  min-width: 200px;
+  flex: 1;
   background-color: var(--bg-tertiary);
   margin-left: 20px;
 }
 
+/* Preserve the existing tablet/phone heading scale below desktop */
+@media (max-width: 1023px) {
+  .section-heading {
+    font-size: clamp(26px, 5vw, 32px);
+  }
+  .section-heading::before {
+    font-size: clamp(16px, 3vw, 20px);
+  }
+}
+
 .section-subtitle {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: var(--fs-sm);
   color: var(--text-dark);
   margin-bottom: 40px;
   letter-spacing: 0.05em;
@@ -181,7 +211,7 @@ section[tabindex="-1"]:focus {
   border-radius: 4px;
   padding: 1rem 1.75rem;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: var(--fs-sm);
   line-height: 1;
   text-decoration: none;
   transition: var(--transition);
@@ -275,7 +305,7 @@ section[tabindex="-1"]:focus {
   background: var(--bg-secondary);
   border: 1px solid rgba(255, 255, 255, 0.05);
   color: var(--text-dark);
-  font-size: 18px;
+  font-size: var(--fs-lg);
   transition: var(--transition);
 }
 
@@ -314,7 +344,7 @@ section[tabindex="-1"]:focus {
 .email-rail a {
   pointer-events: auto;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--fs-xs);
   letter-spacing: 0.1em;
   writing-mode: vertical-rl;
   text-orientation: mixed;
@@ -360,7 +390,7 @@ section[tabindex="-1"]:focus {
 .hero-grid {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
-  column-gap: 64px;
+  column-gap: clamp(32px, 4vw, 72px);
   row-gap: 0;
   align-items: center;
   width: 100%;
@@ -384,7 +414,7 @@ section[tabindex="-1"]:focus {
 /* Hero Typography */
 .hero-eyebrow {
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: var(--fs-base);
   font-weight: 500;
   color: var(--accent);
   margin-bottom: 12px;
@@ -393,7 +423,7 @@ section[tabindex="-1"]:focus {
 }
 
 .hero-title {
-  font-size: clamp(40px, 6vw, 72px);
+  font-size: var(--fs-hero);
   font-weight: 700;
   line-height: 1.1;
   color: var(--text-light);
@@ -401,7 +431,7 @@ section[tabindex="-1"]:focus {
 }
 
 .hero-subtitle {
-  font-size: clamp(24px, 3.5vw, 40px);
+  font-size: var(--fs-h2);
   font-weight: 400;
   line-height: 1.2;
   color: var(--text-dark);
@@ -420,7 +450,7 @@ section[tabindex="-1"]:focus {
 }
 
 .hero-desc {
-  font-size: 18px;
+  font-size: var(--fs-base);
   line-height: 1.7;
   color: var(--text-light);
   max-width: 540px;
@@ -461,7 +491,7 @@ section[tabindex="-1"]:focus {
   align-items: center;
   gap: 8px;
   padding: 14px 28px;
-  font-size: 14px;
+  font-size: var(--fs-sm);
   height: auto;
 }
 
@@ -477,8 +507,8 @@ section[tabindex="-1"]:focus {
 /* Hero Image */
 .hero-image-simple {
   position: relative;
-  width: 100%;
-  max-width: 420px;
+  width: clamp(300px, 22vw, 440px);
+  max-width: 100%;
   aspect-ratio: 1;
   border-radius: 18px;
   overflow: hidden;
@@ -534,7 +564,7 @@ section[tabindex="-1"]:focus {
   background: var(--bg-secondary);
   border: 1px solid rgba(100, 255, 218, 0.2);
   color: var(--text-dark);
-  font-size: 16px;
+  font-size: var(--fs-base);
   transition: var(--transition);
 }
 
@@ -772,6 +802,17 @@ section[tabindex="-1"]:focus {
   }
 }
 
+/* Keep the original tablet/phone hero type scale untouched */
+@media (max-width: 1023px) and (min-width: 481px) {
+  .hero-title {
+    font-size: clamp(40px, 6vw, 72px);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(24px, 3.5vw, 40px);
+  }
+}
+
 @media (max-width: 600px) {
   .hero-cta .hero-cta__cv {
     display: inline-flex;
@@ -817,7 +858,7 @@ section[tabindex="-1"]:focus {
 }
 .about-text p {
   margin-bottom: 15px;
-  font-size: 16px;
+  font-size: var(--fs-base);
   color: var(--text-dark);
 }
 .about-stats {
@@ -842,20 +883,20 @@ section[tabindex="-1"]:focus {
   box-shadow: 0 15px 40px rgba(100, 255, 218, 0.1);
 }
 .stat-num {
-  font-size: 2rem;
+  font-size: var(--fs-xl);
   font-weight: 700;
   color: var(--accent);
   font-family: var(--font-mono);
 }
 .stat-text {
-  font-size: 14px;
+  font-size: var(--fs-sm);
   color: var(--text-light);
 }
 
 /* Experience Timeline - Modern */
 .timeline-modern {
   position: relative;
-  max-width: 800px;
+  max-width: var(--container-narrow);
   margin: 0 auto;
   --line-height: 0%;
 }
@@ -910,7 +951,7 @@ section[tabindex="-1"]:focus {
   align-items: center;
   justify-content: center;
   color: var(--accent);
-  font-size: 20px;
+  font-size: var(--fs-lg);
   box-shadow: 
     0 0 0 4px var(--bg-primary),
     0 8px 24px rgba(100, 255, 218, 0.15);
@@ -942,7 +983,7 @@ section[tabindex="-1"]:focus {
 
 .current-badge {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -1007,7 +1048,7 @@ section[tabindex="-1"]:focus {
 
 .timeline-date {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: var(--accent);
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -1016,7 +1057,7 @@ section[tabindex="-1"]:focus {
 }
 
 .timeline-title {
-  font-size: 22px;
+  font-size: var(--fs-lg);
   color: var(--text-light);
   font-weight: 700;
   margin-bottom: 6px;
@@ -1024,14 +1065,14 @@ section[tabindex="-1"]:focus {
 }
 
 .timeline-org {
-  font-size: 15px;
+  font-size: var(--fs-sm);
   color: var(--text-dark);
   font-style: italic;
   line-height: 1.5;
 }
 
 .timeline-desc {
-  font-size: 15px;
+  font-size: var(--fs-sm);
   color: var(--text-muted);
   line-height: 1.7;
   margin-bottom: 18px;
@@ -1045,7 +1086,7 @@ section[tabindex="-1"]:focus {
 
 .timeline-tag {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--fs-xs);
   font-weight: 500;
   color: var(--text-muted);
   background: rgba(100, 255, 218, 0.08);
@@ -1116,7 +1157,7 @@ section[tabindex="-1"]:focus {
 /* Skills */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
   gap: 20px;
 }
 .skill-card {
@@ -1152,13 +1193,13 @@ section[tabindex="-1"]:focus {
   width: 100%;
 }
 .skill-icon {
-  font-size: 40px;
+  font-size: var(--fs-xl);
   color: var(--accent);
   margin-bottom: 20px;
 }
 .skill-card h3 {
   margin-bottom: 15px;
-  font-size: 18px;
+  font-size: var(--fs-lg);
 }
 .skill-list {
   display: flex;
@@ -1168,7 +1209,7 @@ section[tabindex="-1"]:focus {
 }
 .skill-tag {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: var(--text-light);
   background: var(--bg-primary);
   padding: 5px 10px;
@@ -1193,7 +1234,7 @@ section[tabindex="-1"]:focus {
   border: none;
   color: var(--text-dark);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   cursor: pointer;
   transition: var(--transition);
   padding: 8px 20px;
@@ -1213,7 +1254,7 @@ section[tabindex="-1"]:focus {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 30px;
 }
 .project {
@@ -1276,7 +1317,7 @@ section[tabindex="-1"]:focus {
 }
 .folder-icon {
   color: var(--accent);
-  font-size: 24px;
+  font-size: var(--fs-xl);
 }
 .project-links {
   display: flex;
@@ -1284,18 +1325,18 @@ section[tabindex="-1"]:focus {
 }
 .project-links a {
   color: var(--text-light);
-  font-size: 20px;
+  font-size: var(--fs-lg);
 }
 .project-links a:hover {
   color: var(--accent);
 }
 
 .project-title {
-  font-size: 20px;
+  font-size: var(--fs-lg);
   margin-bottom: 10px;
 }
 .project-desc {
-  font-size: 14px;
+  font-size: var(--fs-sm);
   color: var(--text-dark);
   margin-bottom: 20px;
   flex-grow: 1;
@@ -1305,7 +1346,7 @@ section[tabindex="-1"]:focus {
   flex-wrap: wrap;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: var(--text-dark);
 }
 
@@ -1320,7 +1361,7 @@ section[tabindex="-1"]:focus {
   border: none;
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   cursor: pointer;
   padding: 5px 0;
   margin-bottom: 15px;
@@ -1347,14 +1388,14 @@ section[tabindex="-1"]:focus {
 }
 .projects-cta p {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: var(--fs-sm);
   color: var(--text-dark);
   margin-bottom: 20px;
   letter-spacing: 0.05em;
 }
 .projects-cta .btn {
   padding: 1rem 2rem;
-  font-size: 14px;
+  font-size: var(--fs-sm);
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -1362,7 +1403,7 @@ section[tabindex="-1"]:focus {
 
 /* Contact */
 #contact {
-  max-width: 1100px;
+  max-width: var(--container);
   margin: 0 auto;
 }
 
@@ -1374,14 +1415,14 @@ section[tabindex="-1"]:focus {
 .contact-label {
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: clamp(14px, 2vw, 16px);
+  font-size: var(--fs-sm);
   font-weight: 500;
   margin-bottom: 12px;
   letter-spacing: 0.05em;
 }
 
 .contact-title {
-  font-size: clamp(36px, 4.5vw, 52px);
+  font-size: var(--fs-h1);
   font-weight: 700;
   color: var(--white);
   line-height: 1.1;
@@ -1390,7 +1431,7 @@ section[tabindex="-1"]:focus {
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
-  gap: 64px;
+  gap: clamp(32px, 4vw, 64px);
   align-items: start;
 }
 
@@ -1417,7 +1458,7 @@ section[tabindex="-1"]:focus {
   gap: 12px;
   color: var(--accent);
   font-weight: 700;
-  font-size: clamp(18px, 2.5vw, 22px);
+  font-size: var(--fs-lg);
   font-family: var(--font-main);
   margin: 0;
 }
@@ -1429,7 +1470,7 @@ section[tabindex="-1"]:focus {
 
 .contact-info-text {
   color: var(--text-dark);
-  font-size: 16px;
+  font-size: var(--fs-base);
   line-height: 1.7;
   margin: 0;
 }
@@ -1437,7 +1478,7 @@ section[tabindex="-1"]:focus {
 .contact-info-note {
   color: var(--text-light);
   font-weight: 700;
-  font-size: 15px;
+  font-size: var(--fs-sm);
   line-height: 1.6;
   margin: 0;
 }
@@ -1460,7 +1501,7 @@ section[tabindex="-1"]:focus {
 
 .contact-list-item i {
   color: var(--accent);
-  font-size: 20px;
+  font-size: var(--fs-lg);
   width: 20px;
   text-align: center;
   flex-shrink: 0;
@@ -1469,7 +1510,7 @@ section[tabindex="-1"]:focus {
 
 .contact-list-text {
   color: var(--text-dark);
-  font-size: 15px;
+  font-size: var(--fs-sm);
   line-height: 1.6;
   word-break: break-word;
 }
@@ -1497,7 +1538,7 @@ section[tabindex="-1"]:focus {
 .contact-availability li {
   color: var(--accent);
   font-weight: 600;
-  font-size: 15px;
+  font-size: var(--fs-sm);
   line-height: 1.6;
 }
 
@@ -1533,7 +1574,7 @@ section[tabindex="-1"]:focus {
 
 .form-label {
   color: var(--text-light);
-  font-size: 14px;
+  font-size: var(--fs-sm);
   font-weight: 400;
   margin: 0;
 }
@@ -1545,7 +1586,7 @@ section[tabindex="-1"]:focus {
   padding: 11px 14px;
   color: var(--text-light);
   font-family: var(--font-main);
-  font-size: 15px;
+  font-size: var(--fs-sm);
   line-height: 1.5;
   outline: none;
   transition: var(--transition);
@@ -1572,7 +1613,7 @@ section[tabindex="-1"]:focus {
 .submit-btn {
   border-radius: 999px;
   padding: 1rem 2.5rem;
-  font-size: 15px;
+  font-size: var(--fs-sm);
   font-family: var(--font-mono);
   font-weight: 500;
   align-self: flex-start;
@@ -1588,7 +1629,7 @@ section[tabindex="-1"]:focus {
 .form-status {
   margin-top: 20px;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: var(--fs-sm);
   text-align: center;
   min-height: 20px;
   opacity: 0;
@@ -1603,6 +1644,21 @@ section[tabindex="-1"]:focus {
 .form-status.error {
   color: #ff5555;
   opacity: 1;
+}
+
+/* Keep the original tablet/phone contact type scale */
+@media (max-width: 1023px) and (min-width: 481px) {
+  .contact-label {
+    font-size: clamp(14px, 2vw, 16px);
+  }
+
+  .contact-title {
+    font-size: clamp(36px, 4.5vw, 52px);
+  }
+
+  .contact-info-heading {
+    font-size: clamp(18px, 2.5vw, 22px);
+  }
 }
 
 /* Responsive */
@@ -1668,7 +1724,7 @@ footer {
   text-align: center;
   padding: 20px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--fs-xs);
   color: var(--text-dark);
 }
 footer a {
@@ -1693,7 +1749,7 @@ footer a:hover {
   background: var(--bg-secondary);
   border: 1px solid rgba(255, 255, 255, 0.05);
   color: var(--text-dark);
-  font-size: 18px;
+  font-size: var(--fs-base);
   transition: var(--transition);
 }
 .footer-socials a:hover {

@@ -87,7 +87,7 @@
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
-  font-size: 20px;
+  font-size: var(--fs-lg);
   font-weight: 600;
   color: var(--accent);
   line-height: 1;
@@ -99,7 +99,7 @@
 }
 
 .dm-name {
-  font-size: 20px;
+  font-size: var(--fs-lg);
   font-weight: 600;
   color: var(--text-light);
   margin: 0 0 2px;
@@ -108,7 +108,7 @@
 
 .dm-role {
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: var(--fs-xs);
   color: var(--text-dark);
   margin: 0 0 8px;
 }
@@ -125,11 +125,11 @@
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: var(--accent);
 }
 .dm-availability i {
-  font-size: 6px;
+  font-size: var(--fs-2xs);
   color: var(--accent);
 }
 
@@ -138,7 +138,7 @@
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: var(--accent);
   background: var(--accent-tint);
   border: 1px solid rgba(100, 255, 218, 0.2);
@@ -146,7 +146,7 @@
   border-radius: 999px;
 }
 .dm-badge i {
-  font-size: 10px;
+  font-size: var(--fs-2xs);
 }
 
 /* Body — scrollable, fills remaining space */
@@ -172,7 +172,7 @@
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--accent);
   letter-spacing: 0.1em;
@@ -191,7 +191,7 @@
 }
 
 .dm-text {
-  font-size: 14px;
+  font-size: var(--fs-sm);
   line-height: 1.6;
   color: var(--text-dark);
   margin: 0;
@@ -222,7 +222,7 @@
 }
 
 .dm-focus-title {
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--text-light);
   margin: 0 0 4px;
@@ -230,7 +230,7 @@
 }
 
 .dm-focus-text {
-  font-size: 13px;
+  font-size: var(--fs-sm);
   line-height: 1.45;
   color: var(--text-dark);
   margin: 0;
@@ -250,7 +250,7 @@
 }
 
 .dm-skill-group-title {
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--text-light);
   margin: 0 0 6px;
@@ -264,7 +264,7 @@
 
 .dm-skill-chips .skill-tag,
 .dm-project-stack .skill-tag {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   padding: 3px 7px;
 }
 
@@ -302,7 +302,7 @@
 }
 
 .dm-project-name {
-  font-size: 14.5px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--text-light);
   margin: 0;
@@ -311,7 +311,7 @@
 
 .dm-status {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   padding: 2px 7px;
   border-radius: 999px;
@@ -335,7 +335,7 @@
 }
 
 .dm-project-desc {
-  font-size: 13px;
+  font-size: var(--fs-sm);
   line-height: 1.45;
   color: var(--text-dark);
   margin: 0 0 8px;
@@ -377,7 +377,7 @@
 
 .dm-journey-period {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
   color: var(--accent);
   margin-bottom: 2px;
 }
@@ -390,7 +390,7 @@
 }
 
 .dm-journey-title {
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--text-light);
   margin: 0 0 2px;
@@ -398,13 +398,13 @@
 
 .dm-journey-place {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
   color: var(--text-dark);
   margin: 0 0 2px;
 }
 
 .dm-journey-note {
-  font-size: 13px;
+  font-size: var(--fs-sm);
   line-height: 1.45;
   color: var(--text-dark);
   margin: 0;
@@ -423,7 +423,7 @@
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   color: var(--text-dark);
   line-height: 1.45;
 }
@@ -457,7 +457,7 @@
 
 .dm-coming-soon {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: var(--text-dark);
   text-align: center;
   padding: 10px 16px;
@@ -487,7 +487,7 @@
   background: var(--bg-primary);
   border: 1px solid rgba(255, 255, 255, 0.05);
   color: var(--text-dark);
-  font-size: 16px;
+  font-size: var(--fs-base);
   transition: var(--transition);
 }
 .dm-social-btn:hover {

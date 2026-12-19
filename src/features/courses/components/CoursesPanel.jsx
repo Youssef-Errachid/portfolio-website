@@ -40,7 +40,7 @@ export default function CoursesPanel() {
         {totalCourses > 0 && (
           <p className="courses-panel-header" style={{
             fontFamily: 'var(--font-mono)',
-            fontSize: '13px',
+            fontSize: 'var(--fs-sm)',
             color: 'var(--accent)',
             marginBottom: '20px',
             letterSpacing: '0.05em',
@@ -60,7 +60,7 @@ export default function CoursesPanel() {
               return (
                 <article key={groupIndex} className="course-group" style={{ marginBottom: '24px' }}>
                   <h4 className="course-group-topic" style={{
-                    fontSize: '16px',
+                    fontSize: 'var(--fs-base)',
                     fontWeight: 600,
                     color: 'var(--text-light)',
                     marginBottom: '10px',
@@ -79,7 +79,7 @@ export default function CoursesPanel() {
                     {courses.map((course, courseIndex) => (
                       <li key={courseIndex} className="course-chip" style={{
                         fontFamily: 'var(--font-mono)',
-                        fontSize: '12px',
+                        fontSize: 'var(--fs-xs)',
                         color: 'var(--text-light)',
                         background: 'var(--bg-primary)',
                         border: '1px solid rgba(255, 255, 255, 0.05)',
@@ -102,7 +102,7 @@ export default function CoursesPanel() {
           <div className="courses-learning" style={{ marginTop: '28px', paddingTop: '20px', borderTop: '1px solid var(--bg-tertiary)' }} data-reveal>
             <h4 className="course-subtitle" style={{
               fontFamily: 'var(--font-mono)',
-              fontSize: '12px',
+              fontSize: 'var(--fs-xs)',
               color: 'var(--accent)',
               marginBottom: '10px',
               letterSpacing: '0.05em',
@@ -121,7 +121,7 @@ export default function CoursesPanel() {
                   className="learning-chip"
                   style={{
                     fontFamily: 'var(--font-mono)',
-                    fontSize: '11px',
+                    fontSize: 'var(--fs-xs)',
                     color: 'var(--accent)',
                     background: 'var(--accent-tint)',
                     border: '1px solid rgba(100, 255, 218, 0.2)',
@@ -142,7 +142,7 @@ export default function CoursesPanel() {
           <div className="courses-certificates" style={{ marginTop: '28px', paddingTop: '20px', borderTop: '1px solid var(--bg-tertiary)' }} data-reveal>
             <h4 className="course-subtitle" style={{
               fontFamily: 'var(--font-mono)',
-              fontSize: '12px',
+              fontSize: 'var(--fs-xs)',
               color: 'var(--accent)',
               marginBottom: '10px',
               letterSpacing: '0.05em',
@@ -207,7 +207,7 @@ export default function CoursesPanel() {
               target="_blank"
               rel="noopener noreferrer"
               className="btn"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '0.875rem 1.5rem', fontSize: '13px' }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '0.875rem 1.5rem', fontSize: 'var(--fs-sm)' }}
             >
               <i className="fas fa-external-link-alt" aria-hidden="true" />
               <span>View platform</span>
@@ -220,7 +220,7 @@ export default function CoursesPanel() {
           <p className="courses-updated" style={{
             marginTop: '20px',
             fontFamily: 'var(--font-mono)',
-            fontSize: '12px',
+            fontSize: 'var(--fs-xs)',
             color: 'var(--text-dark)',
             textAlign: 'center',
           }} data-reveal>

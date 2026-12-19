@@ -45,7 +45,7 @@
   gap: 8px;
   padding: 10px 20px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   font-weight: 500;
   color: var(--text-dark);
   background: var(--bg-tertiary);
@@ -71,7 +71,7 @@
 }
 
 .profile-switcher-tab i {
-  font-size: 14px;
+  font-size: var(--fs-xs);
 }
 
 .profile-switcher-tab:focus-visible {

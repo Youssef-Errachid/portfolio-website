@@ -60,7 +60,7 @@
 .site-footer__logo-bracket,
 .site-footer__logo-slash {
   font-family: var(--font-mono);
-  font-size: 22px;
+  font-size: var(--fs-lg);
   font-weight: 400;
   color: var(--accent);
   line-height: 1;
@@ -68,7 +68,7 @@
 
 .site-footer__logo-text {
   font-family: var(--font-main);
-  font-size: 22px;
+  font-size: var(--fs-lg);
   font-weight: 700;
   color: var(--text-light);
   line-height: 1;
@@ -84,7 +84,7 @@
 }
 
 .site-footer__tagline-line {
-  font-size: 15px;
+  font-size: var(--fs-sm);
   color: var(--text-muted);
   line-height: 1.5;
   max-width: 32ch;
@@ -97,7 +97,7 @@
 }
 
 .site-footer__location {
-  font-size: 14px;
+  font-size: var(--fs-sm);
   color: var(--text-muted);
   margin: 0;
   line-height: 1.5;
@@ -106,7 +106,7 @@
 /* Column headings — same top baseline as logo */
 .site-footer__heading {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--accent);
   letter-spacing: 0.08em;
@@ -131,7 +131,7 @@
 .site-footer__link {
   display: inline-block;
   font-family: var(--font-main);
-  font-size: 15px;
+  font-size: var(--fs-sm);
   color: var(--text-muted);
   text-decoration: none;
   transition: var(--transition);
@@ -171,7 +171,7 @@
   column-gap: 12px;
   align-items: center;
   font-family: var(--font-main);
-  font-size: 15px;
+  font-size: var(--fs-sm);
   color: var(--text-muted);
   text-decoration: none;
   transition: var(--transition);
@@ -179,7 +179,7 @@
   width: 100%;
 }
 .site-footer__connect-link i {
-  font-size: 18px;
+  font-size: var(--fs-base);
   width: 20px;
   height: 20px;
   display: flex;
@@ -218,7 +218,7 @@
 
 .site-footer__copyright {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--fs-xs);
   color: var(--text-muted);
   margin: 0;
   line-height: 1.5;
@@ -232,7 +232,7 @@
 
 .site-footer__built {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--fs-xs);
   color: var(--text-muted);
   margin: 0;
   line-height: 1.5;
@@ -248,7 +248,7 @@
   border: 1px solid rgba(100, 255, 218, 0.2);
   background: var(--bg-secondary);
   color: var(--text-muted);
-  font-size: 16px;
+  font-size: var(--fs-base);
   cursor: pointer;
   transition: var(--transition);
 }
@@ -263,6 +263,15 @@
 .site-footer__back-to-top:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* Keep the original tablet/phone footer logo size */
+@media (max-width: 1023px) {
+  .site-footer__logo-bracket,
+  .site-footer__logo-slash,
+  .site-footer__logo-text {
+    font-size: 22px;
+  }
 }
 
 /* ── Responsive ──────────────────────────────────────────────────── */
