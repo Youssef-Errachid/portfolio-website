@@ -360,7 +360,8 @@ section[tabindex="-1"]:focus {
 .hero-grid {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
-  gap: 64px;
+  column-gap: 64px;
+  row-gap: 0;
   align-items: center;
   width: 100%;
 }
@@ -371,6 +372,13 @@ section[tabindex="-1"]:focus {
 
 .hero-image-wrapper {
   /* image column */
+}
+
+/* Tech marquee spans both columns, below the text + photo row */
+.hero-marquee {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: 48px;
 }
 
 /* Hero Typography */
@@ -594,7 +602,7 @@ section[tabindex="-1"]:focus {
 
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    row-gap: 0;
     text-align: center;
   }
 
@@ -605,6 +613,7 @@ section[tabindex="-1"]:focus {
     align-items: center;
     gap: 12px;
     width: 100%;
+    margin-bottom: 20px;
   }
 
   .hero-image-simple {
@@ -726,21 +735,8 @@ section[tabindex="-1"]:focus {
     margin: 0 0 20px;
   }
 
-  .hero-last-push {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-  }
-
-  .hero-last-push .last-push,
-  .hero-last-push .hero-activity {
-    margin-top: 0;
-  }
-
-  .hero-last-push .hero-activity {
-    justify-content: center;
-    max-width: 100%;
-    text-align: center;
+  .hero-marquee {
+    margin-top: 32px;
   }
 
   .hero-scroll-hint {

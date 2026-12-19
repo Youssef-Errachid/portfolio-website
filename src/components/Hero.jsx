@@ -1,9 +1,8 @@
 import { useTypewriter, PHRASES } from "../hooks/useTypewriter";
-import { LastPush } from "../features/github/components";
 import { useReveal } from "../hooks/useReveal";
 import { useScrollHint } from "../hooks/useScrollHint";
-import { useGithub } from "../features/github/GithubProvider";
 import { CONTACT_INFO } from "../constants/contact";
+import TechMarquee from "./TechMarquee";
 import { useRef, useState } from "react";
 import { scrollToSection } from "../utils/scroll";
 
@@ -16,9 +15,9 @@ export default function Hero() {
   const typewriterText = useTypewriter();
   const heroContentRef = useReveal({ selector: '[data-reveal]', stagger: 0.1 });
   const heroImageRef = useReveal({ selector: '[data-reveal]', stagger: 0 });
+  const heroMarqueeRef = useReveal({ selector: '[data-reveal]', stagger: 0 });
   const heroSectionRef = useRef(null);
   const [imgFailed, setImgFailed] = useState(false);
-  const { data: githubData } = useGithub();
 
   // Scroll hint animates the main container; needs Hero section ref for bounds
   useScrollHint({ heroRef: heroSectionRef });
@@ -119,10 +118,6 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="hero-last-push" data-reveal>
-            <LastPush data={githubData} />
-          </div>
-
           <button
             type="button"
             className="hero-scroll-hint"
@@ -150,6 +145,10 @@ export default function Hero() {
             </div>
           </div>
         )}
+
+        <div className="hero-marquee" ref={heroMarqueeRef}>
+          <TechMarquee data-reveal />
+        </div>
       </div>
     </section>
   );
