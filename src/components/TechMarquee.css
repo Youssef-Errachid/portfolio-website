@@ -4,23 +4,12 @@
 
 .tech-marquee {
   --marquee-gap: 48px;
-  --marquee-icon: 28px;
+  --marquee-icon: 32px;
   --marquee-duration: 36s;
 
   width: 100%;
   max-width: 100%;
   min-width: 0;
-}
-
-.tech-marquee__eyebrow {
-  margin-bottom: 16px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.2;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
 }
 
 /* Masked viewport: clips the moving track and fades both edges */
@@ -65,10 +54,8 @@
 .tech-marquee__item {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   color: var(--text-dark);
   opacity: 0.7;
-  white-space: nowrap;
   transition:
     color 0.25s ease,
     opacity 0.25s ease;
@@ -80,20 +67,13 @@
   flex: none;
 }
 
-.tech-marquee__label {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1;
-  letter-spacing: 0.02em;
-}
-
 @media (hover: hover) {
   .tech-marquee:hover .tech-marquee__track {
     animation-play-state: paused;
   }
 
   .tech-marquee__item:hover {
-    color: var(--accent);
+    color: var(--brand-color, var(--accent));
     opacity: 1;
   }
 }
@@ -112,16 +92,7 @@
 @media (max-width: 900px) {
   .tech-marquee {
     --marquee-gap: 32px;
-    --marquee-icon: 22px;
-  }
-
-  .tech-marquee__eyebrow {
-    margin-bottom: 12px;
-    text-align: center;
-  }
-
-  .tech-marquee__label {
-    font-size: 12px;
+    --marquee-icon: 24px;
   }
 }
 
