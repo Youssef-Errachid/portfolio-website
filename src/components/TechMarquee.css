@@ -4,7 +4,7 @@
 
 .tech-marquee {
   --marquee-gap: 48px;
-  --marquee-icon: 32px;
+  --marquee-icon: 36px;
   --marquee-duration: 36s;
 
   width: 100%;
