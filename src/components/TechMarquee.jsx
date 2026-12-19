@@ -12,8 +12,18 @@ import {
   SiGit,
   SiGithub,
   SiTailwindcss,
+  SiCplusplus,
+  SiReact,
+  SiApachemaven,
+  SiVite,
+  SiMongodb,
+  SiBootstrap,
+  SiSwagger,
+  SiPostman,
+  SiIntellijidea,
 } from 'react-icons/si';
 import { FaJava, FaBrain, FaNetworkWired } from 'react-icons/fa6';
+import { VscVscode } from 'react-icons/vsc';
 import './TechMarquee.css';
 
 /**
@@ -40,6 +50,18 @@ const TECHNOLOGIES = [
   { name: 'Tailwind CSS', Icon: SiTailwindcss, color: '#06b6d4' },
   { name: 'RAG', Icon: FaNetworkWired, color: 'var(--accent)' },
   { name: 'LLMs', Icon: FaBrain, color: 'var(--accent)' },
+  { name: 'C++', Icon: SiCplusplus, color: '#00599c' },
+  { name: 'React', Icon: SiReact, color: '#61dafb' },
+  { name: 'Maven', Icon: SiApachemaven, color: '#c71a36' },
+  { name: 'Vite', Icon: SiVite, color: '#646cff' },
+  { name: 'MongoDB', Icon: SiMongodb, color: '#47a248' },
+  { name: 'Bootstrap', Icon: SiBootstrap, color: '#7952b3' },
+  // VS Code is not in Simple Icons; use the dedicated react-icons/vsc mark.
+  { name: 'VS Code', Icon: VscVscode, color: '#007acc' },
+  { name: 'Swagger', Icon: SiSwagger, color: '#85ea2d' },
+  { name: 'Postman', Icon: SiPostman, color: '#ff6c37' },
+  // IntelliJ's brand black is invisible on the dark background, so use the light mark.
+  { name: 'IntelliJ', Icon: SiIntellijidea, color: '#e6f1ff' },
 ];
 
 function TechList({ duplicate = false }) {

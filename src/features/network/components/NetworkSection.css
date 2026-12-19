@@ -1,9 +1,9 @@
 /* ── Developer Network Section ──────────────────────────────────────── */
 
 #network {
-  max-width: 1000px;
+  max-width: var(--container);
   margin: 0 auto;
-  padding: 100px 0;
+  padding: var(--space-section) 0;
 }
 @media (max-width: 768px) {
   #network {
@@ -20,11 +20,11 @@
    align-items: stretch makes all cards equal height. */
 .network-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 30px;
   align-items: stretch;
   justify-items: center;
-  max-width: 1120px; /* 2 * 560px for two cards side by side */
+  max-width: none;
   margin: 0 auto;
   width: 100%;
 }
@@ -33,12 +33,15 @@
     grid-template-columns: 1fr;
     gap: 24px;
   }
+  .network-card {
+    max-width: 560px;
+  }
 }
 
 /* Card — matches skill-card style, flex column for sticky bottom actions */
 .network-card {
   width: 100%;
-  max-width: 560px;
+  max-width: none;
   background: rgba(17, 34, 64, 0.6);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -80,7 +83,7 @@
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
-  font-size: 20px;
+  font-size: var(--fs-lg);
   font-weight: 600;
   color: var(--accent);
   line-height: 1;
@@ -92,7 +95,7 @@
 }
 
 .network-card__name {
-  font-size: 20px;
+  font-size: var(--fs-lg);
   font-weight: 600;
   color: var(--text-light);
   margin: 0 0 4px;
@@ -101,7 +104,7 @@
 
 .network-card__role {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--fs-xs);
   color: var(--text-dark);
   margin: 0;
   white-space: nowrap;
@@ -111,7 +114,7 @@
 
 /* Bio */
 .network-card__bio {
-  font-size: 15px;
+  font-size: var(--fs-sm);
   line-height: 1.7;
   color: var(--text-dark);
   margin: 0 0 20px;
@@ -130,7 +133,7 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 14px;
+  font-size: var(--fs-sm);
   color: var(--text-dark);
   line-height: 1.5;
 }
@@ -170,7 +173,7 @@
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: var(--accent);
   background: var(--accent-tint);
   border: 1px solid rgba(100, 255, 218, 0.2);
@@ -180,7 +183,7 @@
   width: fit-content;
 }
 .network-card__badge i {
-  font-size: 11px;
+  font-size: var(--fs-xs);
 }
 
 /* School line (sharedSchool: false) — plain small line with icon */
@@ -189,12 +192,12 @@
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: var(--text-dark);
   margin-bottom: 20px;
 }
 .network-card__school i {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: var(--accent);
 }
 
@@ -232,7 +235,7 @@
   background: var(--bg-primary);
   border: 1px solid rgba(255, 255, 255, 0.05);
   color: var(--text-dark);
-  font-size: 16px;
+  font-size: var(--fs-base);
   transition: var(--transition);
 }
 .network-social-btn:hover {

@@ -32,7 +32,7 @@ export default function About() {
               gap: '10px',
               margin: '20px 0',
               fontFamily: 'var(--font-mono)',
-              fontSize: '13px',
+              fontSize: 'var(--fs-sm)',
             }}
           >
             <li data-reveal>
