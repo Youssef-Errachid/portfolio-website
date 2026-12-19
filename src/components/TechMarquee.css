@@ -1,0 +1,129 @@
+/* ── Tech Marquee ────────────────────────────────────────────────── */
+/* Infinite, edge-faded logo strip for the hero. Pure CSS: the track
+ * holds two identical lists and slides by -50% for a seamless loop. */
+
+.tech-marquee {
+  --marquee-gap: 48px;
+  --marquee-icon: 32px;
+  --marquee-duration: 36s;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Masked viewport: clips the moving track and fades both edges */
+.tech-marquee__viewport {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+}
+
+.tech-marquee__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: tech-marquee-scroll var(--marquee-duration) linear infinite;
+}
+
+.tech-marquee__list {
+  display: flex;
+  align-items: center;
+  gap: var(--marquee-gap);
+  /* Trailing gap keeps spacing even across the loop seam */
+  padding-right: var(--marquee-gap);
+  padding-left: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tech-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-dark);
+  opacity: 0.7;
+  transition:
+    color 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.tech-marquee__icon {
+  width: var(--marquee-icon);
+  height: var(--marquee-icon);
+  flex: none;
+}
+
+@media (hover: hover) {
+  .tech-marquee:hover .tech-marquee__track {
+    animation-play-state: paused;
+  }
+
+  .tech-marquee__item:hover {
+    color: var(--brand-color, var(--accent));
+    opacity: 1;
+  }
+}
+
+@keyframes tech-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .tech-marquee {
+    --marquee-gap: 32px;
+    --marquee-icon: 24px;
+  }
+}
+
+/* ── Reduced Motion ──────────────────────────────────────────────── */
+/* Static, centered, wrapping row; the duplicate copy is hidden. */
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee__viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .tech-marquee__track {
+    width: 100%;
+    animation: none;
+    will-change: auto;
+  }
+
+  .tech-marquee__list {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    padding-right: 0;
+    row-gap: 20px;
+  }
+
+  .tech-marquee__list--duplicate {
+    display: none;
+  }
+
+  .tech-marquee__item {
+    opacity: 0.8;
+  }
+}
