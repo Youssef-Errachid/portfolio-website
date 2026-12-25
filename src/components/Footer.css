@@ -5,7 +5,7 @@
   overflow: hidden;
   isolation: isolate;
   margin-top: auto;
-  padding: clamp(56px, 7vw, 96px) 0 clamp(140px, 16vw, 300px);
+  padding: clamp(56px, 7vw, 96px) 0 clamp(126px, 19.5vw, 380px);
   background:
     radial-gradient(120% 90% at 85% 100%, rgba(100, 255, 218, 0.18), transparent 60%),
     linear-gradient(180deg, var(--bg-primary) 0%, #0b2236 100%);
@@ -53,6 +53,7 @@
   transition: var(--transition);
 }
 .site-footer__logo:hover { opacity: 0.8; }
+
 .site-footer__logo:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
@@ -181,7 +182,8 @@
   max-width: 100%;
 }
 
-.site-footer__link i {
+.site-footer__link i,
+.site-footer__link-icon {
   font-size: 0.82em;
   width: 14px;
   text-align: center;
@@ -209,7 +211,9 @@
 }
 
 .site-footer__link:hover i,
-.site-footer__link:focus-visible i {
+.site-footer__link:focus-visible i,
+.site-footer__link:hover .site-footer__link-icon,
+.site-footer__link:focus-visible .site-footer__link-icon {
   color: var(--accent);
 }
 
@@ -305,20 +309,13 @@
 /* ── Bottom bar ───────────────────────────────────────────────────── */
 
 .site-footer__bottom {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 20px 24px;
+  gap: 16px 24px;
   margin-top: clamp(36px, 5vw, 64px);
   padding-top: 22px;
   border-top: 1px solid rgba(255, 255, 255, 0.07);
-  flex-wrap: wrap;
-}
-
-.site-footer__bottom-left {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
 }
 
 .site-footer__copyright,
@@ -330,13 +327,59 @@
   line-height: 1.5;
 }
 
+.site-footer__copyright {
+  justify-self: start;
+}
+
+.site-footer__meta {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-footer__built-logo {
+  display: block;
+  height: clamp(26px, 2.4vw, 34px);
+  width: auto;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
 .site-footer__built {
-  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.site-footer__built-label {
   opacity: 0.75;
 }
 
+.site-footer__built-icon {
+  font-size: 1.3em;
+  flex-shrink: 0;
+}
+
+.site-footer__built-icon--react {
+  color: #61dafb;
+}
+
+.site-footer__built-icon--tailwind {
+  color: #06b6d4;
+}
+
 .site-footer__bottom-right {
+  justify-self: end;
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.site-footer__bottom-links {
+  display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 20px;
@@ -412,31 +455,37 @@
   position: absolute;
   bottom: 0;
   left: 50%;
-  transform: translate(-50%, 28%);
+  transform: translate(-50%, 0);
   width: 100%;
   margin: 0;
   font-family: var(--font-main);
-  font-size: clamp(5rem, 19vw, 22rem);
+  font-size: clamp(2.5rem, 18vw, 21rem);
   font-weight: 800;
-  line-height: 0.8;
+  line-height: 1.05;
   letter-spacing: -0.04em;
   text-align: center;
   white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.footer-wordmark__letter {
+  display: inline-block;
   background: linear-gradient(180deg, rgba(100, 255, 218, 0.22), rgba(100, 255, 218, 0.02));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-stroke: 1px rgba(100, 255, 218, 0.12);
-  pointer-events: none;
-  user-select: none;
-  z-index: 0;
+  will-change: transform, opacity;
 }
 
 /* ── Responsive ──────────────────────────────────────────────────── */
 
 @media (max-width: 1023px) {
   .site-footer {
-    padding: clamp(48px, 7vw, 72px) 0 clamp(140px, 16vw, 300px);
+    padding: clamp(48px, 7vw, 72px) 0 clamp(126px, 19.5vw, 380px);
   }
   .site-footer__grid {
     grid-template-columns: 1fr;
@@ -460,13 +509,16 @@
   .site-footer__logo-bracket,
   .site-footer__logo-slash,
   .site-footer__logo-text {
-    font-size: 22px;
+    font-size: 20px;
+  }
+  .site-footer__meta {
+    gap: 10px;
   }
 }
 
 @media (max-width: 767px) {
   .site-footer {
-    padding: 44px 0 140px;
+    padding: 44px 0 clamp(126px, 19.5vw, 380px);
   }
   .site-footer__grid {
     row-gap: 32px;
@@ -486,24 +538,25 @@
     width: 100%;
   }
   .site-footer__bottom {
-    flex-direction: column;
-    align-items: center;
+    grid-template-columns: 1fr;
+    justify-items: center;
     text-align: center;
     gap: 16px;
     margin-top: 32px;
     padding-top: 20px;
   }
-  .site-footer__bottom-left {
-    align-items: center;
-  }
+  .site-footer__copyright,
+  .site-footer__meta,
   .site-footer__bottom-right {
+    justify-self: center;
+  }
+  .site-footer__bottom-right,
+  .site-footer__bottom-links {
     justify-content: center;
     gap: 8px 16px;
   }
   .footer-wordmark {
-    /* Keep the requested 22vw scale, but cap by viewport so the single line
-       always fits narrow phones (ERRACHID is ~4.8em wide at weight 800). */
-    font-size: min(clamp(4rem, 22vw, 8rem), 20vw);
+    font-size: clamp(2.5rem, 18vw, 21rem);
   }
 }
 

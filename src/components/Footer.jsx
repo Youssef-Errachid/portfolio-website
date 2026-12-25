@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { SiBluesky, SiReact, SiTailwindcss } from 'react-icons/si';
 import { SITE } from '../data/site';
 import { NAV_LINKS } from '../constants/navigation';
 import { useReveal } from '../hooks/useReveal';
@@ -9,7 +10,7 @@ import {
   prefersReducedMotion as isReducedMotion,
   scheduleRefresh,
 } from '../animations/gsap';
-import { ANIMATIONS_ENABLED, DURATION, EASE } from '../animations/config';
+import { ANIMATIONS_ENABLED, DURATION, EASE, STAGGER } from '../animations/config';
 import './Footer.css';
 
 /**
@@ -22,6 +23,7 @@ import './Footer.css';
 const CONNECT_ITEMS = [
   { label: 'GitHub', href: SITE.links.github, icon: 'fab fa-github', external: true },
   { label: 'LinkedIn', href: SITE.links.linkedin, icon: 'fab fa-linkedin-in', external: true },
+  { label: 'Bluesky', href: SITE.links.bluesky, Icon: SiBluesky, external: true },
   { label: 'HackerRank', href: SITE.links.hackerrank, icon: 'fab fa-hackerrank', external: true },
   { label: 'Stack Overflow', href: SITE.links.stackoverflow, icon: 'fab fa-stack-overflow', external: true },
   { label: 'Email', href: `mailto:${SITE.email}`, icon: 'fas fa-envelope', external: false },
@@ -29,7 +31,7 @@ const CONNECT_ITEMS = [
 ];
 
 const SOCIAL_ITEMS = CONNECT_ITEMS.filter((item) =>
-  ['GitHub', 'LinkedIn', 'HackerRank', 'Stack Overflow'].includes(item.label)
+  ['GitHub', 'LinkedIn', 'Bluesky', 'HackerRank', 'Stack Overflow'].includes(item.label)
 );
 const RESOURCE_ITEMS = CONNECT_ITEMS.filter((item) =>
   ['Email', 'Resume'].includes(item.label)
@@ -39,6 +41,20 @@ const BOTTOM_LINKS = [
   { label: 'Resume', href: SITE.resumeUrl, external: true },
   { label: 'GitHub', href: SITE.links.github, external: true },
   { label: 'LinkedIn', href: SITE.links.linkedin, external: true },
+];
+
+const FOOTER_COLUMNS = [
+  {
+    title: 'Navigate',
+    links: NAV_LINKS.map((link) => ({
+      label: link.footerLabel ?? link.label,
+      href: link.href,
+      external: false,
+      nav: true,
+    })),
+  },
+  { title: 'Connect', links: SOCIAL_ITEMS },
+  { title: 'Resources', links: RESOURCE_ITEMS },
 ];
 
 export default function Footer() {
@@ -55,26 +71,29 @@ export default function Footer() {
     return () => mq.removeEventListener?.('change', handler);
   }, []);
 
-  // Giant wordmark rises slightly as it enters the viewport.
+  // Giant ERRACHID wordmark: letters rise in one by one as the footer enters view.
   useGSAP(
     () => {
-      if (!ANIMATIONS_ENABLED || !wordmarkRef.current || isReducedMotion()) return;
+      const wordmark = wordmarkRef.current;
+      if (!ANIMATIONS_ENABLED || !wordmark || isReducedMotion()) return;
+
+      const letters = wordmark.querySelectorAll('.footer-wordmark__letter');
+      if (!letters.length) return;
 
       gsap.fromTo(
-        wordmarkRef.current,
-        { autoAlpha: 0, xPercent: -50, yPercent: 28, y: 40 },
+        letters,
+        { yPercent: 115, opacity: 0, rotate: 4 },
         {
-          autoAlpha: 1,
-          xPercent: -50,
-          yPercent: 28,
-          y: 0,
+          yPercent: 0,
+          opacity: 1,
+          rotate: 0,
           duration: DURATION,
           ease: EASE,
-          immediateRender: true,
-          clearProps: 'opacity,visibility,transform',
+          stagger: STAGGER,
+          clearProps: 'opacity,transform',
           scrollTrigger: {
-            trigger: wordmarkRef.current,
-            start: 'top bottom',
+            trigger: wordmark,
+            start: 'top 95%',
             once: true,
           },
         }
@@ -126,63 +145,37 @@ export default function Footer() {
 
           {/* Link columns */}
           <nav className="site-footer__nav" aria-label="Footer" data-reveal>
-            <div className="site-footer__col">
-              <h3 className="site-footer__heading">Navigate</h3>
-              <ul className="site-footer__list">
-                {NAV_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      className="site-footer__link"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        scrollToSection(link.href);
-                      }}
-                    >
-                      {link.footerLabel ?? link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="site-footer__col">
-              <h3 className="site-footer__heading">Connect</h3>
-              <ul className="site-footer__list">
-                {SOCIAL_ITEMS.map((item) => (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      className="site-footer__link"
-                      target={item.external ? '_blank' : undefined}
-                      rel={item.external ? 'noopener noreferrer' : undefined}
-                    >
-                      <i className={item.icon} aria-hidden="true" />
-                      <span>{item.label}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="site-footer__col">
-              <h3 className="site-footer__heading">Resources</h3>
-              <ul className="site-footer__list">
-                {RESOURCE_ITEMS.map((item) => (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      className="site-footer__link"
-                      target={item.external ? '_blank' : undefined}
-                      rel={item.external ? 'noopener noreferrer' : undefined}
-                    >
-                      <i className={item.icon} aria-hidden="true" />
-                      <span>{item.label}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {FOOTER_COLUMNS.map((column) => (
+              <div key={column.title} className="site-footer__col">
+                <h3 className="site-footer__heading">{column.title}</h3>
+                <ul className="site-footer__list">
+                  {column.links.map((item) => {
+                    const linkProps = item.external
+                      ? { target: '_blank', rel: 'noopener noreferrer' }
+                      : item.nav
+                        ? {
+                            onClick: (e) => {
+                              e.preventDefault();
+                              scrollToSection(item.href);
+                            },
+                          }
+                        : {};
+                    return (
+                      <li key={item.label}>
+                        <a href={item.href} className="site-footer__link" {...linkProps}>
+                          {item.Icon ? (
+                            <item.Icon className="site-footer__link-icon" aria-hidden="true" />
+                          ) : (
+                            item.icon && <i className={item.icon} aria-hidden="true" />
+                          )}
+                          <span>{item.label}</span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
           </nav>
 
           {/* Contact CTA */}
@@ -209,25 +202,45 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="site-footer__bottom" data-reveal>
-          <div className="site-footer__bottom-left">
-            <p className="site-footer__copyright">
-              &copy; {currentYear} {SITE.name}. All rights reserved.
-            </p>
-            <span className="site-footer__built">Built with React &amp; Vite</span>
+          <p className="site-footer__copyright">
+            &copy; {currentYear} {SITE.name}. All rights reserved.
+          </p>
+
+          <div className="site-footer__meta">
+            <img
+              src="/logo.png"
+              alt=""
+              className="site-footer__built-logo"
+              width="96"
+              height="45"
+              loading="lazy"
+              decoding="async"
+            />
+            <span
+              className="site-footer__built"
+              role="img"
+              aria-label="Built with React and Tailwind CSS"
+            >
+              <span className="site-footer__built-label" aria-hidden="true">Built with</span>
+              <SiReact className="site-footer__built-icon site-footer__built-icon--react" aria-hidden="true" />
+              <SiTailwindcss className="site-footer__built-icon site-footer__built-icon--tailwind" aria-hidden="true" />
+            </span>
           </div>
 
           <div className="site-footer__bottom-right">
-            {BOTTOM_LINKS.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="site-footer__bottom-link"
-                target={link.external ? '_blank' : undefined}
-                rel={link.external ? 'noopener noreferrer' : undefined}
-              >
-                {link.label}
-              </a>
-            ))}
+            <nav className="site-footer__bottom-links" aria-label="Social links">
+              {BOTTOM_LINKS.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="site-footer__bottom-link"
+                  target={link.external ? '_blank' : undefined}
+                  rel={link.external ? 'noopener noreferrer' : undefined}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
             <button
               type="button"
               className="site-footer__back-to-top"
@@ -241,9 +254,13 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Giant cropped wordmark behind the content */}
+      {/* Giant wordmark behind the content */}
       <div className="footer-wordmark" aria-hidden="true" ref={wordmarkRef}>
-        ERRACHID
+        {'ERRACHID'.split('').map((letter, index) => (
+          <span key={`${letter}-${index}`} className="footer-wordmark__letter">
+            {letter}
+          </span>
+        ))}
       </div>
     </footer>
   );
