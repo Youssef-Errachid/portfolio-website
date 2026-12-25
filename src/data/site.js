@@ -17,5 +17,6 @@ export const SITE = {
     stackoverflow: 'https://stackoverflow.com/users/27313124',
     dockerhub: CONTACT_INFO.dockerhub,
     linkedin: CONTACT_INFO.linkedin,
+    bluesky: 'https://bsky.app/profile/errachid01.bsky.social',
   },
 };
