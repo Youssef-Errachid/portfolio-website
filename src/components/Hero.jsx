@@ -3,6 +3,7 @@ import { useReveal } from "../hooks/useReveal";
 import { useScrollHint } from "../hooks/useScrollHint";
 import { CONTACT_INFO } from "../constants/contact";
 import TechMarquee from "./TechMarquee";
+import PixelReveal from "./PixelReveal";
 import { useRef, useState } from "react";
 import { scrollToSection } from "../utils/scroll";
 
@@ -15,7 +16,6 @@ export default function Hero() {
   const typewriterText = useTypewriter();
   const heroContentRef = useReveal({ selector: '[data-reveal]', stagger: 0.1 });
   const heroImageRef = useReveal({ selector: '[data-reveal]', stagger: 0 });
-  const heroMarqueeRef = useReveal({ selector: '[data-reveal]', stagger: 0 });
   const heroSectionRef = useRef(null);
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -131,14 +131,14 @@ export default function Hero() {
 
         {!imgFailed && (
           <div className="hero-image-wrapper" ref={heroImageRef}>
-            <div className="hero-image-simple" data-reveal>
+            <PixelReveal className="hero-image-simple">
               <img
                 src="/images/profile.png"
                 alt="Youssef Errachid"
                 className="hero-img-clean"
                 onError={() => setImgFailed(true)}
               />
-            </div>
+            </PixelReveal>
             <div className="hero-status" data-reveal>
               <span className="hero-status__dot" aria-hidden="true" />
               <span>Open to work</span>
@@ -146,8 +146,8 @@ export default function Hero() {
           </div>
         )}
 
-        <div className="hero-marquee" ref={heroMarqueeRef}>
-          <TechMarquee data-reveal />
+        <div className="hero-marquee">
+          <TechMarquee />
         </div>
       </div>
     </section>

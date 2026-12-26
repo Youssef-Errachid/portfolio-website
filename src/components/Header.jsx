@@ -125,6 +125,33 @@ export default function Header({ activeSection }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Keep --header-h in sync with the real rendered header height
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return undefined;
+
+    const syncHeaderHeight = () => {
+      const height = header.getBoundingClientRect().height;
+      if (height > 0) {
+        document.documentElement.style.setProperty('--header-h', `${Math.round(height)}px`);
+      }
+    };
+
+    syncHeaderHeight();
+
+    let observer;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(syncHeaderHeight);
+      observer.observe(header);
+    }
+    window.addEventListener('resize', syncHeaderHeight);
+
+    return () => {
+      if (observer) observer.disconnect();
+      window.removeEventListener('resize', syncHeaderHeight);
+    };
+  }, []);
+
   // Mobile menu: Escape, outside tap, resize to desktop, body scroll lock
   useEffect(() => {
     if (!menuOpen) return undefined;

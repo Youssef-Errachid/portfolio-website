@@ -9,8 +9,8 @@ import { useEffect, useRef, useState } from 'react';
  */
 
 // ── Tunable constants ─────────────────────────────────────────────────
-const GRID_SIZE = 8; // grid cell size in CSS px
-const PIXEL_SIZE = 6; // drawn square size in CSS px (centred in the grid cell)
+export const GRID_SIZE = 8; // grid cell size in CSS px
+export const PIXEL_SIZE = 6; // drawn square size in CSS px (centred in the grid cell)
 const MIN_LIFETIME = 500; // ms
 const MAX_LIFETIME = 700; // ms
 const MAX_PIXELS = 300; // hard cap on active pixels
@@ -21,10 +21,13 @@ const JITTER_RADIUS = 1; // grid cells of random offset
 const END_SHRINK = 0.35; // fraction of size lost by the end of life (0 = no shrink)
 const GLOW_BLUR = 6; // soft canvas shadow glow in px (0 = disabled)
 
-const COLORS = {
+// Shared with PixelReveal so both pixel effects use the same palette.
+// oxlint-disable-next-line react/only-export-components
+export const COLORS = {
   mint: '#64FFDA',
   teal: '#2BB5A0',
   slate: '#CCD6F6',
+  navy: '#112240',
 };
 
 // Probability of each accent colour; the remainder is mint (#64FFDA).
