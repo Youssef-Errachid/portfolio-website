@@ -11,7 +11,8 @@ This portfolio was originally built with pure HTML, CSS, and vanilla JavaScript,
 *   **Framework:** [React](https://react.dev/) + [Vite](https://vitejs.dev/)
 *   **Styling:** Vanilla CSS (Custom design system, CSS Variables)
 *   **Animations:** [GSAP](https://gsap.com/) (GreenSock Animation Platform) for complex sequences and native CSS for micro-interactions
-*   **Deployment:** [Netlify](https://www.netlify.com/)
+*   **CMS Backend:** [Spring Boot 3](https://spring.io/projects/spring-boot) (Java 21), Spring Security + JWT, Spring Data JPA, MySQL
+*   **Deployment:** [Netlify](https://www.netlify.com/) (frontend) + any Java 21 host for the backend
 *   **Form Handling:** Netlify Forms
 
 ## ✨ Features
@@ -22,6 +23,7 @@ This portfolio was originally built with pure HTML, CSS, and vanilla JavaScript,
 *   **Profiles Section:** Tabbed panel showcasing GitHub activity, HackerRank progress, Stack Overflow reputation, Docker Hub repositories, and completed courses, all backed by build-time snapshots or manual data.
 *   **Developer Network:** Curated directory of developers from my circle with skills, links, and optional detail modals.
 *   **Responsive Design:** Fully fluid layout that works seamlessly across desktop, tablet, and mobile devices with a custom off-canvas navigation menu.
+*   **Visual Admin CMS:** Sign in at `/admin`, toggle **Edit Mode**, and edit the live portfolio in place (text, links, buttons, images) with a floating toolbar for Save, Cancel, Preview and Logout. Manage manual projects (create, edit, reorder, publish/unpublish, feature, delete, upload images). Content is stored in MySQL and rendered from the API for all visitors; bundled defaults in `src/data/defaultContent.js` keep the public page working when the API is unreachable.
 *   **Functional Contact Form:** Built-in form using Netlify's serverless form handling.
 
 ## 💻 Local Development
@@ -43,9 +45,73 @@ To run this project locally, follow these steps:
     ```bash
     npm run dev
     ```
+    In development, Vite proxies `/api` and `/uploads` to `VITE_BACKEND_ORIGIN` (default `http://localhost:8080`).
 
 4.  **Open in your browser:**
-    Navigate to `http://localhost:5173`
+    *   Public portfolio: `http://localhost:5173`
+    *   Admin login: `http://localhost:5173/admin`
+
+### Visual Admin CMS Backend
+
+The CMS backend lives in `backend/` and requires **Java 21+**, **Maven 3.9+**, and **MySQL 8**.
+
+1.  **Create the database and user** (defaults match `application.yml`):
+    ```sql
+    CREATE DATABASE portfolio_cms CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+    CREATE USER 'portfolio'@'localhost' IDENTIFIED BY 'portfolio';
+    GRANT ALL PRIVILEGES ON portfolio_cms.* TO 'portfolio'@'localhost';
+    FLUSH PRIVILEGES;
+    ```
+    Hibernate creates/updates the tables on startup (`ddl-auto: update`) and seeds the admin user, site content and manual projects only when they do not exist yet. Back up the database before deploying schema-changing updates.
+
+2.  **Start the backend** from `backend/`:
+    ```bash
+    mvn spring-boot:run
+    # or: mvn -DskipTests package && java -jar target/portfolio-cms-1.0.0.jar
+    ```
+
+3.  **Log in** at `http://localhost:5173/admin`. The first-run development defaults are `admin` / `admin123`. **Change them before exposing the backend publicly.**
+
+**Backend environment variables** (all optional for local development):
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `SERVER_PORT` | `8080` | HTTP port |
+| `DB_URL` | `jdbc:mysql://localhost:3306/portfolio_cms?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=utf8` | JDBC URL |
+| `DB_USERNAME` / `DB_PASSWORD` | `portfolio` / `portfolio` | Database credentials |
+| `JWT_SECRET` | development-only value | HMAC signing secret; use a random 48+ character secret in production |
+| `JWT_EXPIRATION_HOURS` | `8` | Admin session lifetime |
+| `ADMIN_USERNAME` / `ADMIN_PASSWORD` | `admin` / `admin123` | Admin account created only on first run when `admin_users` is empty |
+| `UPLOADS_DIR` | `./uploads` | Directory for uploaded images (served at `/uploads/**`) |
+| `UPLOAD_MAX_BYTES` | `5242880` (5 MB) | Maximum upload size |
+| `CORS_ALLOWED_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Comma-separated allowed frontend origins |
+| `MAX_UPLOAD_SIZE` / `MAX_REQUEST_SIZE` | `5MB` / `6MB` | Spring multipart limits |
+
+Uploads are validated by content (magic bytes: JPEG, PNG, WebP, GIF only — no SVG), stored under random names, and limited to 5 MB. Uploaded paths are draft-only until **Save Changes** is clicked.
+
+**Frontend environment variables:**
+
+| Variable | Purpose |
+| --- | --- |
+| `VITE_API_BASE_URL` | Optional backend origin baked into the frontend build when it is served from a different origin than the backend; `/uploads/...` paths are prefixed with it. Leave empty when using the Vite dev proxy or a same-origin reverse proxy. |
+| `VITE_BACKEND_ORIGIN` | Dev-server proxy target for `/api` and `/uploads` (default `http://localhost:8080`). |
+
+**API overview:**
+
+| Method & path | Auth | Description |
+| --- | --- | --- |
+| `GET /api/health` | public | Health check |
+| `GET /api/content` | public | Published site content + published projects + version |
+| `GET /api/projects`, `GET /api/projects/{id}` | public | Published manual projects |
+| `POST /api/auth/login`, `GET /api/auth/me` | login / Bearer | Admin login and session check |
+| `GET`/`PUT /api/admin/content` | Bearer admin | Read/save content document (with version check) |
+| `PUT /api/admin/portfolio` | Bearer admin | Atomic save of content + full project list (with version check) |
+| `GET`/`POST /api/admin/projects`, `PUT`/`DELETE /api/admin/projects/{id}` | Bearer admin | Manual project CRUD |
+| `PUT /api/admin/projects/reorder` | Bearer admin | Reorder all projects |
+| `POST /api/admin/uploads` | Bearer admin | Upload an image (`multipart/form-data`, field `file`) |
+| `GET /uploads/{filename}` | public | Serve uploaded image |
+
+Manual CMS projects are kept separately from the static snapshots for GitHub/HackerRank/Stack Overflow/Docker Hub; API-driven statistics and platform activity remain read-only on the public site.
 
 ### GitHub Data
 
@@ -91,6 +157,8 @@ Courses and Developer Network data are manual JSON files in `src/data/` (`course
 
 *   `public/`: Contains static assets like images, the CV file, and build-time generated snapshots (ignored by git).
 *   `src/components/`: Reusable React components for each section of the page (Hero, About, Experience, Skills, Contact, etc.).
+*   `src/features/admin/`: Visual Admin CMS frontend (auth/content/edit contexts, `/admin` login page, in-place editable text/link/image controls, toolbar, project editor, admin services and styles).
+*   `backend/`: Spring Boot + MySQL CMS backend (JWT auth, content/project persistence, uploads, validation, first-run seed).
 *   `src/features/`: Feature modules for the Projects and Profiles sections (`github`, `hackerrank`, `stackoverflow`, `dockerhub`, `courses`, `network`, `profile-switcher`).
 *   `src/data/`: Project definitions, site metadata, and manually maintained JSON data.
 *   `src/hooks/`: Custom React hooks for animations and scroll behavior (`useReveal`, `useTypewriter`, `useSectionRestore`).

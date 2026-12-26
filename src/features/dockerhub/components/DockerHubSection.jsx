@@ -3,9 +3,12 @@ import { DockerHubContext } from '../DockerHubProvider';
 import { timeAgo } from '../utils';
 import { useReveal } from '../../../hooks/useReveal';
 import { SITE } from '../../../data/site';
+import { usePortfolioContent } from '../../admin';
 
 export default function DockerHubSection() {
   const { data, loading, error } = useContext(DockerHubContext);
+  const { content } = usePortfolioContent();
+  const profileUrl = content.site?.links?.dockerhub || SITE.links.dockerhub;
   const dhRef = useReveal({ selector: '[data-reveal]', stagger: 0.06 });
 
   return (
@@ -75,7 +78,7 @@ export default function DockerHubSection() {
       )}
 
       <div className="hr-cta" data-reveal>
-        <a href={SITE.links.dockerhub} target="_blank" rel="noopener noreferrer" className="btn">
+        <a href={profileUrl} target="_blank" rel="noopener noreferrer" className="btn">
           <i className="fab fa-docker" style={{ marginRight: '10px' }}></i>View on Docker Hub
         </a>
       </div>

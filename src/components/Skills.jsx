@@ -1,73 +1,13 @@
 import { useReveal } from '../hooks/useReveal';
+import { EditableText, usePortfolioContent } from '../features/admin';
 import './Skills.css';
 
 /**
  * Skills section — "Technical Arsenal".
  * Four category cards, each with a CSS-only visual panel containing a
  * frosted glass mini-UI widget, followed by the category title and description.
- * Skills are kept in the SKILL_CARDS array below and rendered with .map().
+ * Card copy and chips come from the CMS content layer and are editable in place.
  */
-
-const SKILL_CARDS = [
-  {
-    id: 'frontend',
-    title: 'Frontend',
-    description: 'Responsive, accessible interfaces built with React and modern CSS.',
-    chips: [
-      'HTML5',
-      'CSS3',
-      'JavaScript',
-      'React.js',
-      'Tailwind CSS',
-      'Bootstrap',
-      'Material UI',
-      'Lucide React',
-      'React Icons',
-      'Axios',
-    ],
-  },
-  {
-    id: 'backend',
-    title: 'Backend',
-    description: 'Secure, scalable REST APIs with Java and the Spring ecosystem.',
-    chips: [
-      'Java',
-      'C++',
-      'Spring Framework',
-      'Spring Boot',
-      'Spring Security',
-      'Spring Data JPA',
-      'REST APIs',
-      'JWT',
-      'JUnit',
-    ],
-  },
-  {
-    id: 'databases',
-    title: 'Databases',
-    description: 'Relational data modelling and efficient queries with MySQL.',
-    chips: ['MySQL', 'SQL'],
-  },
-  {
-    id: 'workflow',
-    title: 'Tools & Workflow',
-    description: 'Version control, containers, testing and deployment from code to production.',
-    chips: [
-      'Git',
-      'GitHub',
-      'Docker',
-      'Swagger',
-      'Maven',
-      'IntelliJ IDEA',
-      'VS Code',
-      'Postman',
-      'Agile / Scrum',
-      'Vercel',
-      'Netlify',
-      'Render',
-    ],
-  },
-];
 
 const CHANGE_ROWS = [
   { id: '01', table: 'projects', status: 'live', active: true },
@@ -75,19 +15,22 @@ const CHANGE_ROWS = [
   { id: '03', table: 'migrations', status: 'applied', active: false },
 ];
 
-function ChipList({ chips }) {
+function ChipList({ chips, cardIndex }) {
   return (
     <ul className="skills-chips">
-      {chips.map((chip) => (
-        <li key={chip} className="skills-chip">
-          {chip}
-        </li>
+      {(Array.isArray(chips) ? chips : []).map((chip, chipIndex) => (
+        <EditableText
+          key={chipIndex}
+          as="li"
+          path={`skills.cards.${cardIndex}.chips.${chipIndex}`}
+          className="skills-chip"
+        />
       ))}
     </ul>
   );
 }
 
-function FrontendWidget({ chips }) {
+function FrontendWidget({ chips, cardIndex }) {
   return (
     <>
       <div className="skills-browser-bar" aria-hidden="true">
@@ -98,12 +41,12 @@ function FrontendWidget({ chips }) {
         </span>
         <span className="skills-browser-url">localhost:5173</span>
       </div>
-      <ChipList chips={chips} />
+      <ChipList chips={chips} cardIndex={cardIndex} />
     </>
   );
 }
 
-function BackendWidget({ chips }) {
+function BackendWidget({ chips, cardIndex }) {
   return (
     <>
       <div className="skills-request" aria-hidden="true">
@@ -111,12 +54,12 @@ function BackendWidget({ chips }) {
         <span className="skills-request-path">/api/projects</span>
         <span className="skills-badge">200 OK</span>
       </div>
-      <ChipList chips={chips} />
+      <ChipList chips={chips} cardIndex={cardIndex} />
     </>
   );
 }
 
-function DatabasesWidget({ chips }) {
+function DatabasesWidget({ chips, cardIndex }) {
   return (
     <>
       <div className="skills-table" aria-hidden="true">
@@ -136,12 +79,12 @@ function DatabasesWidget({ chips }) {
           </div>
         ))}
       </div>
-      <ChipList chips={chips} />
+      <ChipList chips={chips} cardIndex={cardIndex} />
     </>
   );
 }
 
-function WorkflowWidget({ chips }) {
+function WorkflowWidget({ chips, cardIndex }) {
   return (
     <>
       <div className="skills-pipeline" aria-hidden="true">
@@ -153,52 +96,70 @@ function WorkflowWidget({ chips }) {
         </div>
         <p className="skills-pipeline-label">commit &rarr; build &rarr; deploy</p>
       </div>
-      <ChipList chips={chips} />
+      <ChipList chips={chips} cardIndex={cardIndex} />
     </>
   );
 }
 
-function renderWidget(card) {
+function renderWidget(card, cardIndex) {
   switch (card.id) {
     case 'frontend':
-      return <FrontendWidget chips={card.chips} />;
+      return <FrontendWidget chips={card.chips} cardIndex={cardIndex} />;
     case 'backend':
-      return <BackendWidget chips={card.chips} />;
+      return <BackendWidget chips={card.chips} cardIndex={cardIndex} />;
     case 'databases':
-      return <DatabasesWidget chips={card.chips} />;
+      return <DatabasesWidget chips={card.chips} cardIndex={cardIndex} />;
     case 'workflow':
-      return <WorkflowWidget chips={card.chips} />;
+      return <WorkflowWidget chips={card.chips} cardIndex={cardIndex} />;
     default:
-      return <ChipList chips={card.chips} />;
+      return <ChipList chips={card.chips} cardIndex={cardIndex} />;
   }
 }
 
 export default function Skills() {
   const skillsRef = useReveal({ selector: '[data-reveal]', stagger: 0.08 });
+  const { content } = usePortfolioContent();
+  const skillCards = Array.isArray(content.skills.cards) ? content.skills.cards : [];
 
   return (
     <section id="skills" tabIndex={-1} ref={skillsRef} className="skills-section">
-      <h2 className="section-heading" data-reveal>
-        Technical Arsenal
-      </h2>
-      <p className="skills-subtitle" data-reveal>
-        The tools and technologies I use to design, build and ship full-stack applications.
-      </p>
+      <EditableText
+        as="h2"
+        path="skills.heading"
+        className="section-heading"
+        data-reveal
+      />
+      <EditableText
+        as="p"
+        path="skills.subtitle"
+        multiline
+        className="skills-subtitle"
+        data-reveal
+      />
 
       <div className="skills-cards">
-        {SKILL_CARDS.map((card) => (
+        {skillCards.map((card, cardIndex) => (
           <article
-            key={card.id}
+            key={card.id || cardIndex}
             className={`skills-card skills-card--${card.id}`}
             data-reveal
           >
             <div className="skills-panel">
-              <div className="skills-widget">{renderWidget(card)}</div>
+              <div className="skills-widget">{renderWidget(card, cardIndex)}</div>
             </div>
 
             <div className="skills-card-body">
-              <h3 className="skills-card-title">{card.title}</h3>
-              <p className="skills-card-description">{card.description}</p>
+              <EditableText
+                as="h3"
+                path={`skills.cards.${cardIndex}.title`}
+                className="skills-card-title"
+              />
+              <EditableText
+                as="p"
+                path={`skills.cards.${cardIndex}.description`}
+                multiline
+                className="skills-card-description"
+              />
             </div>
           </article>
         ))}

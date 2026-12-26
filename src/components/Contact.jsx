@@ -1,6 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
 import { useReveal } from '../hooks/useReveal';
-import { CONTACT_INFO } from '../constants/contact';
+import {
+  EditableLink,
+  EditableText,
+  usePortfolioContent,
+} from '../features/admin';
 
 /**
  * Contact section with Netlify form.
@@ -12,6 +16,12 @@ export default function Contact() {
   const [submitting, setSubmitting] = useState(false);
   const [btnText, setBtnText] = useState(null); // null = default
   const resetTimeoutRef = useRef(null);
+  const { content } = usePortfolioContent();
+  const contact = content.contact;
+  const contactItems = Array.isArray(contact.items) ? contact.items : [];
+  const availabilityItems = Array.isArray(contact.availability)
+    ? contact.availability
+    : [];
 
   // Clear timeout on unmount
   useEffect(() => {
@@ -57,56 +67,20 @@ export default function Contact() {
     }
   };
 
-  const contactItems = [
-    {
-      icon: 'fab fa-whatsapp',
-      text: CONTACT_INFO.phoneDisplay,
-      href: CONTACT_INFO.whatsapp,
-      external: true,
-    },
-    {
-      icon: 'fas fa-phone',
-      text: CONTACT_INFO.phoneDisplay,
-      href: `tel:${CONTACT_INFO.phone}`,
-    },
-    {
-      icon: 'far fa-envelope',
-      text: CONTACT_INFO.email,
-      href: `mailto:${CONTACT_INFO.email}`,
-    },
-    {
-      icon: 'fab fa-linkedin-in',
-      text: 'linkedin.com/in/youssef-errachid',
-      href: CONTACT_INFO.linkedin,
-      external: true,
-    },
-    {
-      icon: 'fab fa-github',
-      text: 'github.com/Youssef-Errachid',
-      href: CONTACT_INFO.github,
-      external: true,
-    },
-    {
-      icon: 'fas fa-location-dot',
-      text: 'Khenifra, Morocco',
-      href: null,
-    },
-  ];
-
-  const availabilityItems = [
-    'Monday – Friday: 9h – 18h',
-    'Saturday: 10h – 14h',
-    'Response time: within 24h',
-  ];
-
   return (
     <section id="contact" tabIndex={-1} ref={contactRef}>
       {/* Centered Header */}
       <div className="contact-header" data-reveal>
-        <p className="contact-label">
-          07. What&apos;s Next?
-        </p>
-        <h2 className="contact-title">Need more information?</h2>
+        <EditableText
+          as="p"
+          path="contact.label"
+          className="contact-label"
+        />
+        <EditableText
+          as="h2"
+          path="contact.title"
+          className="contact-title"
+        />
       </div>
 
       {/* Two-column Grid */}
@@ -116,15 +90,21 @@ export default function Contact() {
           {/* Send me a message */}
           <div className="contact-info-block">
             <h3 className="contact-info-heading">
-              Send me a message
+              <EditableText as="span" path="contact.infoHeading" />
               <i className="fa-regular fa-envelope-open" aria-hidden="true"></i>
             </h3>
-            <p className="contact-info-text">
-              For any question, project or collaboration, feel free to reach out using the form, or contact me directly.
-            </p>
-            <p className="contact-info-note">
-              For quick replies, WhatsApp is the fastest way to reach me.
-            </p>
+            <EditableText
+              as="p"
+              path="contact.infoText"
+              multiline
+              className="contact-info-text"
+            />
+            <EditableText
+              as="p"
+              path="contact.infoNote"
+              multiline
+              className="contact-info-note"
+            />
           </div>
 
           {/* Contact List */}
@@ -135,15 +115,22 @@ export default function Contact() {
                   <i className={item.icon} aria-hidden="true"></i>
                   <span className="contact-list-text">
                     {item.href ? (
-                      <a
+                      <EditableLink
+                        path={`contact.items.${index}.href`}
                         href={item.href}
                         target={item.external ? '_blank' : undefined}
                         rel={item.external ? 'noopener noreferrer' : undefined}
                       >
-                        {item.text}
-                      </a>
+                        <EditableText
+                          as="span"
+                          path={`contact.items.${index}.text`}
+                        />
+                      </EditableLink>
                     ) : (
-                      item.text
+                      <EditableText
+                        as="span"
+                        path={`contact.items.${index}.text`}
+                      />
                     )}
                   </span>
                 </li>
@@ -153,10 +140,18 @@ export default function Contact() {
 
           {/* Availability */}
           <div className="contact-info-block">
-            <h3 className="contact-info-heading">Availability</h3>
+            <EditableText
+              as="h3"
+              path="contact.availabilityHeading"
+              className="contact-info-heading"
+            />
             <ul className="contact-availability">
               {availabilityItems.map((item, index) => (
-                <li key={index}>{item}</li>
+                <EditableText
+                  key={index}
+                  as="li"
+                  path={`contact.availability.${index}`}
+                />
               ))}
             </ul>
           </div>
@@ -232,7 +227,6 @@ export default function Contact() {
                 id="email"
                 name="email"
                 placeholder="Enter your email"
-                required
                 className="form-input"
               />
             </div>

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 
 export const PHRASES = [
   'Building Digital Solutions.',
@@ -8,44 +8,52 @@ export const PHRASES = [
 ];
 
 /**
- * Typewriter effect that cycles through PHRASES.
+ * Typewriter effect that cycles through the provided phrases (or default PHRASES).
  * Returns the current displayed text string.
  * Mirrors the original typewriter loop from script.js.
  */
-export function useTypewriter() {
+export function useTypewriter(phrases = PHRASES) {
   const [displayText, setDisplayText] = useState('');
-  const stateRef = useRef({
-    i: 0,
-    j: 0,
-    currentPhrase: [],
-    isDeleting: false,
-    isEnd: false,
-  });
+  const phraseKey = (Array.isArray(phrases) && phrases.length > 0 ? phrases : PHRASES)
+    .join('\u0001');
 
   useEffect(() => {
+    const list = phraseKey.split('\u0001').filter(Boolean);
+    const activeList = list.length > 0 ? list : PHRASES;
+
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setDisplayText(PHRASES[0]);
-      return;
+      setDisplayText(activeList[0]);
+      return undefined;
     }
 
+    const state = {
+      i: 0,
+      j: 0,
+      currentPhrase: [],
+      isDeleting: false,
+      isEnd: false,
+    };
     let timeoutId;
 
+    setDisplayText('');
+
     function loop() {
-      const s = stateRef.current;
+      const s = state;
       s.isEnd = false;
 
       setDisplayText(s.currentPhrase.join(''));
+      const current = activeList[s.i];
 
-      if (s.i < PHRASES.length) {
-        if (!s.isDeleting && s.j <= PHRASES[s.i].length) {
-          s.currentPhrase.push(PHRASES[s.i][s.j]);
+      if (s.i < activeList.length) {
+        if (!s.isDeleting && s.j <= current.length) {
+          s.currentPhrase.push(current[s.j]);
           s.j++;
         }
-        if (s.isDeleting && s.j <= PHRASES[s.i].length) {
+        if (s.isDeleting && s.j <= current.length) {
           s.currentPhrase.pop();
           s.j--;
         }
-        if (s.j === PHRASES[s.i].length) {
+        if (s.j === current.length) {
           s.isEnd = true;
           s.isDeleting = true;
         }
@@ -53,7 +61,7 @@ export function useTypewriter() {
           s.currentPhrase = [];
           s.isDeleting = false;
           s.i++;
-          if (s.i === PHRASES.length) s.i = 0;
+          if (s.i === activeList.length) s.i = 0;
         }
       }
 
@@ -65,7 +73,7 @@ export function useTypewriter() {
 
     loop();
     return () => clearTimeout(timeoutId);
-  }, []);
+  }, [phraseKey]);
 
   return displayText;
 }

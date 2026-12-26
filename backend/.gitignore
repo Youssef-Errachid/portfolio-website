@@ -1,0 +1,5 @@
+# Paths are relative to this backend/ directory
+target/
+uploads/
+*.log
+.env

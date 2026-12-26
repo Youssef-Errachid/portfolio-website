@@ -15,8 +15,14 @@ import { DockerHubProvider } from './features/dockerhub/DockerHubProvider';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ScrollProgress from './components/ScrollProgress';
-import { CONTACT_INFO } from './constants/contact';
 import { useSectionRestore } from './hooks/useSectionRestore';
+import {
+  AdminToolbar,
+  EditModeIndicator,
+  EditableLink,
+  EditableText,
+  usePortfolioContent,
+} from './features/admin';
 
 /**
  * Root application component.
@@ -24,6 +30,15 @@ import { useSectionRestore } from './hooks/useSectionRestore';
  */
 export default function App() {
   const [activeSection, setActiveSection] = useState('#hero');
+  const { content } = usePortfolioContent();
+  const site = content.site;
+  const railLinks = [
+    { key: 'x', label: 'X', icon: 'fab fa-x-twitter' },
+    { key: 'instagram', label: 'Instagram', icon: 'fab fa-instagram' },
+    { key: 'youtube', label: 'YouTube', icon: 'fab fa-youtube' },
+    { key: 'facebook', label: 'Facebook', icon: 'fab fa-facebook-f' },
+    { key: 'whatsapp', label: 'WhatsApp', icon: 'fab fa-whatsapp' },
+  ];
 
   // Section-based scroll restoration (must be called early)
   useSectionRestore({ activeSection });
@@ -69,40 +84,31 @@ export default function App() {
       <Background />
       <PixelTrail />
       <Header activeSection={activeSection} />
-      
+
       {/* Side Rails: Social icons (left) + Vertical email (right) */}
       <nav className="social-rail" aria-label="Social links">
         <ul>
-          <li>
-            <a href={CONTACT_INFO.x} target="_blank" rel="noopener noreferrer" aria-label="X">
-              <i className="fab fa-x-twitter"></i>
-            </a>
-          </li>
-          <li>
-            <a href={CONTACT_INFO.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <i className="fab fa-instagram"></i>
-            </a>
-          </li>
-          <li>
-            <a href={CONTACT_INFO.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-              <i className="fab fa-youtube"></i>
-            </a>
-          </li>
-          <li>
-            <a href={CONTACT_INFO.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-              <i className="fab fa-facebook-f"></i>
-            </a>
-          </li>
-          <li>
-            <a href={CONTACT_INFO.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-              <i className="fab fa-whatsapp"></i>
-            </a>
-          </li>
+          {railLinks.map((link) => (
+            <li key={link.key}>
+              <EditableLink
+                path={`site.links.${link.key}`}
+                href={site.links[link.key]}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={link.label}
+                showEditButton={false}
+              >
+                <i className={link.icon}></i>
+              </EditableLink>
+            </li>
+          ))}
         </ul>
       </nav>
-      
+
       <aside className="email-rail" aria-label="Email contact">
-        <a href={`mailto:${CONTACT_INFO.email}`}>{CONTACT_INFO.email}</a>
+        <a href={`mailto:${site.email}`}>
+          <EditableText as="span" path="site.email" />
+        </a>
       </aside>
 
       <main className="container">
@@ -122,6 +128,8 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <EditModeIndicator />
+      <AdminToolbar />
     </>
   );
 }

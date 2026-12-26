@@ -1,15 +1,20 @@
-import coursesData from '../../../data/courses.manual.json';
 import SectionErrorBoundary from '../../../components/SectionErrorBoundary';
 import { useReveal } from '../../../hooks/useReveal';
 import { isValidUrl } from '../../../utils/url';
+import {
+  EditableLink,
+  EditableText,
+  usePortfolioContent,
+} from '../../admin';
 
 /**
  * Courses Panel — renders only the panel content for the Profiles tab switcher.
  * No section wrapper, no section heading. Styled to match other tab panels.
  */
 export default function CoursesPanel() {
+  const { content } = usePortfolioContent();
+  const coursesData = content.courses || {};
   const {
-    platform,
     platformUrl,
     updatedAt,
     completedGroups = [],
@@ -46,7 +51,8 @@ export default function CoursesPanel() {
             letterSpacing: '0.05em',
             textTransform: 'uppercase',
           }} data-reveal>
-            {totalCourses} course{totalCourses !== 1 ? 's' : ''} completed on <strong>{platform}</strong>
+            {totalCourses} course{totalCourses !== 1 ? 's' : ''} completed on{' '}
+            <strong><EditableText as="span" path="courses.platform" /></strong>
           </p>
         )}
 
@@ -54,20 +60,22 @@ export default function CoursesPanel() {
         {Array.isArray(completedGroups) && completedGroups.length > 0 && (
           <div className="courses-groups" data-reveal>
             {completedGroups.map((group, groupIndex) => {
-              const topic = group?.topic;
               const courses = Array.isArray(group?.courses) ? group.courses : [];
-              if (!topic || courses.length === 0) return null;
+              if (courses.length === 0) return null;
               return (
                 <article key={groupIndex} className="course-group" style={{ marginBottom: '24px' }}>
-                  <h4 className="course-group-topic" style={{
-                    fontSize: 'var(--fs-base)',
-                    fontWeight: 600,
-                    color: 'var(--text-light)',
-                    marginBottom: '10px',
-                    fontFamily: 'var(--font-main)',
-                  }}>
-                    {topic}
-                  </h4>
+                  <EditableText
+                    as="h4"
+                    path={`courses.completedGroups.${groupIndex}.topic`}
+                    className="course-group-topic"
+                    style={{
+                      fontSize: 'var(--fs-base)',
+                      fontWeight: 600,
+                      color: 'var(--text-light)',
+                      marginBottom: '10px',
+                      fontFamily: 'var(--font-main)',
+                    }}
+                  />
                   <ul className="course-list" style={{
                     listStyle: 'none',
                     padding: 0,
@@ -76,19 +84,23 @@ export default function CoursesPanel() {
                     flexWrap: 'wrap',
                     gap: '8px',
                   }}>
-                    {courses.map((course, courseIndex) => (
-                      <li key={courseIndex} className="course-chip" style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: 'var(--fs-xs)',
-                        color: 'var(--text-light)',
-                        background: 'var(--bg-primary)',
-                        border: '1px solid rgba(255, 255, 255, 0.05)',
-                        padding: '6px 12px',
-                        borderRadius: '6px',
-                        transition: 'var(--transition)',
-                      }}>
-                        {course}
-                      </li>
+                    {courses.map((_, courseIndex) => (
+                      <EditableText
+                        key={courseIndex}
+                        as="li"
+                        path={`courses.completedGroups.${groupIndex}.courses.${courseIndex}`}
+                        className="course-chip"
+                        style={{
+                          fontFamily: 'var(--font-mono)',
+                          fontSize: 'var(--fs-xs)',
+                          color: 'var(--text-light)',
+                          background: 'var(--bg-primary)',
+                          border: '1px solid rgba(255, 255, 255, 0.05)',
+                          padding: '6px 12px',
+                          borderRadius: '6px',
+                          transition: 'var(--transition)',
+                        }}
+                      />
                     ))}
                   </ul>
                 </article>
@@ -115,9 +127,11 @@ export default function CoursesPanel() {
               flexWrap: 'wrap',
               gap: '8px',
             }}>
-              {learning.map((item, idx) => (
-                <span
+              {learning.map((_, idx) => (
+                <EditableText
                   key={idx}
+                  as="span"
+                  path={`courses.learning.${idx}`}
                   className="learning-chip"
                   style={{
                     fontFamily: 'var(--font-mono)',
@@ -129,9 +143,7 @@ export default function CoursesPanel() {
                     borderRadius: '999px',
                     transition: 'var(--transition)',
                   }}
-                >
-                  {item}
-                </span>
+                />
               ))}
             </div>
           </div>
@@ -174,7 +186,7 @@ export default function CoursesPanel() {
                       }}
                     >
                       <i className="fas fa-certificate" style={{ color: 'var(--accent)', fontSize: '16px' }} aria-hidden="true" />
-                      <span>{cert.title}</span>
+                      <EditableText as="span" path={`courses.certificates.${idx}.title`} />
                       <i className="fas fa-external-link-alt" style={{ marginLeft: 'auto', color: 'var(--text-dark)', fontSize: '12px' }} aria-hidden="true" />
                     </a>
                   ) : (
@@ -190,7 +202,7 @@ export default function CoursesPanel() {
                       }}
                     >
                       <i className="fas fa-certificate" style={{ color: 'var(--accent)', fontSize: '16px' }} aria-hidden="true" />
-                      <span>{cert.title}</span>
+                      <EditableText as="span" path={`courses.certificates.${idx}.title`} />
                     </span>
                   )}
                 </li>
@@ -202,8 +214,10 @@ export default function CoursesPanel() {
         {/* Platform link */}
         {platformUrl && (
           <div className="courses-platform-link" style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px solid var(--bg-tertiary)', textAlign: 'center' }} data-reveal>
-            <a
+            <EditableLink
+              path="courses.platformUrl"
               href={platformUrl}
+              showEditButton={false}
               target="_blank"
               rel="noopener noreferrer"
               className="btn"
@@ -211,7 +225,7 @@ export default function CoursesPanel() {
             >
               <i className="fas fa-external-link-alt" aria-hidden="true" />
               <span>View platform</span>
-            </a>
+            </EditableLink>
           </div>
         )}
 

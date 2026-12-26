@@ -1,30 +1,36 @@
 import { useReveal } from "../hooks/useReveal";
+import { EditableText, usePortfolioContent } from "../features/admin";
 
 /**
  * About section — preserves all original HTML structure, inline styles, and classes.
  */
 export default function About() {
   const aboutRef = useReveal({ selector: '[data-reveal]', stagger: 0.08 });
+  const { content } = usePortfolioContent();
+  const about = content.about;
+  const paragraphs = Array.isArray(about.paragraphs) ? about.paragraphs : [];
+  const principles = Array.isArray(about.principles) ? about.principles : [];
+  const stats = Array.isArray(about.stats) ? about.stats : [];
 
   return (
     <section id="about" className="section-container" tabIndex={-1} ref={aboutRef}>
-      <h2 className="section-heading" data-reveal>About Me</h2>
+      <EditableText
+        as="h2"
+        path="about.heading"
+        className="section-heading"
+        data-reveal
+      />
       <div className="about-inner">
         <div className="about-text">
-          <p data-reveal>
-            Hello! My name is Youssef and I enjoy creating things that live on
-            the internet. My interest in software development started back
-            when I began dissecting complex problems and realized the power of
-            architecting elegant solutions.
-          </p>
-          <p data-reveal>
-            At 25, I completed ENAA&apos;s Full-Stack Java &amp; React bootcamp
-            (2026) and I am now interning at SNRT. My journey is driven by an
-            unwavering passion for technology and a proactive, self-taught
-            approach. I dedicate my time to personal projects, mastering robust
-            backend logic, and crafting intuitive user interfaces.
-          </p>
-          <p data-reveal>Here are a few principles that drive my work:</p>
+          {paragraphs.map((paragraph, index) => (
+            <EditableText
+              key={index}
+              as="p"
+              path={`about.paragraphs.${index}`}
+              multiline
+              data-reveal
+            />
+          ))}
           <ul
             style={{
               display: 'grid',
@@ -35,33 +41,29 @@ export default function About() {
               fontSize: 'var(--fs-sm)',
             }}
           >
-            <li data-reveal>
-              <i className="fas fa-caret-right" style={{ color: 'var(--accent)', marginRight: '5px' }}></i>
-              Algorithmic Prowess
-            </li>
-            <li data-reveal>
-              <i className="fas fa-caret-right" style={{ color: 'var(--accent)', marginRight: '5px' }}></i>
-              Project-Centric Dev
-            </li>
-            <li data-reveal>
-              <i className="fas fa-caret-right" style={{ color: 'var(--accent)', marginRight: '5px' }}></i>
-              Full-Stack Aspiration
-            </li>
-            <li data-reveal>
-              <i className="fas fa-caret-right" style={{ color: 'var(--accent)', marginRight: '5px' }}></i>
-              Perpetual Growth
-            </li>
+            {principles.map((principle, index) => (
+              <li key={index} data-reveal>
+                <i className="fas fa-caret-right" style={{ color: 'var(--accent)', marginRight: '5px' }}></i>
+                <EditableText as="span" path={`about.principles.${index}`} />
+              </li>
+            ))}
           </ul>
 
           <div className="about-stats">
-            <div className="stat-item" data-reveal>
-              <div className="stat-num">2+</div>
-              <div className="stat-text">Years of Coding Experience</div>
-            </div>
-            <div className="stat-item" data-reveal>
-              <div className="stat-num">10+</div>
-              <div className="stat-text">Completed Projects</div>
-            </div>
+            {stats.map((stat, index) => (
+              <div key={index} className="stat-item" data-reveal>
+                <EditableText
+                  as="div"
+                  path={`about.stats.${index}.value`}
+                  className="stat-num"
+                />
+                <EditableText
+                  as="div"
+                  path={`about.stats.${index}.label`}
+                  className="stat-text"
+                />
+              </div>
+            ))}
           </div>
         </div>
       </div>

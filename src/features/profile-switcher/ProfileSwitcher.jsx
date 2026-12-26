@@ -7,6 +7,7 @@ import { DockerHubSection } from '../dockerhub/components';
 import CoursesPanel from '../courses/components/CoursesPanel';
 import { useReveal } from '../../hooks/useReveal';
 import { scheduleRefresh } from '../../animations/gsap';
+import { EditableText } from '../admin';
 import './ProfileSwitcher.css';
 
 export default function ProfileSwitcher() {
@@ -70,7 +71,12 @@ export default function ProfileSwitcher() {
 
   return (
     <section id="profiles" className="profile-switcher" tabIndex={-1} ref={profilesRef}>
-      <h2 className="section-heading" data-reveal>Profiles</h2>
+      <EditableText
+        as="h2"
+        path="profiles.heading"
+        className="section-heading"
+        data-reveal
+      />
       <div className="profile-switcher-tabs" role="tablist" aria-label="Profile platforms" ref={tabsRef} onKeyDown={handleKeyDown} data-reveal>
         {tabs.map((tab) => (
           <button

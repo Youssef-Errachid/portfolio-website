@@ -1,9 +1,9 @@
 import { useCallback, useState } from 'react';
-import networkData from '../../../data/network.manual.json';
 import SectionErrorBoundary from '../../../components/SectionErrorBoundary';
 import { useReveal } from '../../../hooks/useReveal';
 import { isValidUrl } from '../utils';
 import DeveloperModal from './DeveloperModal';
+import { EditableText, usePortfolioContent } from '../../admin';
 import './NetworkSection.css';
 
 /**
@@ -15,6 +15,8 @@ import './NetworkSection.css';
  * All data comes from network.manual.json — no external fetches, no images.
  */
 export default function NetworkSection() {
+  const { content, isEditing } = usePortfolioContent();
+  const networkData = content.network || {};
   const { intro, developers = [] } = networkData;
   const networkRef = useReveal({ selector: '[data-reveal]', stagger: 0.08 });
   const [openModal, setOpenModal] = useState(null);
@@ -85,37 +87,60 @@ export default function NetworkSection() {
   return (
     <SectionErrorBoundary fallback={<section id="network" className="error-fallback" tabIndex={-1} style={{ padding: '40px 20px', textAlign: 'center' }}><p style={{ color: 'var(--text-dark)', fontFamily: 'var(--font-mono)', fontSize: 'var(--fs-sm)' }}>Unable to load Developer Network section.</p></section>}>
       <section id="network" tabIndex={-1} ref={networkRef}>
-        <h2 className="section-heading" data-reveal>Developer Network</h2>
+        <EditableText
+          as="h2"
+          path="network.heading"
+          className="section-heading"
+          data-reveal
+        />
 
-        {intro && (
-          <p className="network-intro" data-reveal style={{
-            fontSize: 'var(--fs-base)',
-            color: 'var(--text-dark)',
-            marginBottom: '40px',
-            maxWidth: '700px',
-            lineHeight: 1.7
-          }}>
-            {intro}
-          </p>
+        {(intro || isEditing) && (
+          <EditableText
+            as="p"
+            path="network.intro"
+            multiline
+            className="network-intro"
+            data-reveal
+            style={{
+              fontSize: 'var(--fs-base)',
+              color: 'var(--text-dark)',
+              marginBottom: '40px',
+              maxWidth: '700px',
+              lineHeight: 1.7
+            }}
+          />
         )}
 
         <div className="network-grid" data-reveal>
-          {Array.isArray(developers) && developers.length > 0 && developers.map((dev) => (
+          {Array.isArray(developers) && developers.length > 0 && developers.map((dev, devIndex) => (
             <article key={dev.id} className="network-card">
               <div className="network-card__header">
                 <div className="network-avatar" aria-hidden="true">
                   <span>{getInitials(dev.name)}</span>
                 </div>
                 <div className="network-card__identity">
-                  <h3 className="network-card__name">{dev.name}</h3>
-                  {dev.role && (
-                    <p className="network-card__role">{dev.role}</p>
+                  <EditableText
+                    as="h3"
+                    path={`network.developers.${devIndex}.name`}
+                    className="network-card__name"
+                  />
+                  {(dev.role || isEditing) && (
+                    <EditableText
+                      as="p"
+                      path={`network.developers.${devIndex}.role`}
+                      className="network-card__role"
+                    />
                   )}
                 </div>
               </div>
 
-              {dev.bio && (
-                <p className="network-card__bio">{dev.bio}</p>
+              {(dev.bio || isEditing) && (
+                <EditableText
+                  as="p"
+                  path={`network.developers.${devIndex}.bio`}
+                  multiline
+                  className="network-card__bio"
+                />
               )}
 
               {Array.isArray(dev.currentlyBuilding) && dev.currentlyBuilding.length > 0 && (

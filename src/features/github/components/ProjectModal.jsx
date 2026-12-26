@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useGithub } from '../GithubProvider';
 import { repoFromUrl, timeAgo, LANG_COLORS, getRepoDetails } from '../utils';
+import { resolveMediaUrl } from '../../../utils/media';
 
 /**
  * Project details popup: real language breakdown, latest commit and README,
@@ -68,7 +69,7 @@ export default function ProjectModal({ project, live, demo, onClose }) {
         </button>
 
         <div className="pm-img">
-          <img src={project.img} alt={project.alt} />
+          <img src={resolveMediaUrl(project.img)} alt={project.alt} />
         </div>
 
         <div className="pm-body">
@@ -121,8 +122,8 @@ export default function ProjectModal({ project, live, demo, onClose }) {
               <div className="pm-shots">
                 {project.screenshots.map((src, idx) => (
                   <div key={src} className="pm-shot">
-                    <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`View screenshot ${idx + 1}`}>
-                      <img src={src} alt={`${project.title} screenshot ${idx + 1}`} loading="lazy" />
+                    <a href={resolveMediaUrl(src)} target="_blank" rel="noopener noreferrer" aria-label={`View screenshot ${idx + 1}`}>
+                      <img src={resolveMediaUrl(src)} alt={`${project.title} screenshot ${idx + 1}`} loading="lazy" />
                     </a>
                     <span className="pm-shot-label">Click to enlarge</span>
                   </div>

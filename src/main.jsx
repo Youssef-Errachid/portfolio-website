@@ -1,10 +1,17 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { GithubProvider } from './features/github/GithubProvider'
+import {
+  AdminAuthProvider,
+  AdminEditorProvider,
+  AdminLogin,
+  ContentProvider,
+} from './features/admin'
 import { scheduleRefresh } from './animations/gsap'
 import './index.css'
 import './github.css'
 import './features/profile-switcher/ProfileSwitcher.css'
+import './features/admin/styles/admin.css'
 import App from './App.jsx'
 
 // Global ScrollTrigger refresh on load and fonts ready
@@ -29,12 +36,32 @@ function hidePreloader() {
   }
 }
 
+const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+const isAdminLoginRoute = currentPath === '/admin';
+if (isAdminLoginRoute) {
+  // The public layout offsets body by the fixed header height; the standalone
+  // login page has no header.
+  document.documentElement.classList.add('admin-login-route');
+}
+
 const root = createRoot(document.getElementById('root'));
 root.render(
   <StrictMode>
-    <GithubProvider>
-      <App />
-    </GithubProvider>
+    {isAdminLoginRoute ? (
+      <AdminAuthProvider>
+        <AdminLogin />
+      </AdminAuthProvider>
+    ) : (
+      <GithubProvider>
+        <ContentProvider>
+          <AdminAuthProvider>
+            <AdminEditorProvider>
+              <App />
+            </AdminEditorProvider>
+          </AdminAuthProvider>
+        </ContentProvider>
+      </GithubProvider>
+    )}
   </StrictMode>,
 );
 

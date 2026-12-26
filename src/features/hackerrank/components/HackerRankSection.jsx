@@ -4,9 +4,12 @@ import { timeAgo, getStarIcons } from '../utils';
 import { useReveal } from '../../../hooks/useReveal';
 import { SITE } from '../../../data/site';
 import { isValidUrl } from '../../../utils/url';
+import { usePortfolioContent } from '../../admin';
 
 export default function HackerRankSection() {
   const { data, loading, error } = useContext(HackerRankContext);
+  const { content } = usePortfolioContent();
+  const profileUrl = content.site?.links?.hackerrank || SITE.links.hackerrank;
   const hrRef = useReveal({ selector: '[data-reveal]', stagger: 0.06 });
 
   return (
@@ -136,7 +139,7 @@ export default function HackerRankSection() {
       )}
 
       <div className="hr-cta" data-reveal>
-        <a href={SITE.links.hackerrank} target="_blank" rel="noopener noreferrer" className="btn">
+        <a href={profileUrl} target="_blank" rel="noopener noreferrer" className="btn">
           <i className="fab fa-hackerrank" style={{ marginRight: '10px' }}></i>View on HackerRank
         </a>
       </div>

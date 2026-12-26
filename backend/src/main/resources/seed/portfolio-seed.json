@@ -1,0 +1,995 @@
+{
+  "content": {
+    "site": {
+      "name": "Youssef Errachid",
+      "role": "Full-Stack Developer · Java, Spring Boot & React",
+      "location": "Morocco",
+      "email": "yousseferrachid91@gmail.com",
+      "phone": "+212780769587",
+      "phoneDisplay": "+212 780-769587",
+      "whatsapp": "https://wa.me/212780769587",
+      "resumeUrl": "/files/Youssef-Errachid-CV.pdf",
+      "status": "Open to work",
+      "headerSubtitle": "Full-Stack Developer",
+      "headerResumeLabel": "Resume",
+      "links": {
+        "github": "https://github.com/Youssef-Errachid",
+        "hackerrank": "https://www.hackerrank.com/profile/yousseferrachid1",
+        "stackoverflow": "https://stackoverflow.com/users/27313124",
+        "dockerhub": "https://hub.docker.com/u/errachid",
+        "linkedin": "https://linkedin.com/in/youssef-errachid",
+        "bluesky": "https://bsky.app/profile/errachid01.bsky.social",
+        "x": "https://x.com/Y_Errachid",
+        "instagram": "https://www.instagram.com/yousseferrachid01",
+        "youtube": "https://www.youtube.com/@Y_Errachid",
+        "facebook": "https://www.facebook.com/youssef.errachid.56",
+        "discord": "https://discord.com/users/1212458539466096643",
+        "whatsapp": "https://wa.me/212780769587"
+      }
+    },
+    "navigation": [
+      {
+        "href": "#about",
+        "label": "About",
+        "footerLabel": "About"
+      },
+      {
+        "href": "#experience",
+        "label": "Experience",
+        "footerLabel": "My Journey"
+      },
+      {
+        "href": "#skills",
+        "label": "Skills",
+        "footerLabel": "Technical Arsenal"
+      },
+      {
+        "href": "#projects",
+        "label": "Work",
+        "footerLabel": "Work"
+      },
+      {
+        "href": "#profiles",
+        "label": "Profiles",
+        "footerLabel": "Profiles"
+      },
+      {
+        "href": "#contact",
+        "label": "Contact",
+        "footerLabel": "Contact"
+      }
+    ],
+    "hero": {
+      "eyebrow": "Hi, my name is",
+      "title": "Youssef Errachid.",
+      "subtitlePhrases": [
+        "Building Digital Solutions.",
+        "Crafting Robust Applications.",
+        "Evolving Full-Stack Dev.",
+        "Passionate Problem Solver."
+      ],
+      "descriptionFull": "I'm a self-driven Full-Stack Developer specializing in building (and occasionally designing) exceptional digital experiences. Currently a Software Developer Intern at SNRT in Rabat, building an AI-powered (RAG) search system over documents and audio.",
+      "descriptionShort": "Full-Stack Developer, currently an intern at SNRT in Rabat building an AI-powered (RAG) search system over documents and audio.",
+      "techChips": [
+        "Java",
+        "Spring Boot",
+        "React",
+        "Node.js",
+        "Python"
+      ],
+      "cta": {
+        "workDesktop": "Check out my work!",
+        "workMobile": "View work",
+        "contact": "Get in Touch",
+        "cv": "Download CV"
+      },
+      "image": {
+        "src": "/images/profile.png",
+        "alt": "Youssef Errachid"
+      }
+    },
+    "about": {
+      "heading": "About Me",
+      "paragraphs": [
+        "Hello! My name is Youssef and I enjoy creating things that live on the internet. My interest in software development started back when I began dissecting complex problems and realized the power of architecting elegant solutions.",
+        "At 25, I completed ENAA's Full-Stack Java & React bootcamp (2026) and I am now interning at SNRT. My journey is driven by an unwavering passion for technology and a proactive, self-taught approach. I dedicate my time to personal projects, mastering robust backend logic, and crafting intuitive user interfaces.",
+        "Here are a few principles that drive my work:"
+      ],
+      "principles": [
+        "Algorithmic Prowess",
+        "Project-Centric Dev",
+        "Full-Stack Aspiration",
+        "Perpetual Growth"
+      ],
+      "stats": [
+        {
+          "value": "2+",
+          "label": "Years of Coding Experience"
+        },
+        {
+          "value": "10+",
+          "label": "Completed Projects"
+        }
+      ]
+    },
+    "experience": {
+      "heading": "My Journey",
+      "items": [
+        {
+          "id": "snrt",
+          "icon": "fas fa-briefcase",
+          "date": "Oct 2026 — Jan 2027",
+          "title": "Software Developer Intern",
+          "org": "SNRT, Rabat",
+          "desc": "Building an intelligent RAG search system over documents (PDF, DOCX, CSV, XML) and audio with my teammate Ayoub Sofi. The pipeline uses Apache Tika with OCR and ffmpeg + faster-whisper for extraction, MongoDB for storage, Apache Solr for BM25 and vector indexing, and a FastAPI + React frontend with a local LLM via Ollama, all containerized with Docker.",
+          "tags": [
+            "RAG",
+            "FastAPI",
+            "React",
+            "Apache Solr",
+            "MongoDB",
+            "Ollama",
+            "Docker"
+          ],
+          "current": true
+        },
+        {
+          "id": "enaa",
+          "icon": "fas fa-university",
+          "date": "Jan 2026 — Sep 2026",
+          "title": "Full-Stack Java & React Bootcamp",
+          "org": "École Numérique Ahmed Al Hansali (ENAA), Beni Mellal",
+          "desc": "Completed an intensive 9-month program covering Java/OOP, Java EE (Servlets, JPA, Thymeleaf), Spring Boot REST APIs, Spring Security + JWT, Docker and CI/CD (Jenkins, GitHub Actions), React (hooks, Router, Redux Toolkit, testing), and microservices with Spring Cloud. Included a first look at LLMs, RAG, and AI agents.",
+          "tags": [
+            "Java",
+            "Spring Boot",
+            "React",
+            "Spring Cloud",
+            "Docker",
+            "CI/CD",
+            "LLMs/RAG"
+          ],
+          "current": false
+        },
+        {
+          "id": "growth",
+          "icon": "fas fa-laptop-code",
+          "date": "2023 — Present",
+          "title": "Full-Stack Developer in Growth",
+          "org": "Self-taught builder of modern web and backend solutions",
+          "desc": "I'm focused on building secure, modern applications with Java, Spring Boot, React, and REST APIs. My work centers on turning real-world ideas into practical projects with strong architecture, clean code, and a problem-solving mindset.",
+          "tags": [
+            "Java",
+            "Spring Boot",
+            "React",
+            "REST APIs",
+            "Clean Architecture"
+          ],
+          "current": false
+        },
+        {
+          "id": "bac",
+          "icon": "fas fa-graduation-cap",
+          "date": "2020 — 2021",
+          "title": "Baccalauréat Sciences de la Vie et de la Terre",
+          "org": "Lycée Moulay Rachid, Aguelmous",
+          "desc": "Completed a scientific baccalaureate that sharpened my analytical thinking, discipline, and ability to approach challenges with a methodical mindset.",
+          "tags": [
+            "Science",
+            "Mathematics",
+            "Analytical Thinking"
+          ],
+          "current": false
+        }
+      ]
+    },
+    "skills": {
+      "heading": "Technical Arsenal",
+      "subtitle": "The tools and technologies I use to design, build and ship full-stack applications.",
+      "cards": [
+        {
+          "id": "frontend",
+          "title": "Frontend",
+          "description": "Responsive, accessible interfaces built with React and modern CSS.",
+          "chips": [
+            "HTML5",
+            "CSS3",
+            "JavaScript",
+            "React.js",
+            "Tailwind CSS",
+            "Bootstrap",
+            "Material UI",
+            "Lucide React",
+            "React Icons",
+            "Axios"
+          ]
+        },
+        {
+          "id": "backend",
+          "title": "Backend",
+          "description": "Secure, scalable REST APIs with Java and the Spring ecosystem.",
+          "chips": [
+            "Java",
+            "C++",
+            "Spring Framework",
+            "Spring Boot",
+            "Spring Security",
+            "Spring Data JPA",
+            "REST APIs",
+            "JWT",
+            "JUnit"
+          ]
+        },
+        {
+          "id": "databases",
+          "title": "Databases",
+          "description": "Relational data modelling and efficient queries with MySQL.",
+          "chips": [
+            "MySQL",
+            "SQL"
+          ]
+        },
+        {
+          "id": "workflow",
+          "title": "Tools & Workflow",
+          "description": "Version control, containers, testing and deployment from code to production.",
+          "chips": [
+            "Git",
+            "GitHub",
+            "Docker",
+            "Swagger",
+            "Maven",
+            "IntelliJ IDEA",
+            "VS Code",
+            "Postman",
+            "Agile / Scrum",
+            "Vercel",
+            "Netlify",
+            "Render"
+          ]
+        }
+      ]
+    },
+    "projects": {
+      "heading": "Some Things I've Built"
+    },
+    "projectFilters": [
+      {
+        "label": "All Projects",
+        "value": "all"
+      },
+      {
+        "label": "Python / AI",
+        "value": "python"
+      },
+      {
+        "label": "Java / Java EE",
+        "value": "java"
+      },
+      {
+        "label": "JavaScript",
+        "value": "javascript"
+      },
+      {
+        "label": "C++",
+        "value": "cpp"
+      }
+    ],
+    "profiles": {
+      "heading": "Profiles"
+    },
+    "network": {
+      "heading": "Developer Network",
+      "intro": "Developers from my circle, with links to their work.",
+      "developers": [
+        {
+          "id": "mouad-charadi",
+          "name": "Mouad Charadi",
+          "role": "Full-Stack Web Developer",
+          "bio": "Builds full-stack products end to end with the MERN stack, Next.js and NestJS, from database design to animated interfaces.",
+          "currentlyBuilding": [
+            "FlahaaPro (agricultural workforce SaaS)",
+            "Baz Academy (Arabic e-learning platform)"
+          ],
+          "skills": [
+            "JavaScript",
+            "TypeScript",
+            "React",
+            "Next.js",
+            "Node.js",
+            "NestJS",
+            "MongoDB",
+            "PostgreSQL",
+            "GSAP",
+            "Docker"
+          ],
+          "school": "École Numérique Ahmed Al Hansali",
+          "sharedSchool": true,
+          "portfolioUrl": "https://mch-22.vercel.app/",
+          "github": "",
+          "linkedin": "",
+          "details": {
+            "about": "Full-stack web developer who builds products end to end, from database design to polished, animated interfaces. Works mainly with the MERN stack, Next.js and NestJS, and is currently shipping FlahaaPro and Baz Academy.",
+            "availability": "Available for freelance work.",
+            "focusAreas": [
+              {
+                "title": "Full-stack web apps",
+                "text": "MERN and Next.js applications built end to end, from schema design to a coherent interface."
+              },
+              {
+                "title": "Frontend engineering",
+                "text": "React and Next.js interfaces with Redux Toolkit and Tailwind, responsive on every screen."
+              },
+              {
+                "title": "Backend & APIs",
+                "text": "REST APIs with Node, Express, NestJS and Fastify, with JWT authentication and validation, on MongoDB or PostgreSQL."
+              },
+              {
+                "title": "AI features",
+                "text": "RAG pipelines, pgvector search, and AI summaries and quiz generation in real product flows."
+              },
+              {
+                "title": "Motion & interaction",
+                "text": "GSAP scroll animation and micro-interactions that guide attention."
+              },
+              {
+                "title": "Delivery & testing",
+                "text": "Docker, GitHub Actions, Vitest and Playwright."
+              }
+            ],
+            "skillGroups": [
+              {
+                "group": "Languages",
+                "items": [
+                  "JavaScript",
+                  "TypeScript",
+                  "HTML5",
+                  "CSS3"
+                ]
+              },
+              {
+                "group": "Frontend",
+                "items": [
+                  "React",
+                  "Next.js",
+                  "Redux Toolkit",
+                  "Tailwind CSS",
+                  "GSAP"
+                ]
+              },
+              {
+                "group": "Backend",
+                "items": [
+                  "Node.js",
+                  "Express",
+                  "NestJS",
+                  "Fastify",
+                  "JWT"
+                ]
+              },
+              {
+                "group": "Databases",
+                "items": [
+                  "MongoDB",
+                  "PostgreSQL",
+                  "pgvector"
+                ]
+              },
+              {
+                "group": "Tools & testing",
+                "items": [
+                  "Docker",
+                  "GitHub Actions",
+                  "Vitest",
+                  "Playwright"
+                ]
+              }
+            ],
+            "projects": [
+              {
+                "name": "FlahaaPro",
+                "description": "Agricultural workforce SaaS platform."
+              },
+              {
+                "name": "Baz Academy",
+                "description": "Arabic e-learning platform."
+              },
+              {
+                "name": "Secure Crowdfunding Backend API",
+                "description": "Backend API for a crowdfunding platform."
+              },
+              {
+                "name": "SubLedger",
+                "description": "FinTech subscription backend API."
+              },
+              {
+                "name": "InvoiceFund",
+                "description": "Crowdfunding single-page application."
+              },
+              {
+                "name": "AniVerse",
+                "description": "Anime discovery app."
+              },
+              {
+                "name": "Landing pages",
+                "description": "Fitness, travel agency, watches and NFT marketplace landing pages."
+              }
+            ],
+            "journey": [
+              {
+                "title": "Full-Stack Web Development",
+                "place": "École Numérique Ahmed Al Hansali (ENAA)",
+                "note": "Intensive full-stack training covering JavaScript, the MERN stack, API design and deployment. First-year project: FlahaaPro."
+              },
+              {
+                "title": "Physics, Electronics",
+                "place": "University",
+                "note": "Electronics and physics foundation."
+              },
+              {
+                "title": "Self-directed learning",
+                "note": "AI, LLMs and RAG; Linux system administration."
+              }
+            ]
+          }
+        },
+        {
+          "id": "ayoub-sofi",
+          "name": "Ayoub Sofi",
+          "role": "Full Stack Developer",
+          "bio": "Designs and builds scalable web applications with clean architecture, from the Laravel API to the React interface.",
+          "currentlyBuilding": [
+            "DelishUp (pastry shop platform)",
+            "ElectroKamal (e-commerce platform)"
+          ],
+          "skills": [
+            "Laravel",
+            "PHP",
+            "React",
+            "MySQL",
+            "Tailwind CSS",
+            "REST API",
+            "Sanctum",
+            "Docker",
+            "Git"
+          ],
+          "school": "ISTA Kasba Tadla",
+          "sharedSchool": false,
+          "portfolioUrl": "https://ayoubsofi.dev/",
+          "github": "",
+          "linkedin": "",
+          "details": {
+            "about": "Full-stack developer who designs and builds modern, scalable web applications with clean architecture, intuitive interfaces and reliable backend systems.",
+            "availability": "Open to freelance projects, contract opportunities, internships and full-time roles.",
+            "focusAreas": [
+              {
+                "title": "Backend development",
+                "text": "Well-structured Laravel back ends with Eloquent, REST APIs and API authentication."
+              },
+              {
+                "title": "Frontend development",
+                "text": "Responsive React interfaces with Tailwind CSS, Vite and Axios."
+              },
+              {
+                "title": "Database design",
+                "text": "Schemas, migrations, relationships and query optimization with MySQL."
+              },
+              {
+                "title": "Authentication & security",
+                "text": "Laravel Sanctum, role-based access control, authorization and validation."
+              },
+              {
+                "title": "Architecture",
+                "text": "MVC, API-first design and clean architecture for maintainable codebases."
+              }
+            ],
+            "skillGroups": [
+              {
+                "group": "Backend",
+                "items": [
+                  "Laravel",
+                  "PHP",
+                  "Eloquent ORM",
+                  "REST API",
+                  "API Authentication"
+                ]
+              },
+              {
+                "group": "Frontend",
+                "items": [
+                  "React",
+                  "JavaScript",
+                  "Tailwind CSS",
+                  "Vite",
+                  "Axios"
+                ]
+              },
+              {
+                "group": "Database",
+                "items": [
+                  "MySQL",
+                  "Database Design",
+                  "Migrations",
+                  "Query Optimization"
+                ]
+              },
+              {
+                "group": "Security",
+                "items": [
+                  "Laravel Sanctum",
+                  "RBAC",
+                  "Authorization",
+                  "Validation"
+                ]
+              },
+              {
+                "group": "Tools",
+                "items": [
+                  "Git",
+                  "GitHub",
+                  "Docker",
+                  "Composer",
+                  "npm",
+                  "Linux",
+                  "VS Code"
+                ]
+              }
+            ],
+            "projects": [
+              {
+                "name": "ElectroKamal",
+                "status": "Completed",
+                "description": "E-commerce platform for an electronics store with catalog management, new and used product filters and cash-on-delivery ordering.",
+                "stack": [
+                  "Laravel",
+                  "React",
+                  "REST API",
+                  "MySQL",
+                  "Docker",
+                  "Tailwind CSS"
+                ]
+              },
+              {
+                "name": "DelishUp",
+                "status": "In development",
+                "description": "Pastry shop platform with product management, ordering workflows and a customer-facing interface.",
+                "stack": [
+                  "Laravel",
+                  "React",
+                  "MySQL",
+                  "Tailwind CSS"
+                ]
+              },
+              {
+                "name": "Meettora",
+                "status": "Completed",
+                "description": "Medical management platform built around an API-first Laravel back end and a React front end.",
+                "stack": [
+                  "Laravel",
+                  "React",
+                  "REST API",
+                  "MySQL",
+                  "Sanctum"
+                ]
+              },
+              {
+                "name": "GestionFactures",
+                "status": "Completed",
+                "description": "Invoice management application for clients, invoices, payments and PDF documents.",
+                "stack": [
+                  "Laravel",
+                  "PHP",
+                  "MySQL",
+                  "Blade"
+                ]
+              }
+            ],
+            "journey": [
+              {
+                "period": "2025 to present",
+                "title": "Full Stack Development",
+                "place": "Independent projects",
+                "note": "Building Laravel and React applications, from API design to production-ready interfaces."
+              },
+              {
+                "period": "2023 to 2025",
+                "title": "Specialized Technician, Digital Development",
+                "place": "ISTA Kasba Tadla",
+                "note": "Specialized technical training in digital development."
+              },
+              {
+                "period": "2023",
+                "title": "Baccalauréat, Mathematical Sciences A"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "courses": {
+      "platform": "ProgrammingAdvices",
+      "platformUrl": "https://programmingadvices.com",
+      "updatedAt": "2026-12-12",
+      "completedGroups": [
+        {
+          "topic": "Algorithms & Problem Solving",
+          "courses": [
+            "Algorithms & Problem-Solving – Level 1",
+            "Algorithms & Problem-Solving – Level 1 (Solutions)",
+            "Algorithms & Problem Solving – Level 3",
+            "Algorithms & Problem Solving – Level 4",
+            "Algorithms & Problem Solving – Level 5"
+          ]
+        },
+        {
+          "topic": "Object-Oriented Programming",
+          "courses": [
+            "OOP as it Should Be (Concepts)",
+            "OOP as it Should Be (Applications)",
+            "OOP as it Should Be in C# (Concepts & Ways)"
+          ]
+        },
+        {
+          "topic": "Data Structures",
+          "courses": [
+            "Data Structures – Level 1"
+          ]
+        },
+        {
+          "topic": "Databases & SQL",
+          "courses": [
+            "Database Level 1 – SQL (Concepts and Practice)",
+            "Database – SQL (Projects & Practice)"
+          ]
+        },
+        {
+          "topic": "C++ and C#",
+          "courses": [
+            "Introduction to Programming with C++ – Level 1",
+            "Introduction to Programming Using C++ – Level 2",
+            "C# – Level 1",
+            "C# & Database Connectivity (ADO.NET)"
+          ]
+        }
+      ],
+      "learning": [
+        "HTML Deep Dive",
+        "CSS Foundations Deep Dive",
+        "Introduction to RESTful API",
+        "Git & GitHub for Beginners",
+        "JavaScript Essentials",
+        "TypeScript Fundamentals"
+      ],
+      "certificates": []
+    },
+    "contact": {
+      "label": "07. What's Next?",
+      "title": "Need more information?",
+      "infoHeading": "Send me a message",
+      "infoText": "For any question, project or collaboration, feel free to reach out using the form, or contact me directly.",
+      "infoNote": "For quick replies, WhatsApp is the fastest way to reach me.",
+      "items": [
+        {
+          "icon": "fab fa-whatsapp",
+          "text": "+212 780-769587",
+          "href": "https://wa.me/212780769587",
+          "external": true
+        },
+        {
+          "icon": "fas fa-phone",
+          "text": "+212 780-769587",
+          "href": "tel:+212780769587"
+        },
+        {
+          "icon": "far fa-envelope",
+          "text": "yousseferrachid91@gmail.com",
+          "href": "mailto:yousseferrachid91@gmail.com"
+        },
+        {
+          "icon": "fab fa-linkedin-in",
+          "text": "linkedin.com/in/youssef-errachid",
+          "href": "https://linkedin.com/in/youssef-errachid",
+          "external": true
+        },
+        {
+          "icon": "fab fa-github",
+          "text": "github.com/Youssef-Errachid",
+          "href": "https://github.com/Youssef-Errachid",
+          "external": true
+        },
+        {
+          "icon": "fas fa-location-dot",
+          "text": "Khenifra, Morocco",
+          "href": null
+        }
+      ],
+      "availabilityHeading": "Availability",
+      "availability": [
+        "Monday – Friday: 9h – 18h",
+        "Saturday: 10h – 14h",
+        "Response time: within 24h"
+      ]
+    },
+    "footer": {
+      "headings": {
+        "navigate": "Navigate",
+        "connect": "Connect",
+        "resources": "Resources"
+      },
+      "taglineLines": [
+        "Full-Stack Developer — Java · Spring Boot · React · AI (RAG).",
+        "Based in Morocco."
+      ],
+      "status": "Open to work",
+      "ctaTitle": "Let's work together",
+      "ctaText": "Have a project, a role, or an idea? Let's build something reliable.",
+      "ctaLabel": "Get in touch",
+      "builtWithLabel": "Built with",
+      "copyrightSuffix": "All rights reserved.",
+      "wordmark": "ERRACHID",
+      "connectLabels": {
+        "github": "GitHub",
+        "linkedin": "LinkedIn",
+        "bluesky": "Bluesky",
+        "hackerrank": "HackerRank",
+        "stackoverflow": "Stack Overflow",
+        "email": "Email",
+        "resume": "Resume"
+      },
+      "bottomLabels": {
+        "resume": "Resume",
+        "github": "GitHub",
+        "linkedin": "LinkedIn"
+      },
+      "backToTopLabel": "Back to top"
+    }
+  },
+  "projects": [
+    {
+      "id": "doc-audio-search",
+      "cat": "python",
+      "img": "/images/docai.webp",
+      "alt": "Intelligent Document & Audio Search – RAG search over documents and audio",
+      "github": "https://github.com/Youssef-Errachid/intelligent-document-audio-search--system",
+      "title": "Intelligent Document & Audio Search – RAG Search System",
+      "desc": "A full-stack search engine over PDFs, DOCX, CSV, XML and audio recordings, with keyword, semantic and hybrid search plus an AI assistant that answers with cited sources.",
+      "tech": [
+        "Python",
+        "FastAPI",
+        "React",
+        "Apache Solr",
+        "MongoDB",
+        "Ollama",
+        "Whisper",
+        "Apache Tika",
+        "Docker"
+      ],
+      "overview": "An internship project: a RAG-based system that makes documents and audio searchable by keywords or by meaning. Files go through an extraction pipeline (Tika with OCR for documents, ffmpeg + faster-whisper for audio), get stored in MongoDB, then indexed in Solr for both BM25 keyword search and vector (KNN) search. A FastAPI backend serves the search and the assistant to a React frontend, and every result points back to its source file, with timestamps for audio.",
+      "features": [
+        "Hybrid search merging BM25 and vector results with Reciprocal Rank Fusion",
+        "AI assistant (RAG) powered by a local LLM through Ollama, citing the passages it used",
+        "Audio transcription with timestamps, so results jump to the exact moment",
+        "OCR extraction for scanned documents via Apache Tika",
+        "Duplicate detection with file, audio and text hashes (SHA-256)",
+        "Falls back to keyword search automatically when the embedding model is down"
+      ],
+      "challenges": "My first project in Python and FastAPI. The hardest part was combining keyword and semantic results whose scores are not comparable, which I solved with rank-based fusion (RRF), and keeping the assistant grounded in the documents instead of inventing answers.",
+      "screenshots": [
+        "/images/Intelligent Document & Audio Search/Screenshot from 2026-11-27 20-01-25.png",
+        "/images/Intelligent Document & Audio Search/Screenshot from 2026-11-27 20-01-41.png",
+        "/images/Intelligent Document & Audio Search/Screenshot from 2026-11-27 20-01-51.png",
+        "/images/Intelligent Document & Audio Search/Screenshot from 2026-11-27 20-01-59.png",
+        "/images/Intelligent Document & Audio Search/Screenshot from 2026-11-27 20-02-09.png",
+        "/images/Intelligent Document & Audio Search/Screenshot from 2026-11-27 23-43-44.png",
+        "/images/Intelligent Document & Audio Search/Screenshot from 2026-11-27 23-43-54.png",
+        "/images/Intelligent Document & Audio Search/Screenshot from 2026-11-27 23-44-40.png",
+        "/images/Intelligent Document & Audio Search/Screenshot from 2026-11-27 23-44-50.png"
+      ],
+      "demo": "",
+      "featured": false,
+      "published": true,
+      "order": 0
+    },
+    {
+      "id": "e-social",
+      "cat": "java",
+      "img": "/images/e-social-systems.png",
+      "alt": "e-Social Systems – Java EE Social Security Management Platform",
+      "github": "https://github.com/Youssef-Errachid/e-Social-Systems.git",
+      "title": "e-Social Systems – Enterprise Social Security Application",
+      "desc": "A full-stack Java EE app that simulates a social security platform for managing employers, workers, declarations, and contribution rules.",
+      "tech": [
+        "Java EE",
+        "Servlets & JSP",
+        "JPA / Hibernate",
+        "MySQL",
+        "Tomcat",
+        "MVC Architecture"
+      ],
+      "demo": "",
+      "featured": false,
+      "published": true,
+      "order": 1
+    },
+    {
+      "id": "finpay",
+      "cat": "java",
+      "img": "/images/finpay.png",
+      "alt": "FinPay – Payment Management System",
+      "github": "https://github.com/Youssef-Errachid/FinPay",
+      "title": "FinPay – Payment & Invoicing Management System",
+      "desc": "A Java FinTech app for managing clients, invoices, payments, commissions, and financial reports in one place.",
+      "tech": [
+        "Java",
+        "JDBC",
+        "MySQL",
+        "PDF Generation",
+        "Excel Export",
+        "OOP",
+        "Maven"
+      ],
+      "demo": "",
+      "featured": false,
+      "published": true,
+      "order": 2
+    },
+    {
+      "id": "xtrade",
+      "cat": "java",
+      "img": "/images/XTrade.png",
+      "alt": "XTrade – Simplified Trading System",
+      "github": "https://github.com/Youssef-Errachid/Xtrade-App",
+      "title": "XTrade – Simplified Trading System",
+      "desc": "A Java console app that simulates trading with portfolios, asset transactions, and transaction history tracking.",
+      "tech": [
+        "Java",
+        "OOP",
+        "Console App",
+        "Data Validation"
+      ],
+      "demo": "",
+      "featured": false,
+      "published": true,
+      "order": 3
+    },
+    {
+      "id": "ebank",
+      "cat": "java",
+      "img": "/images/E-bank.png",
+      "alt": "E-BANK – Bank Management System",
+      "github": "https://github.com/Youssef-Errachid/E-BANK-Bank-Management-System",
+      "title": "E-BANK – Bank Management System",
+      "desc": "A Java console banking app for managing accounts, deposits, withdrawals, transfers, and basic account operations.",
+      "tech": [
+        "Java",
+        "OOP",
+        "Console App",
+        "Data Validation"
+      ],
+      "demo": "",
+      "featured": false,
+      "published": true,
+      "order": 4
+    },
+    {
+      "id": "course",
+      "cat": "java",
+      "img": "/images/course-management.png",
+      "alt": "Online Course Management System – Java Console App",
+      "github": "https://github.com/Youssef-Errachid/System-de-gestion-de-cours-en-line.git",
+      "title": "EduManager – Online Course Management System",
+      "desc": "A Java console app for managing students, instructors, courses, and registrations in an online learning system.",
+      "tech": [
+        "Java",
+        "OOP",
+        "Collections Framework",
+        "Console App",
+        "Input Validation"
+      ],
+      "demo": "",
+      "featured": false,
+      "published": true,
+      "order": 5
+    },
+    {
+      "id": "library",
+      "cat": "javascript",
+      "img": "/images/library-system.png",
+      "alt": "Library Management System – JS Console App",
+      "github": "https://github.com/Youssef-Errachid/Library-Management-System",
+      "title": "BiblioManager – Library Management System",
+      "desc": "A Node.js console app that simulates library operations for books, subscribers, and borrowing transactions.",
+      "tech": [
+        "JavaScript",
+        "Node.js",
+        "Console App",
+        "Relational Logic",
+        "State Management"
+      ],
+      "demo": "",
+      "featured": false,
+      "published": true,
+      "order": 6
+    },
+    {
+      "id": "todo",
+      "cat": "javascript",
+      "img": "/images/todo-list.png",
+      "alt": "To-Do List – JS Console App",
+      "github": "https://github.com/Youssef-Errachid/Todo-List-Manager",
+      "title": "Taskify – Interactive To-Do List Manager",
+      "desc": "A Node.js console app for creating, updating, completing, and organizing daily tasks with CRUD operations.",
+      "tech": [
+        "JavaScript",
+        "Node.js",
+        "Console App",
+        "CRUD Operations",
+        "Array Manipulation"
+      ],
+      "demo": "",
+      "featured": false,
+      "published": true,
+      "order": 7
+    },
+    {
+      "id": "calculator",
+      "cat": "javascript",
+      "img": "/images/calculator.png",
+      "alt": "JavaScript Console Calculator App",
+      "github": "https://github.com/Youssef-Errachid/calculator-project",
+      "title": "JS CALCULATOR – JavaScript Console App",
+      "desc": "A Node.js console calculator for arithmetic and scientific operations with history tracking and validation.",
+      "tech": [
+        "JavaScript",
+        "Node.js",
+        "Console App",
+        "Data Validation",
+        "Data Structures"
+      ],
+      "demo": "",
+      "featured": false,
+      "published": true,
+      "order": 8
+    },
+    {
+      "id": "rps",
+      "cat": "cpp",
+      "img": "/images/rock-paper-scissors.png",
+      "alt": "Rock Paper Scissors Game - C++ Console App",
+      "github": "https://github.com/Youssef-Errachid/Rock-Paper-ScissRock-Paper-Scissors-gameors-game/tree/master",
+      "title": "ROCK PAPER SCISSORS GAME – C++ Console App",
+      "desc": "A C++ console game where players compete against the computer in Rock, Paper, Scissors with score tracking.",
+      "tech": [
+        "C++",
+        "Console App",
+        "Enums",
+        "Structs",
+        "Random Logic"
+      ],
+      "demo": "",
+      "featured": false,
+      "published": true,
+      "order": 9
+    },
+    {
+      "id": "mathquiz",
+      "cat": "cpp",
+      "img": "/images/math-quiz-game.png",
+      "alt": "Math Quiz Game - C++ Console App",
+      "github": "https://github.com/Youssef-Errachid/Math-Quiz-Game/blob/master/MathOperationsQuiz.cpp",
+      "title": "MATH QUIZ GAME – C++ Console App",
+      "desc": "A C++ quiz game that generates math questions with multiple difficulty levels and score tracking.",
+      "tech": [
+        "C++",
+        "Console App",
+        "Enums",
+        "Structs",
+        "Random Generation"
+      ],
+      "demo": "",
+      "featured": false,
+      "published": true,
+      "order": 10
+    }
+  ]
+}

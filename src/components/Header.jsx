@@ -1,8 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
 import { FaEnvelope, FaPhoneAlt } from 'react-icons/fa';
-import { CONTACT_INFO } from '../constants/contact';
-import { NAV_LINKS } from '../constants/navigation';
-import { SITE } from '../data/site';
 import { useGithub } from '../features/github/GithubProvider';
 import {
   CircleArrowIcon,
@@ -15,24 +12,26 @@ import {
 } from './ui/index';
 import { gsap, prefersReducedMotion, supportsHover, useGSAP } from '../animations/gsap';
 import { scrollToSection } from '../utils/scroll';
+import {
+  EditableLink,
+  EditableText,
+  usePortfolioContent,
+} from '../features/admin';
 import './Header.css';
 
-const FINAL_NAME = 'Youssef Errachid';
 const CHARS = '!<>-_\\/[]{}—=+*^?#';
 const FALLBACK_AVATAR = 'https://avatars.githubusercontent.com/u/210685089?v=4';
-
-const SOCIAL_LINKS = [
-  { href: CONTACT_INFO.linkedin, label: 'LinkedIn', Icon: LinkedInIcon },
-  { href: CONTACT_INFO.github, label: 'GitHub', Icon: GitHubIcon },
-  { href: CONTACT_INFO.dockerhub, label: 'Docker Hub', Icon: DockerIcon },
-  { href: CONTACT_INFO.discord, label: 'Discord', Icon: DiscordIcon },
-  { href: CONTACT_INFO.whatsapp, label: 'WhatsApp', Icon: WhatsAppIcon },
-];
 
 export default function Header({ activeSection }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { data: githubData } = useGithub();
+  const { content, isEditing, updateContent } = usePortfolioContent();
+  const site = content.site;
+  const navigation = Array.isArray(content.navigation) ? content.navigation : [];
+  const siteNameRef = useRef(site.name);
+  const previousNameRef = useRef(site.name);
+  siteNameRef.current = site.name;
 
   const logoTextRef = useRef(null);
   const logoBracketRef = useRef(null);
@@ -42,6 +41,39 @@ export default function Header({ activeSection }) {
   const toggleRef = useRef(null);
 
   const closeMenu = () => setMenuOpen(false);
+
+  const socialLinks = [
+    {
+      href: site.links.linkedin,
+      path: 'site.links.linkedin',
+      label: 'LinkedIn',
+      Icon: LinkedInIcon,
+    },
+    {
+      href: site.links.github,
+      path: 'site.links.github',
+      label: 'GitHub',
+      Icon: GitHubIcon,
+    },
+    {
+      href: site.links.dockerhub,
+      path: 'site.links.dockerhub',
+      label: 'Docker Hub',
+      Icon: DockerIcon,
+    },
+    {
+      href: site.links.discord,
+      path: 'site.links.discord',
+      label: 'Discord',
+      Icon: DiscordIcon,
+    },
+    {
+      href: site.links.whatsapp,
+      path: 'site.links.whatsapp',
+      label: 'WhatsApp',
+      Icon: WhatsAppIcon,
+    },
+  ];
 
   const scrambleText = (element, targetText, duration = 1000) => {
     const startTime = Date.now();
@@ -72,15 +104,16 @@ export default function Header({ activeSection }) {
       const logoText = logoTextRef.current;
       const logoBracket = logoBracketRef.current;
       const logoSlash = logoSlashRef.current;
+      const targetName = siteNameRef.current;
 
       if (prefersReducedMotion()) {
-        logoText.textContent = FINAL_NAME;
+        logoText.textContent = targetName;
         return;
       }
 
       logoText.style.width = 'auto';
       logoText.style.opacity = '1';
-      logoText.textContent = ' '.repeat(FINAL_NAME.length);
+      logoText.textContent = ' '.repeat(targetName.length);
 
       const centerOffset = logoText.offsetWidth / 2;
       gsap.set(logoBracket, { x: centerOffset, opacity: 0 });
@@ -89,7 +122,7 @@ export default function Header({ activeSection }) {
       const tl = gsap.timeline({ delay: 0.2 });
       tl.to([logoBracket, logoSlash], { x: 0, opacity: 1, duration: 1, ease: 'expo.out' });
 
-      const introTimeoutId = setTimeout(() => scrambleText(logoText, FINAL_NAME, 1200), 300);
+      const introTimeoutId = setTimeout(() => scrambleText(logoText, targetName, 1200), 300);
 
       return () => {
         clearTimeout(introTimeoutId);
@@ -100,22 +133,32 @@ export default function Header({ activeSection }) {
     { scope: headerRef }
   );
 
+  // Keep the animated logo in sync when saved content loads after mount.
+  useEffect(() => {
+    if (previousNameRef.current === site.name) return;
+    previousNameRef.current = site.name;
+    clearInterval(scrambleRef.current);
+    if (!isEditing && logoTextRef.current) {
+      logoTextRef.current.innerText = site.name;
+    }
+  }, [site.name, isEditing]);
+
   // Logo hover (mouse only — touch taps must not trigger a stuck hover state)
   const handleLogoEnter = () => {
-    if (prefersReducedMotion() || !supportsHover()) return;
+    if (isEditing || prefersReducedMotion() || !supportsHover()) return;
     gsap.to(logoBracketRef.current, { color: 'var(--text-light)', scale: 1.1, x: -4, duration: 0.3 });
     gsap.to(logoSlashRef.current, { color: 'var(--text-light)', scale: 1.1, x: 4, duration: 0.3 });
     gsap.to(logoTextRef.current, { color: 'var(--accent)', duration: 0.3 });
-    scrambleText(logoTextRef.current, FINAL_NAME, 500);
+    scrambleText(logoTextRef.current, siteNameRef.current, 500);
   };
 
   const handleLogoLeave = () => {
-    if (prefersReducedMotion() || !supportsHover()) return;
+    if (isEditing || prefersReducedMotion() || !supportsHover()) return;
     gsap.to(logoBracketRef.current, { color: 'var(--accent)', scale: 1, x: 0, duration: 0.3 });
     gsap.to(logoSlashRef.current, { color: 'var(--accent)', scale: 1, x: 0, duration: 0.3 });
     gsap.to(logoTextRef.current, { color: 'var(--text-light)', duration: 0.3 });
     clearInterval(scrambleRef.current);
-    logoTextRef.current.innerText = FINAL_NAME;
+    logoTextRef.current.innerText = siteNameRef.current;
   };
 
   // Header shadow on scroll
@@ -188,7 +231,9 @@ export default function Header({ activeSection }) {
   }, [menuOpen]);
 
   const avatarUrl = githubData?.profile?.avatar || FALLBACK_AVATAR;
-  const githubUrl = githubData?.profile?.url || CONTACT_INFO.github;
+  const githubUrl = githubData?.profile?.url || site.links.github || '#';
+  const mobileMenuTitle = site.mobileMenuTitle ?? 'Get in touch';
+  const mobileResumeLabel = site.mobileResumeLabel ?? 'Download Resume';
 
   return (
     <header ref={headerRef} className={`site-header ${scrolled ? 'site-header--scrolled' : ''}`}>
@@ -201,7 +246,7 @@ export default function Header({ activeSection }) {
               target="_blank"
               rel="noopener noreferrer"
               className="header-avatar-wrapper"
-              aria-label={`View ${githubData?.profile?.name || 'Youssef Errachid'}'s GitHub profile`}
+              aria-label={`View ${githubData?.profile?.name || site.name}'s GitHub profile`}
             >
               <div className="header-avatar-ring">
                 <img
@@ -216,17 +261,17 @@ export default function Header({ activeSection }) {
                   }}
                 />
                 <span className="open-to-work-badge" aria-hidden="true">
-                  <span className="open-to-work-text">OPEN TO WORK</span>
+                  <span className="open-to-work-text" style={{ textTransform: 'uppercase' }}>{site.status}</span>
                 </span>
                 <span className="open-to-work-dot" aria-hidden="true" />
-                <span className="sr-only">Open to work</span>
+                <span className="sr-only">{site.status}</span>
               </div>
             </a>
 
             <a
               href="#hero"
               className="header-logo"
-              aria-label="Youssef Errachid - Home"
+              aria-label={`${site.name} - Home`}
               onMouseEnter={handleLogoEnter}
               onMouseLeave={handleLogoLeave}
               onClick={(e) => {
@@ -237,8 +282,20 @@ export default function Header({ activeSection }) {
             >
               <span className="logo-bracket" ref={logoBracketRef}>&lt;</span>
               <div className="logo-content">
-                <span className="logo-text" ref={logoTextRef}>Youssef Errachid</span>
-                <span className="logo-subtitle">Full-Stack Developer</span>
+                {isEditing ? (
+                  <EditableText
+                    as="span"
+                    path="site.name"
+                    className="logo-text"
+                  />
+                ) : (
+                  <span className="logo-text" ref={logoTextRef}>{site.name}</span>
+                )}
+                <EditableText
+                  as="span"
+                  path="site.headerSubtitle"
+                  className="logo-subtitle"
+                />
               </div>
               <span className="logo-slash" ref={logoSlashRef}>/&gt;</span>
             </a>
@@ -246,27 +303,28 @@ export default function Header({ activeSection }) {
 
           {/* Desktop only (hidden ≤900px) */}
           <div className="header-contact">
-            <a href={`mailto:${CONTACT_INFO.email}`} className="header-contact__item">
+            <a href={`mailto:${site.email}`} className="header-contact__item">
               <span className="header-contact__label">Email</span>
-              <span className="header-contact__value">{CONTACT_INFO.email}</span>
+              <EditableText as="span" path="site.email" className="header-contact__value" />
             </a>
 
             <span className="header-divider" aria-hidden="true" />
 
-            <a href={`tel:${CONTACT_INFO.phone}`} className="header-contact__item">
+            <a href={`tel:${site.phone}`} className="header-contact__item">
               <span className="header-contact__label">Phone</span>
-              <span className="header-contact__value">{CONTACT_INFO.phoneDisplay}</span>
+              <EditableText as="span" path="site.phoneDisplay" className="header-contact__value" />
             </a>
 
-            <a
-              href={SITE.resumeUrl}
+            <EditableLink
+              path="site.resumeUrl"
               target="_blank"
               rel="noopener noreferrer"
               className="btn header-cta"
+              showEditButton={false}
             >
               <CircleArrowIcon />
-              <span>Resume</span>
-            </a>
+              <EditableText as="span" path="site.headerResumeLabel" />
+            </EditableLink>
           </div>
 
           {/* Mobile only (hidden >900px) */}
@@ -293,7 +351,7 @@ export default function Header({ activeSection }) {
             aria-label="Main Navigation"
           >
             <ul className="primary-nav__list">
-              {NAV_LINKS.map((link, index) => {
+              {navigation.map((link, index) => {
                 const isActive = activeSection === link.href;
                 return (
                   <li key={link.href} className="primary-nav__item">
@@ -310,7 +368,10 @@ export default function Header({ activeSection }) {
                       <span className="primary-nav__num" aria-hidden="true">
                         {String(index + 1).padStart(2, '0')}.
                       </span>
-                      {link.label}
+                      <EditableText
+                        as="span"
+                        path={`navigation.${index}.label`}
+                      />
                     </a>
                   </li>
                 );
@@ -319,48 +380,60 @@ export default function Header({ activeSection }) {
 
             {/* Mobile-only block (display: none on desktop) */}
             <div className="mobile-menu__extra">
-              <p className="mobile-menu__title">Get in touch</p>
+              <EditableText
+                as="p"
+                value={mobileMenuTitle}
+                onChange={(value) => updateContent('site.mobileMenuTitle', value)}
+                className="mobile-menu__title"
+              />
 
-              <a href={`mailto:${CONTACT_INFO.email}`} className="mobile-menu__contact" onClick={closeMenu}>
+              <a href={`mailto:${site.email}`} className="mobile-menu__contact" onClick={closeMenu}>
                 <span className="mobile-menu__icon" aria-hidden="true"><FaEnvelope size={16} /></span>
                 <span className="mobile-menu__text">
                   <span className="mobile-menu__label">Email</span>
-                  <span className="mobile-menu__value">{CONTACT_INFO.email}</span>
+                  <EditableText as="span" path="site.email" className="mobile-menu__value" />
                 </span>
               </a>
 
-              <a href={`tel:${CONTACT_INFO.phone}`} className="mobile-menu__contact" onClick={closeMenu}>
+              <a href={`tel:${site.phone}`} className="mobile-menu__contact" onClick={closeMenu}>
                 <span className="mobile-menu__icon" aria-hidden="true"><FaPhoneAlt size={15} /></span>
                 <span className="mobile-menu__text">
                   <span className="mobile-menu__label">Phone</span>
-                  <span className="mobile-menu__value">{CONTACT_INFO.phoneDisplay}</span>
+                  <EditableText as="span" path="site.phoneDisplay" className="mobile-menu__value" />
                 </span>
               </a>
 
-              <a
-                href={SITE.resumeUrl}
+              <EditableLink
+                path="site.resumeUrl"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn mobile-menu__resume"
+                showEditButton={false}
                 onClick={closeMenu}
               >
                 <CircleArrowIcon />
-                Download Resume
-              </a>
+                <EditableText
+                  as="span"
+                  value={mobileResumeLabel}
+                  onChange={(value) => updateContent('site.mobileResumeLabel', value)}
+                />
+              </EditableLink>
 
               <div className="mobile-menu__socials header-socials--menu">
-                {SOCIAL_LINKS.map(({ href, label, Icon }) => (
-                  <a
+                {socialLinks.map(({ href, path, label, Icon }) => (
+                  <EditableLink
                     key={label}
+                    path={path}
                     href={href}
                     className="social-circle"
                     aria-label={label}
                     target="_blank"
                     rel="noopener noreferrer"
+                    showEditButton={false}
                     onClick={closeMenu}
                   >
                     <Icon />
-                  </a>
+                  </EditableLink>
                 ))}
               </div>
             </div>
@@ -368,17 +441,19 @@ export default function Header({ activeSection }) {
 
           {/* Desktop socials (hidden ≤900px) */}
           <div className="header-socials">
-            {SOCIAL_LINKS.map(({ href, label, Icon }) => (
-              <a
+            {socialLinks.map(({ href, path, label, Icon }) => (
+              <EditableLink
                 key={label}
+                path={path}
                 href={href}
                 className="social-circle"
                 aria-label={label}
                 target="_blank"
                 rel="noopener noreferrer"
+                showEditButton={false}
               >
                 <Icon />
-              </a>
+              </EditableLink>
             ))}
           </div>
         </div>

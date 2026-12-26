@@ -3,9 +3,12 @@ import { StackOverflowContext } from '../StackOverflowProvider';
 import { timeAgo, formatNumber, shouldShowReputation } from '../utils';
 import { useReveal } from '../../../hooks/useReveal';
 import { SITE } from '../../../data/site';
+import { usePortfolioContent } from '../../admin';
 
 export default function StackOverflowPanel() {
   const { data, loading, error } = useContext(StackOverflowContext);
+  const { content } = usePortfolioContent();
+  const profileUrl = content.site?.links?.stackoverflow || SITE.links.stackoverflow;
   const soRef = useReveal({ selector: '[data-reveal]', stagger: 0.06 });
 
   return (
@@ -123,7 +126,7 @@ export default function StackOverflowPanel() {
       )}
 
       <div className="hr-cta" data-reveal>
-        <a href={data?.profile?.link || SITE.links.stackoverflow} target="_blank" rel="noopener noreferrer" className="btn">
+        <a href={profileUrl} target="_blank" rel="noopener noreferrer" className="btn">
           <i className="fab fa-stack-overflow" style={{ marginRight: '10px' }}></i>View on Stack Overflow
         </a>
       </div>

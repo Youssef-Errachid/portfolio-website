@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { useGSAP } from '../animations/gsap';
 import { useReveal } from '../hooks/useReveal';
 import { gsap, prefersReducedMotion } from '../animations/gsap';
+import { EditableText, usePortfolioContent } from '../features/admin';
 
 /**
  * Experience Timeline section — modern design with GSAP scroll animations.
@@ -11,48 +12,12 @@ export default function Experience() {
   const timelineRef = useRef(null);
   const itemsRef = useRef([]);
   const headingRef = useReveal({ selector: '[data-reveal]', stagger: 0 });
+  const { content } = usePortfolioContent();
+  const experiences = Array.isArray(content.experience.items)
+    ? content.experience.items
+    : [];
 
-  // Experience data
-  const experiences = [
-    {
-      icon: 'fas fa-briefcase',
-      date: 'Oct 2026 — Jan 2027',
-      title: 'Software Developer Intern',
-      org: 'SNRT, Rabat',
-      desc: 'Building an intelligent RAG search system over documents (PDF, DOCX, CSV, XML) and audio with my teammate Ayoub Sofi. The pipeline uses Apache Tika with OCR and ffmpeg + faster-whisper for extraction, MongoDB for storage, Apache Solr for BM25 and vector indexing, and a FastAPI + React frontend with a local LLM via Ollama, all containerized with Docker.',
-      tags: ['RAG', 'FastAPI', 'React', 'Apache Solr', 'MongoDB', 'Ollama', 'Docker'],
-      current: true,
-    },
-    {
-      icon: 'fas fa-university',
-      date: 'Jan 2026 — Sep 2026',
-      title: 'Full-Stack Java & React Bootcamp',
-      org: 'École Numérique Ahmed Al Hansali (ENAA), Beni Mellal',
-      desc: 'Completed an intensive 9-month program covering Java/OOP, Java EE (Servlets, JPA, Thymeleaf), Spring Boot REST APIs, Spring Security + JWT, Docker and CI/CD (Jenkins, GitHub Actions), React (hooks, Router, Redux Toolkit, testing), and microservices with Spring Cloud. Included a first look at LLMs, RAG, and AI agents.',
-      tags: ['Java', 'Spring Boot', 'React', 'Spring Cloud', 'Docker', 'CI/CD', 'LLMs/RAG'],
-      current: false,
-    },
-    {
-      icon: 'fas fa-laptop-code',
-      date: '2023 — Present',
-      title: 'Full-Stack Developer in Growth',
-      org: 'Self-taught builder of modern web and backend solutions',
-      desc: "I'm focused on building secure, modern applications with Java, Spring Boot, React, and REST APIs. My work centers on turning real-world ideas into practical projects with strong architecture, clean code, and a problem-solving mindset.",
-      tags: ['Java', 'Spring Boot', 'React', 'REST APIs', 'Clean Architecture'],
-      current: false,
-    },
-    {
-      icon: 'fas fa-graduation-cap',
-      date: '2020 — 2021',
-      title: 'Baccalauréat Sciences de la Vie et de la Terre',
-      org: 'Lycée Moulay Rachid, Aguelmous',
-      desc: 'Completed a scientific baccalaureate that sharpened my analytical thinking, discipline, and ability to approach challenges with a methodical mindset.',
-      tags: ['Science', 'Mathematics', 'Analytical Thinking'],
-      current: false,
-    },
-  ];
-
-  // GSAP ScrollTrigger animations
+  // GSAP ScrollTrigger animations (mount-only so inline editing never replays them)
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
@@ -121,33 +86,59 @@ export default function Experience() {
 
   return (
     <section id="experience" tabIndex={-1} ref={sectionRef}>
-      <h2 className="section-heading" ref={headingRef} data-reveal>My Journey</h2>
+      <EditableText
+        as="h2"
+        path="experience.heading"
+        className="section-heading"
+        ref={headingRef}
+        data-reveal
+      />
       <div className="timeline-modern" ref={timelineRef}>
         {experiences.map((exp, index) => (
           <div
-            key={index}
+            key={exp.id || index}
             className="timeline-item-modern"
             ref={(el) => (itemsRef.current[index] = el)}
             data-current={exp.current}
           >
             <div className="timeline-marker">
               <div className="timeline-icon-modern">
-                <i className={exp.icon} aria-hidden="true" />
+                <i className={exp.icon || 'fas fa-briefcase'} aria-hidden="true" />
               </div>
               {exp.current && <span className="current-badge">Current</span>}
             </div>
             <div className="timeline-card">
               <div className="timeline-card-header">
-                <span className="timeline-date">{exp.date}</span>
-                <h3 className="timeline-title">{exp.title}</h3>
-                <p className="timeline-org">{exp.org}</p>
+                <EditableText
+                  as="span"
+                  path={`experience.items.${index}.date`}
+                  className="timeline-date"
+                />
+                <EditableText
+                  as="h3"
+                  path={`experience.items.${index}.title`}
+                  className="timeline-title"
+                />
+                <EditableText
+                  as="p"
+                  path={`experience.items.${index}.org`}
+                  className="timeline-org"
+                />
               </div>
-              <p className="timeline-desc">{exp.desc}</p>
+              <EditableText
+                as="p"
+                path={`experience.items.${index}.desc`}
+                multiline
+                className="timeline-desc"
+              />
               <div className="timeline-tags">
-                {exp.tags.map((tag) => (
-                  <span key={tag} className="timeline-tag">
-                    {tag}
-                  </span>
+                {(Array.isArray(exp.tags) ? exp.tags : []).map((tag, tagIndex) => (
+                  <EditableText
+                    key={tagIndex}
+                    as="span"
+                    path={`experience.items.${index}.tags.${tagIndex}`}
+                    className="timeline-tag"
+                  />
                 ))}
               </div>
             </div>

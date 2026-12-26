@@ -3,7 +3,7 @@
  * All components should import from here instead of hardcoding values.
  */
 
-import { CONTACT_INFO } from '../constants/contact';
+import { CONTACT_INFO } from '../constants/contact.js';
 
 export const SITE = {
   name: 'Youssef Errachid',

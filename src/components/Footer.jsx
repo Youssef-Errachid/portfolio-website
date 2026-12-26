@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { SiBluesky, SiReact, SiTailwindcss } from 'react-icons/si';
-import { SITE } from '../data/site';
-import { NAV_LINKS } from '../constants/navigation';
 import { useReveal } from '../hooks/useReveal';
 import { scrollToSection } from '../utils/scroll';
+import {
+  EditableLink,
+  EditableText,
+  usePortfolioContent,
+} from '../features/admin';
 import {
   gsap,
   useGSAP,
@@ -17,48 +20,15 @@ import './Footer.css';
  * Modern "giant wordmark" footer.
  * Top row: brand, link columns (Navigate / Connect / Resources), contact CTA.
  * Bottom bar: copyright + built-with, small links + back-to-top.
- * Giant cropped ERRACHID wordmark sits behind the content at the bottom.
+ * Giant cropped wordmark sits behind the content at the bottom.
  */
-
-const CONNECT_ITEMS = [
-  { label: 'GitHub', href: SITE.links.github, icon: 'fab fa-github', external: true },
-  { label: 'LinkedIn', href: SITE.links.linkedin, icon: 'fab fa-linkedin-in', external: true },
-  { label: 'Bluesky', href: SITE.links.bluesky, Icon: SiBluesky, external: true },
-  { label: 'HackerRank', href: SITE.links.hackerrank, icon: 'fab fa-hackerrank', external: true },
-  { label: 'Stack Overflow', href: SITE.links.stackoverflow, icon: 'fab fa-stack-overflow', external: true },
-  { label: 'Email', href: `mailto:${SITE.email}`, icon: 'fas fa-envelope', external: false },
-  { label: 'Resume', href: SITE.resumeUrl, icon: 'fas fa-file-alt', external: true },
-];
-
-const SOCIAL_ITEMS = CONNECT_ITEMS.filter((item) =>
-  ['GitHub', 'LinkedIn', 'Bluesky', 'HackerRank', 'Stack Overflow'].includes(item.label)
-);
-const RESOURCE_ITEMS = CONNECT_ITEMS.filter((item) =>
-  ['Email', 'Resume'].includes(item.label)
-);
-
-const BOTTOM_LINKS = [
-  { label: 'Resume', href: SITE.resumeUrl, external: true },
-  { label: 'GitHub', href: SITE.links.github, external: true },
-  { label: 'LinkedIn', href: SITE.links.linkedin, external: true },
-];
-
-const FOOTER_COLUMNS = [
-  {
-    title: 'Navigate',
-    links: NAV_LINKS.map((link) => ({
-      label: link.footerLabel ?? link.label,
-      href: link.href,
-      external: false,
-      nav: true,
-    })),
-  },
-  { title: 'Connect', links: SOCIAL_ITEMS },
-  { title: 'Resources', links: RESOURCE_ITEMS },
-];
 
 export default function Footer() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const { content } = usePortfolioContent();
+  const site = content.site;
+  const footer = content.footer;
+  const navigation = Array.isArray(content.navigation) ? content.navigation : [];
 
   const footerRef = useReveal({ selector: '[data-reveal]', stagger: 0.06 });
   const wordmarkRef = useRef(null);
@@ -110,6 +80,53 @@ export default function Footer() {
 
   const currentYear = new Date().getFullYear();
 
+  const connectLabels = footer.connectLabels || {};
+  const bottomLabels = footer.bottomLabels || {};
+  const connectItems = [
+    { key: 'github', href: site.links.github, path: 'site.links.github', icon: 'fab fa-github', external: true },
+    { key: 'linkedin', href: site.links.linkedin, path: 'site.links.linkedin', icon: 'fab fa-linkedin-in', external: true },
+    { key: 'bluesky', href: site.links.bluesky, path: 'site.links.bluesky', Icon: SiBluesky, external: true },
+    { key: 'hackerrank', href: site.links.hackerrank, path: 'site.links.hackerrank', icon: 'fab fa-hackerrank', external: true },
+    { key: 'stackoverflow', href: site.links.stackoverflow, path: 'site.links.stackoverflow', icon: 'fab fa-stack-overflow', external: true },
+    { key: 'email', href: `mailto:${site.email}`, icon: 'fas fa-envelope', external: false },
+    { key: 'resume', href: site.resumeUrl, path: 'site.resumeUrl', icon: 'fas fa-file-alt', external: true },
+  ].map((item) => ({
+    ...item,
+    label: connectLabels[item.key] ?? item.key,
+  }));
+
+  const resourceKeys = ['email', 'resume'];
+  const footerColumns = [
+    {
+      key: 'navigate',
+      title: footer.headings.navigate,
+      links: navigation.map((link, index) => ({
+        key: link.href,
+        label: link.footerLabel ?? link.label,
+        footerLabelPath: `navigation.${index}.footerLabel`,
+        href: link.href,
+        external: false,
+        nav: true,
+      })),
+    },
+    {
+      key: 'connect',
+      title: footer.headings.connect,
+      links: connectItems.filter((item) => !resourceKeys.includes(item.key)),
+    },
+    {
+      key: 'resources',
+      title: footer.headings.resources,
+      links: connectItems.filter((item) => resourceKeys.includes(item.key)),
+    },
+  ];
+
+  const bottomLinks = [
+    { key: 'resume', label: bottomLabels.resume ?? 'Resume', href: site.resumeUrl, external: true },
+    { key: 'github', label: bottomLabels.github ?? 'GitHub', href: site.links.github, external: true },
+    { key: 'linkedin', label: bottomLabels.linkedin ?? 'LinkedIn', href: site.links.linkedin, external: true },
+  ];
+
   return (
     <footer className="site-footer" ref={footerRef}>
       <div className="site-footer__inner container">
@@ -119,56 +136,101 @@ export default function Footer() {
             <a
               href="#hero"
               className="site-footer__logo"
-              aria-label={`${SITE.name} - Home`}
+              aria-label={`${site.name} - Home`}
               onClick={(e) => {
                 e.preventDefault();
                 scrollToSection('#hero');
               }}
             >
               <span className="site-footer__logo-bracket">&lt;</span>
-              <span className="site-footer__logo-text">{SITE.name}</span>
+              <EditableText
+                as="span"
+                path="site.name"
+                className="site-footer__logo-text"
+              />
               <span className="site-footer__logo-slash">/&gt;</span>
             </a>
             <p className="site-footer__tagline">
-              <span className="site-footer__tagline-line">
-                Full-Stack Developer — Java · Spring Boot · React · AI (RAG).
-              </span>
-              <span className="site-footer__tagline-line">
-                Based in {SITE.location}.
-              </span>
+              {(Array.isArray(footer.taglineLines) ? footer.taglineLines : []).map((line, index) => (
+                <EditableText
+                  key={index}
+                  as="span"
+                  path={`footer.taglineLines.${index}`}
+                  className="site-footer__tagline-line"
+                />
+              ))}
             </p>
             <p className="site-footer__status">
               <span className="site-footer__status-dot" aria-hidden="true" />
-              Open to work
+              <EditableText as="span" path="footer.status" />
             </p>
           </div>
 
           {/* Link columns */}
           <nav className="site-footer__nav" aria-label="Footer" data-reveal>
-            {FOOTER_COLUMNS.map((column) => (
-              <div key={column.title} className="site-footer__col">
-                <h3 className="site-footer__heading">{column.title}</h3>
+            {footerColumns.map((column) => (
+              <div key={column.key} className="site-footer__col">
+                <EditableText
+                  as="h3"
+                  path={`footer.headings.${column.key}`}
+                  className="site-footer__heading"
+                />
                 <ul className="site-footer__list">
                   {column.links.map((item) => {
-                    const linkProps = item.external
-                      ? { target: '_blank', rel: 'noopener noreferrer' }
-                      : item.nav
-                        ? {
-                            onClick: (e) => {
+                    if (item.nav) {
+                      return (
+                        <li key={item.key}>
+                          <a
+                            href={item.href}
+                            className="site-footer__link"
+                            onClick={(e) => {
                               e.preventDefault();
                               scrollToSection(item.href);
-                            },
-                          }
-                        : {};
+                            }}
+                          >
+                            <EditableText
+                              as="span"
+                              path={item.footerLabelPath}
+                            />
+                          </a>
+                        </li>
+                      );
+                    }
+                    const labelNode = (
+                      <EditableText
+                        as="span"
+                        path={`footer.connectLabels.${item.key}`}
+                      />
+                    );
+                    const iconNode = item.Icon ? (
+                      <item.Icon className="site-footer__link-icon" aria-hidden="true" />
+                    ) : (
+                      item.icon && <i className={item.icon} aria-hidden="true" />
+                    );
+                    const linkProps = item.external
+                      ? { target: '_blank', rel: 'noopener noreferrer' }
+                      : {};
+                    if (item.path) {
+                      return (
+                        <li key={item.key}>
+                          <EditableLink
+                            path={item.path}
+                            href={item.href}
+                            className="site-footer__link"
+                            showEditButton={false}
+                            {...linkProps}
+                          >
+                            {iconNode}
+                            {labelNode}
+                          </EditableLink>
+                        </li>
+                      );
+                    }
                     return (
-                      <li key={item.label}>
+                      <li key={item.key}>
                         <a href={item.href} className="site-footer__link" {...linkProps}>
-                          {item.Icon ? (
-                            <item.Icon className="site-footer__link-icon" aria-hidden="true" />
-                          ) : (
-                            item.icon && <i className={item.icon} aria-hidden="true" />
-                          )}
-                          <span>{item.label}</span>
+                          {iconNode}
+                          {labelNode}
                         </a>
                       </li>
                     );
@@ -180,10 +242,17 @@ export default function Footer() {
 
           {/* Contact CTA */}
           <div className="site-footer__cta" data-reveal>
-            <h3 className="site-footer__cta-title">Let&apos;s work together</h3>
-            <p className="site-footer__cta-text">
-              Have a project, a role, or an idea? Let&apos;s build something reliable.
-            </p>
+            <EditableText
+              as="h3"
+              path="footer.ctaTitle"
+              className="site-footer__cta-title"
+            />
+            <EditableText
+              as="p"
+              path="footer.ctaText"
+              multiline
+              className="site-footer__cta-text"
+            />
             <a
               href="#contact"
               className="site-footer__cta-link"
@@ -192,7 +261,11 @@ export default function Footer() {
                 scrollToSection('#contact');
               }}
             >
-              <span className="site-footer__cta-label">Get in touch</span>
+              <EditableText
+                as="span"
+                path="footer.ctaLabel"
+                className="site-footer__cta-label"
+              />
               <span className="site-footer__cta-icon" aria-hidden="true">
                 <i className="fas fa-arrow-right" />
               </span>
@@ -203,7 +276,9 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="site-footer__bottom" data-reveal>
           <p className="site-footer__copyright">
-            &copy; {currentYear} {SITE.name}. All rights reserved.
+            &copy; {currentYear}{' '}
+            <EditableText as="span" path="site.name" />.{' '}
+            <EditableText as="span" path="footer.copyrightSuffix" />
           </p>
 
           <div className="site-footer__meta">
@@ -221,7 +296,11 @@ export default function Footer() {
               role="img"
               aria-label="Built with React and Tailwind CSS"
             >
-              <span className="site-footer__built-label" aria-hidden="true">Built with</span>
+              <EditableText
+                as="span"
+                path="footer.builtWithLabel"
+                className="site-footer__built-label"
+              />
               <SiReact className="site-footer__built-icon site-footer__built-icon--react" aria-hidden="true" />
               <SiTailwindcss className="site-footer__built-icon site-footer__built-icon--tailwind" aria-hidden="true" />
             </span>
@@ -229,15 +308,18 @@ export default function Footer() {
 
           <div className="site-footer__bottom-right">
             <nav className="site-footer__bottom-links" aria-label="Social links">
-              {BOTTOM_LINKS.map((link) => (
+              {bottomLinks.map((link) => (
                 <a
-                  key={link.label}
+                  key={link.key}
                   href={link.href}
                   className="site-footer__bottom-link"
                   target={link.external ? '_blank' : undefined}
                   rel={link.external ? 'noopener noreferrer' : undefined}
                 >
-                  {link.label}
+                  <EditableText
+                    as="span"
+                    path={`footer.bottomLabels.${link.key}`}
+                  />
                 </a>
               ))}
             </nav>
@@ -247,7 +329,7 @@ export default function Footer() {
               onClick={scrollToTop}
               aria-label="Back to top"
             >
-              <span>Back to top</span>
+              <EditableText as="span" path="footer.backToTopLabel" />
               <i className="fas fa-arrow-up" aria-hidden="true" />
             </button>
           </div>
@@ -256,7 +338,7 @@ export default function Footer() {
 
       {/* Giant wordmark behind the content */}
       <div className="footer-wordmark" aria-hidden="true" ref={wordmarkRef}>
-        {'ERRACHID'.split('').map((letter, index) => (
+        {String(footer.wordmark || '').split('').map((letter, index) => (
           <span key={`${letter}-${index}`} className="footer-wordmark__letter">
             {letter}
           </span>

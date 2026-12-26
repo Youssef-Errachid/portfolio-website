@@ -195,6 +195,20 @@ section[tabindex="-1"]:focus {
   }
 }
 
+/* Let long section headings wrap on phones instead of overflowing the
+   viewport (the desktop rule stays nowrap and the trailing rule keeps a
+   minimum length). */
+@media (max-width: 600px) {
+  .section-heading {
+    white-space: normal;
+    line-height: 1.2;
+  }
+  .section-heading::after {
+    min-width: 36px;
+    margin-left: 12px;
+  }
+}
+
 .section-subtitle {
   font-family: var(--font-mono);
   font-size: var(--fs-sm);
