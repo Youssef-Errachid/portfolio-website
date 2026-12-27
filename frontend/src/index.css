@@ -888,6 +888,87 @@ section[tabindex="-1"]:focus {
   }
 }
 
+/* Compact phone hero so the divider + tech bar stay above the fold */
+@media (max-width: 480px) {
+  #hero {
+    padding: 14px 0;
+  }
+
+  .hero-image-wrapper {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .hero-image-simple {
+    width: 88px;
+    height: 88px;
+    max-width: 88px;
+  }
+
+  .hero-status {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  .hero-eyebrow {
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+
+  .hero-title {
+    font-size: 32px;
+    margin-bottom: 4px;
+  }
+
+  .hero-subtitle {
+    min-height: 1.3em;
+    margin-bottom: 14px;
+  }
+
+  .hero-desc {
+    margin-bottom: 12px;
+    line-height: 1.45;
+  }
+
+  .hero-tech {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .hero-tech .skill-tag {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+
+  .hero-cta {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .hero-cta .btn {
+    min-height: 42px;
+    padding: 10px 12px;
+  }
+
+  .hero-socials {
+    margin-bottom: 8px;
+  }
+
+  .hero-social-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hero-scroll-hint {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hero-marquee {
+    margin-top: 14px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-status__dot,
   .hero-scroll-hint i {
@@ -942,6 +1023,7 @@ section[tabindex="-1"]:focus {
 
 /* Experience Timeline - Modern */
 .timeline-modern {
+  --marker-size: 52px;
   position: relative;
   max-width: var(--container-narrow);
   margin: 0 auto;
@@ -951,9 +1033,10 @@ section[tabindex="-1"]:focus {
 .timeline-modern::before {
   content: "";
   position: absolute;
-  left: 28px;
-  top: 0;
+  left: calc(var(--marker-size) / 2 - 1.5px);
+  top: calc(4px + var(--marker-size) / 2);
   height: var(--line-height, 100%);
+  max-height: calc(100% - (4px + var(--marker-size) / 2));
   width: 3px;
   background: linear-gradient(180deg, var(--accent) 0%, #00d4aa 50%, var(--accent) 100%);
   background-size: 100% 200%;
@@ -972,7 +1055,7 @@ section[tabindex="-1"]:focus {
   display: flex;
   align-items: flex-start;
   gap: 24px;
-  padding-left: 68px;
+  padding-left: calc(var(--marker-size) + 32px);
   margin-bottom: 48px;
   z-index: 1;
 }
@@ -981,16 +1064,18 @@ section[tabindex="-1"]:focus {
   position: absolute;
   left: 0;
   top: 4px;
+  width: var(--marker-size);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
+  z-index: 2;
 }
 
 .timeline-icon-modern {
   position: relative;
-  width: 52px;
-  height: 52px;
+  width: var(--marker-size);
+  height: var(--marker-size);
   border-radius: 50%;
   background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
   border: 2px solid var(--accent);
@@ -1029,13 +1114,19 @@ section[tabindex="-1"]:focus {
 }
 
 .current-badge {
+  position: absolute;
+  top: calc(var(--marker-size) + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--accent);
-  background: rgba(100, 255, 218, 0.1);
+  background-color: var(--bg-primary);
+  background-image: linear-gradient(var(--accent-tint), var(--accent-tint));
   padding: 2px 8px;
   border-radius: 100px;
   border: 1px solid var(--accent-tint);
@@ -1153,22 +1244,25 @@ section[tabindex="-1"]:focus {
 
 /* Mobile responsive */
 @media (max-width: 768px) {
-  .timeline-modern::before {
-    left: 20px;
+  .timeline-modern {
+    --marker-size: 44px;
   }
-  
+
   .timeline-item-modern {
-    padding-left: 56px;
+    padding-left: calc(var(--marker-size) + 20px);
     gap: 16px;
     margin-bottom: 40px;
   }
-  
+
   .timeline-icon-modern {
-    width: 44px;
-    height: 44px;
     font-size: 18px;
   }
-  
+
+  .current-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
   .timeline-card {
     padding: 20px;
   }

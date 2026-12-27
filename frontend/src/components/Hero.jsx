@@ -2,6 +2,7 @@ import { useTypewriter } from "../hooks/useTypewriter";
 import { useReveal } from "../hooks/useReveal";
 import { useScrollHint } from "../hooks/useScrollHint";
 import TechMarquee from "./TechMarquee";
+import CodeDivider from "./CodeDivider";
 import PixelReveal from "./PixelReveal";
 import { useRef, useState } from "react";
 import { scrollToSection } from "../utils/scroll";
@@ -220,6 +221,7 @@ export default function Hero() {
         )}
 
         <div className="hero-marquee">
+          <CodeDivider />
           <TechMarquee />
         </div>
       </div>

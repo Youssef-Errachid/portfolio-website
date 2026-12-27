@@ -19,7 +19,7 @@ import { dirname } from 'node:path';
 import { HACKERRANK_USERNAME, shapeHackerRankData, validateShapedData } from './shape.mjs';
 import { loadEnvFile, fetchWithRetry } from '../lib/common.mjs';
 
-const OUT = fileURLToPath(new URL('../../public/hackerrank-data.json', import.meta.url));
+const OUT = fileURLToPath(new URL('../public/hackerrank-data.json', import.meta.url));
 const DEV_MAX_AGE = 30 * 60 * 1000; // 30 minutes
 
 const USERNAME = HACKERRANK_USERNAME;
@@ -33,7 +33,7 @@ const ENDPOINTS = [
 ];
 
 // Load .env.local for local development
-loadEnvFile(fileURLToPath(new URL('../../.env.local', import.meta.url)));
+loadEnvFile(fileURLToPath(new URL('../.env.local', import.meta.url)));
 
 const force = process.argv.includes('--force') || process.env.CI || process.env.NETLIFY || process.env.VERCEL;
 
@@ -48,7 +48,7 @@ if (!force && existsSync(OUT)) {
 // Load manual data (primary source)
 let manual;
 try {
-  const manualPath = fileURLToPath(new URL('../../src/data/hackerrank.manual.json', import.meta.url));
+  const manualPath = fileURLToPath(new URL('../src/data/hackerrank.manual.json', import.meta.url));
   manual = JSON.parse(readFileSync(manualPath, 'utf8'));
 } catch (err) {
   console.error('[hackerrank] Failed to read manual data:', err.message);

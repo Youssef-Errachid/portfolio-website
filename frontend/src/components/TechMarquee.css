@@ -67,6 +67,11 @@
   flex: none;
 }
 
+.tech-marquee__item.is-under-divider {
+  color: var(--brand-color, var(--accent));
+  opacity: 1;
+}
+
 @media (hover: hover) {
   .tech-marquee:hover .tech-marquee__track {
     animation-play-state: paused;

@@ -25,11 +25,11 @@ import {
 } from './shape.mjs';
 import { loadEnvFile, fetchWithTimeout } from '../lib/common.mjs';
 
-const OUT = fileURLToPath(new URL('../../public/stackoverflow-data.json', import.meta.url));
+const OUT = fileURLToPath(new URL('../public/stackoverflow-data.json', import.meta.url));
 const DEV_MAX_AGE = 30 * 60 * 1000; // 30 minutes
 
 // Load .env.local for local development
-loadEnvFile(fileURLToPath(new URL('../../.env.local', import.meta.url)));
+loadEnvFile(fileURLToPath(new URL('../.env.local', import.meta.url)));
 
 const apiKey = process.env.STACKEXCHANGE_KEY || '';
 const KEY_PARAM = apiKey ? `&key=${encodeURIComponent(apiKey)}` : '';
@@ -46,7 +46,7 @@ if (!force && existsSync(OUT)) {
 // Load manual fallback data
 let manual;
 try {
-  const manualPath = fileURLToPath(new URL('../../src/data/stackoverflow.manual.json', import.meta.url));
+  const manualPath = fileURLToPath(new URL('../src/data/stackoverflow.manual.json', import.meta.url));
   manual = JSON.parse(readFileSync(manualPath, 'utf8'));
 } catch (err) {
   console.warn('[stackoverflow] No manual fallback file, using minimal defaults');

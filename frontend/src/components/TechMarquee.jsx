@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import {
   SiSpringboot,
   SiHtml5,
@@ -90,15 +91,90 @@ function TechList({ duplicate = false }) {
  * The list is rendered twice and the track translates by -50% for a seamless loop.
  */
 export default function TechMarquee({ className = '', ...rest }) {
+  const marqueeRef = useRef(null);
+  const trackRef = useRef(null);
+
+  // As the strip scrolls, briefly light up whichever icon passes under the
+  // central `</>` divider in its own brand colour.
+  useEffect(() => {
+    const marquee = marqueeRef.current;
+    const track = trackRef.current;
+    if (!marquee || !track) return undefined;
+
+    const items = Array.from(track.querySelectorAll('.tech-marquee__item'));
+    if (items.length === 0) return undefined;
+
+    const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    let activeItem = null;
+    let rafId = 0;
+    let lastCheck = 0;
+
+    const clearActive = () => {
+      if (activeItem) {
+        activeItem.classList.remove('is-under-divider');
+        activeItem = null;
+      }
+    };
+
+    const update = (now) => {
+      rafId = requestAnimationFrame(update);
+
+      if (motionQuery?.matches) {
+        clearActive();
+        return;
+      }
+
+      // The icons move slowly, so ~30 checks per second is plenty.
+      if (now - lastCheck < 33) return;
+      lastCheck = now;
+
+      const center = marquee.getBoundingClientRect().left + marquee.offsetWidth / 2;
+      let nearest = null;
+      let nearestDistance = Infinity;
+      let nearestWidth = 0;
+
+      for (const item of items) {
+        const rect = item.getBoundingClientRect();
+        const distance = Math.abs(rect.left + rect.width / 2 - center);
+        if (distance < nearestDistance) {
+          nearestDistance = distance;
+          nearest = item;
+          nearestWidth = rect.width;
+        }
+      }
+
+      // Highlight only while the icon is actually under the divider, rather
+      // than keeping an icon coloured across the whole gap between logos.
+      const next =
+        nearest && nearestDistance <= nearestWidth * 0.85 ? nearest : null;
+
+      if (next !== activeItem) {
+        clearActive();
+        if (next) {
+          next.classList.add('is-under-divider');
+          activeItem = next;
+        }
+      }
+    };
+
+    rafId = requestAnimationFrame(update);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      clearActive();
+    };
+  }, []);
+
   return (
     <div
+      ref={marqueeRef}
       className={`tech-marquee ${className}`.trim()}
       role="region"
       aria-label="Technologies I work with"
       {...rest}
     >
       <div className="tech-marquee__viewport">
-        <div className="tech-marquee__track">
+        <div className="tech-marquee__track" ref={trackRef}>
           <TechList />
           <TechList duplicate />
         </div>
