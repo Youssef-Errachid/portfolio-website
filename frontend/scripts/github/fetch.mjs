@@ -24,14 +24,14 @@ import { cleanReadme } from './readme.mjs';
 import { REPO_KEYS } from '../lib/projects.js';
 import { loadEnvFile } from '../lib/common.mjs';
 
-const OUT = fileURLToPath(new URL('../public/github-data.json', import.meta.url));
+const OUT = fileURLToPath(new URL('../../public/github-data.json', import.meta.url));
 const DEV_MAX_AGE = 30 * 60 * 1000; // 30 minutes
 
 // Project keys derived from PROJECTS data — only these get projectDetails
 const PROJECT_KEYS = new Set(REPO_KEYS);
 
 // Load .env.local for local development
-loadEnvFile(fileURLToPath(new URL('../.env.local', import.meta.url)));
+loadEnvFile(fileURLToPath(new URL('../../.env.local', import.meta.url)));
 
 const token = process.env.GITHUB_TOKEN;
 const force = process.argv.includes('--force') || process.env.CI || process.env.NETLIFY || process.env.VERCEL;
