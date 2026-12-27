@@ -1,0 +1,404 @@
+/* ── 03. Technical Arsenal ─────────────────────────────────────────── */
+
+.skills-subtitle {
+  margin: -26px 0 40px;
+  max-width: 62ch;
+  font-family: var(--font-main);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--text-dark);
+}
+
+/* ── Card grid: 4 / 2 / 1 columns ─────────────────────────────────── */
+
+.skills-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.skills-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ── Visual panel with layered blurred radial gradients ───────────── */
+
+.skills-panel {
+  --glow-1-x: 18%;
+  --glow-1-y: 12%;
+  --glow-2-x: 88%;
+  --glow-2-y: 86%;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 320px;
+  padding: clamp(12px, 1.2vw, 18px);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(100, 255, 218, 0.08);
+  background:
+    radial-gradient(
+      95% 85% at var(--glow-1-x) var(--glow-1-y),
+      rgba(100, 255, 218, 0.12),
+      transparent 60%
+    ),
+    radial-gradient(
+      85% 80% at var(--glow-2-x) var(--glow-2-y),
+      rgba(100, 255, 218, 0.08),
+      transparent 62%
+    ),
+    linear-gradient(155deg, #112240 0%, #0e1f3a 45%, #0a192f 100%);
+  box-shadow: 0 18px 40px -28px rgba(2, 12, 27, 0.9);
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+/* Hover glow overlay — fades in to strengthen the teal gradients */
+.skills-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      75% 65% at var(--glow-1-x) var(--glow-1-y),
+      rgba(100, 255, 218, 0.16),
+      transparent 64%
+    ),
+    radial-gradient(
+      65% 60% at var(--glow-2-x) var(--glow-2-y),
+      rgba(100, 255, 218, 0.1),
+      transparent 65%
+    );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+.skills-card:hover .skills-panel,
+.skills-card:focus-within .skills-panel {
+  transform: translateY(-6px);
+  border-color: rgba(100, 255, 218, 0.18);
+  box-shadow:
+    0 22px 46px -26px rgba(2, 12, 27, 0.95),
+    0 0 32px -12px rgba(100, 255, 218, 0.28);
+}
+
+.skills-card:hover .skills-panel::before,
+.skills-card:focus-within .skills-panel::before {
+  opacity: 1;
+}
+
+/* Slightly different gradient positions per card */
+.skills-card--frontend .skills-panel {
+  --glow-1-x: 16%;
+  --glow-1-y: 10%;
+  --glow-2-x: 88%;
+  --glow-2-y: 84%;
+}
+
+.skills-card--backend .skills-panel {
+  --glow-1-x: 84%;
+  --glow-1-y: 14%;
+  --glow-2-x: 12%;
+  --glow-2-y: 82%;
+}
+
+.skills-card--databases .skills-panel {
+  --glow-1-x: 50%;
+  --glow-1-y: 4%;
+  --glow-2-x: 14%;
+  --glow-2-y: 90%;
+}
+
+.skills-card--workflow .skills-panel {
+  --glow-1-x: 12%;
+  --glow-1-y: 80%;
+  --glow-2-x: 90%;
+  --glow-2-y: 18%;
+}
+
+/* ── Frosted glass mini-UI widget ─────────────────────────────────── */
+
+.skills-widget {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(17, 34, 64, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(100, 255, 218, 0.15);
+  box-shadow:
+    0 18px 40px -20px rgba(2, 12, 27, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* ── Chips ────────────────────────────────────────────────────────── */
+
+.skills-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  line-height: 1.4;
+  color: var(--text-light);
+  background: rgba(100, 255, 218, 0.08);
+  border: 1px solid rgba(100, 255, 218, 0.2);
+  transition:
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.skills-chip:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ── Frontend: mini browser window ────────────────────────────────── */
+
+.skills-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+}
+
+.skills-browser-dots {
+  display: inline-flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.skills-browser-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(204, 214, 246, 0.35);
+}
+
+.skills-browser-dots span:first-child {
+  background: rgba(100, 255, 218, 0.6);
+}
+
+.skills-browser-url {
+  min-width: 0;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(10, 25, 47, 0.7);
+  border: 1px solid rgba(100, 255, 218, 0.12);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  line-height: 1.5;
+  color: var(--text-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Backend: API request row ─────────────────────────────────────── */
+
+.skills-request {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.4;
+}
+
+.skills-request-method {
+  font-weight: 600;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.skills-request-path {
+  min-width: 0;
+  color: var(--text-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.skills-badge {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 0.58rem;
+  color: var(--accent);
+  background: rgba(100, 255, 218, 0.1);
+  border: 1px solid rgba(100, 255, 218, 0.25);
+  white-space: nowrap;
+}
+
+/* ── Databases: mini schema table ─────────────────────────────────── */
+
+.skills-table {
+  margin-bottom: 10px;
+  border: 1px solid rgba(100, 255, 218, 0.12);
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  line-height: 1.4;
+}
+
+.skills-table-row {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 8px;
+  color: var(--text-dark);
+  border-top: 1px solid rgba(100, 255, 218, 0.07);
+}
+
+.skills-table-row--head {
+  border-top: 0;
+  background: rgba(10, 25, 47, 0.55);
+  color: var(--text-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.52rem;
+}
+
+.skills-table-row--active {
+  background: rgba(100, 255, 218, 0.08);
+  color: var(--text-light);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.skills-table-row--active .skills-table-status {
+  color: var(--accent);
+}
+
+/* ── Tools & Workflow: pipeline timeline ──────────────────────────── */
+
+.skills-pipeline {
+  margin-bottom: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+}
+
+.skills-pipeline-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px;
+}
+
+.skills-pipeline-line {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, rgba(100, 255, 218, 0.25), var(--accent));
+}
+
+.skills-pipeline-dot {
+  position: relative;
+  z-index: 1;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 1px solid rgba(100, 255, 218, 0.5);
+}
+
+.skills-pipeline-dot--active {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 10px rgba(100, 255, 218, 0.8);
+}
+
+.skills-pipeline-label {
+  margin: 6px 0 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.57rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: var(--text-dark);
+  white-space: nowrap;
+}
+
+/* ── Card text (below the panel) ──────────────────────────────────── */
+
+.skills-card-body {
+  padding: 18px 2px 0;
+}
+
+.skills-card-title {
+  margin: 0 0 8px;
+  font-family: var(--font-main);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-light);
+}
+
+.skills-card-description {
+  margin: 0;
+  font-family: var(--font-main);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--text-dark);
+}
+
+/* ── Responsive: tablet 2 columns, mobile 1 column ────────────────── */
+
+@media (max-width: 1099px) {
+  .skills-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .skills-subtitle {
+    margin: -22px 0 32px;
+  }
+  .skills-cards {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* ── Reduced motion ───────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-panel,
+  .skills-panel::before,
+  .skills-chip {
+    transition: none;
+  }
+  .skills-card:hover .skills-panel,
+  .skills-card:focus-within .skills-panel {
+    transform: none;
+  }
+}

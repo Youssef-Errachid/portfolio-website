@@ -1,0 +1,166 @@
+/* ── Decorative code divider ─────────────────────────────────────── */
+/* Sits above the tech marquee: bright 2px mint segments near the icon
+ * fade smoothly into faint 1px lines toward the outer edges. */
+
+.code-divider {
+  --divider-bright: 108px;
+  --divider-icon: 17px;
+  --divider-gap: 14px;
+  --divider-shimmer-travel: 120px;
+
+  display: flex;
+  align-items: center;
+  gap: var(--divider-gap);
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 18px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.code-divider__icon {
+  flex: none;
+  width: var(--divider-icon);
+  height: var(--divider-icon);
+  color: var(--accent, #64ffda);
+  filter: drop-shadow(0 0 6px rgba(100, 255, 218, 0.6));
+  animation: code-divider-pulse 3s ease-in-out infinite;
+}
+
+.code-divider__line {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 2px;
+  overflow: hidden;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 4px rgba(100, 255, 218, 0.28));
+  animation: code-divider-pulse 3s ease-in-out infinite;
+}
+
+/* Outer 1px faint line + inner 2px bright line fading into it */
+.code-divider__line--left {
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(100, 255, 218, 0.05) 0,
+      rgba(100, 255, 218, 0.35) calc(100% - var(--divider-bright)),
+      rgba(100, 255, 218, 0.35) 100%
+    ),
+    linear-gradient(
+      to right,
+      rgba(100, 255, 218, 0) 0,
+      rgba(100, 255, 218, 0.35) 30%,
+      rgba(100, 255, 218, 0.85) 68%,
+      var(--accent, #64ffda) 100%
+    );
+  background-size: 100% 1px, var(--divider-bright) 2px;
+  background-position: 0 0, 100% 50%;
+}
+
+.code-divider__line--right {
+  background-image:
+    linear-gradient(
+      to left,
+      rgba(100, 255, 218, 0.05) 0,
+      rgba(100, 255, 218, 0.35) calc(100% - var(--divider-bright)),
+      rgba(100, 255, 218, 0.35) 100%
+    ),
+    linear-gradient(
+      to left,
+      rgba(100, 255, 218, 0) 0,
+      rgba(100, 255, 218, 0.35) 30%,
+      rgba(100, 255, 218, 0.85) 68%,
+      var(--accent, #64ffda) 100%
+    );
+  background-size: 100% 1px, var(--divider-bright) 2px;
+  background-position: 0 0, 0 50%;
+}
+
+/* Light shimmer travelling outward from the icon */
+.code-divider__line::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: min(88px, var(--divider-bright));
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(230, 255, 249, 0.85) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+}
+
+.code-divider__line--left::after {
+  right: 0;
+  animation: code-divider-shimmer-left 5.5s ease-in-out infinite;
+}
+
+.code-divider__line--right::after {
+  left: 0;
+  animation: code-divider-shimmer-right 5.5s ease-in-out infinite;
+}
+
+@keyframes code-divider-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes code-divider-shimmer-left {
+  0%,
+  58% {
+    transform: translate(0, -50%);
+    opacity: 0;
+  }
+  64% {
+    opacity: 0.9;
+  }
+  92%,
+  100% {
+    transform: translate(calc(-1 * var(--divider-shimmer-travel)), -50%);
+    opacity: 0;
+  }
+}
+
+@keyframes code-divider-shimmer-right {
+  0%,
+  58% {
+    transform: translate(0, -50%);
+    opacity: 0;
+  }
+  64% {
+    opacity: 0.9;
+  }
+  92%,
+  100% {
+    transform: translate(var(--divider-shimmer-travel), -50%);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .code-divider {
+    --divider-bright: 50px;
+    --divider-icon: 16px;
+    --divider-shimmer-travel: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-divider__icon,
+  .code-divider__line {
+    animation: none;
+  }
+
+  .code-divider__line::after {
+    display: none;
+    animation: none;
+  }
+}
