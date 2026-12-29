@@ -18,13 +18,13 @@ import { dirname } from 'node:path';
 import { loadEnvFile, fetchWithRetry } from '../lib/common.mjs';
 
 const DOCKERHUB_USERNAME = 'errachid';
-const OUT = fileURLToPath(new URL('../public/dockerhub-data.json', import.meta.url));
+const OUT = fileURLToPath(new URL('../../public/dockerhub-data.json', import.meta.url));
 const DEV_MAX_AGE = 30 * 60 * 1000; // 30 minutes
 
 const BASE_URL = 'https://hub.docker.com/v2';
 
 // Load .env.local for local development (same as GitHub fetcher - no override, strips quotes)
-loadEnvFile(fileURLToPath(new URL('../.env.local', import.meta.url)));
+loadEnvFile(fileURLToPath(new URL('../../.env.local', import.meta.url)));
 
 const force = process.argv.includes('--force') || process.env.CI || process.env.NETLIFY || process.env.VERCEL;
 
