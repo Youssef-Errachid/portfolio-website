@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import Background from './components/Background';
-import PixelTrail from './components/PixelTrail';
+import WebglParticleSystem from './components/WebglParticleSystem';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -82,7 +82,7 @@ export default function App() {
     <>
       <ScrollProgress />
       <Background />
-      <PixelTrail />
+      <WebglParticleSystem />
       <Header activeSection={activeSection} />
 
       {/* Side Rails: Social icons (left) + Vertical email (right) */}
