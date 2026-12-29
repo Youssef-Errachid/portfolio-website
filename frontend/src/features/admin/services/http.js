@@ -76,7 +76,7 @@ export async function apiFetch(path, options = {}) {
   } else {
     try {
       const text = await response.text();
-      data = text ? { error: text } : null;
+      data = text && !contentType.includes('text/html') ? { error: text } : null;
     } catch {
       data = null;
     }

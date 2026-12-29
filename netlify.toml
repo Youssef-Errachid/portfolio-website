@@ -5,6 +5,9 @@
   publish = "dist"
   command = "npm ci --include=dev && npm run build"
 
+[build.environment]
+  VITE_API_BASE_URL = "https://portfolio-website-errachid1.vercel.app"
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
